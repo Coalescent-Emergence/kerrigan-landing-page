@@ -1,4 +1,4 @@
-.PHONY: care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview nav-check controls-check finder-style-lint transit-check org-check
+.PHONY: care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview nav-check controls-check finder-style-lint transit-check org-check session-check
 
 serve-lan:
 	@IP=$$(hostname -I | awk '{print $$1}'); \
@@ -75,3 +75,10 @@ domain-check:
 # the stub API (scripts/finder-stub-api.mjs) with FINDER_BASE_URL set to the served site; needs geckodriver (:4444).
 org-check:
 	node scripts/finder-org-check.mjs
+
+# Browser check that a finder sign-in lasts and ends on the server (Kerrigan tracker 274, P1): link redeem,
+# new tab, restart, renewal, lost answers, sign-out in every tab, the old sessionStorage upgrade. Needs the
+# CI stub build served on :1313, scripts/finder-stub-api.mjs on :1314 and geckodriver (:4444).
+# Live: node scripts/finder-session-check.mjs --target <origin> [--link <emailed link>] (exit 2 without a link).
+session-check:
+	node scripts/finder-session-check.mjs
