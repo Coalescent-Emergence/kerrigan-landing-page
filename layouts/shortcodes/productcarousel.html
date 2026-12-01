@@ -1,5 +1,8 @@
 {{- $title := .Get "title" | default "Product Demo Walkthrough" -}}
-{{- $id := printf "pc-%d" now.UnixNano -}}
+{{- /* Ids pc-1, pc-2, ... in page order, stable across builds (tracker 274, P3). Store.Add sets a
+       missing key, then adds with +; Get returns the value (https://gohugo.io/methods/page/store/). */ -}}
+{{- .Page.Store.Add "carouselN" 1 -}}
+{{- $id := printf "pc-%v" (.Page.Store.Get "carouselN") -}}
 {{- $resources := .Page.Resources.Match "screenshots/*" -}}
 {{- $allImages := slice -}}
 {{- range $resources -}}
@@ -83,25 +86,9 @@
   {{ end }}
 </section>
 
-<script>
-(() => {
-  const root = document.getElementById('{{ $id }}');
-  if (!root) return;
-  const slides = Array.from(root.querySelectorAll('[data-slide]'));
-  const dots = Array.from(root.querySelectorAll('[data-dot]'));
-  const prev = root.querySelector('[data-prev]');
-  const next = root.querySelector('[data-next]');
-  if (!slides.length) return;
-
-  let index = 0;
-  const render = (nextIndex) => {
-    index = (nextIndex + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
-    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
-  };
-
-  prev?.addEventListener('click', () => render(index - 1));
-  next?.addEventListener('click', () => render(index + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => render(i)));
-})();
-</script>
+{{- /* One deferred file wires every [data-carousel] on the page; no inline script (tracker 274, P3). */ -}}
+{{- if not (.Page.Store.Get "carouselScript") -}}
+{{- .Page.Store.Set "carouselScript" true -}}
+{{- $carousel := resources.Get "js/product-carousel.js" | minify | fingerprint }}
+<script src="{{ $carousel.RelPermalink }}" integrity="{{ $carousel.Data.Integrity }}" defer></script>
+{{- end }}

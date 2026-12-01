@@ -2,7 +2,8 @@
      Self-hosted: {{< video src="/video/x.mp4" poster="/img/x.jpg" captions="/video/x.vtt" >}}
      YouTube:     {{< video youtube="ID" title="..." poster="/img/x.jpg" >}}
      The YouTube mode loads nothing from YouTube until the visitor clicks: the
-     iframe (youtube-nocookie.com) is swapped in by a small inline script. The
+     iframe (youtube-nocookie.com) is swapped in by assets/js/video-facade.js
+     (no inline script: tracker 274, P3). The
      preview image is the required poster, lazy-loaded. */}}
 {{ $title := .Get "title" | default "Video" }}
 {{ with .Get "youtube" }}
@@ -18,20 +19,8 @@
   </figure>
   {{ if not ($.Page.Store.Get "videoFacadeScript") }}
   {{ $.Page.Store.Set "videoFacadeScript" true }}
-  <script>
-    document.addEventListener('click', function (event) {
-      var btn = event.target.closest('.video-facade');
-      if (!btn) return;
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.dataset.youtubeId) + '?autoplay=1&rel=0&cc_load_policy=1';
-      iframe.title = btn.dataset.title || 'Video';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.className = 'video-frame';
-      btn.replaceWith(iframe);
-      iframe.focus();
-    });
-  </script>
+  {{ $facade := resources.Get "js/video-facade.js" | minify | fingerprint }}
+  <script src="{{ $facade.RelPermalink }}" integrity="{{ $facade.Data.Integrity }}" defer></script>
   {{ end }}
 {{ else }}
   {{ with .Get "src" }}
