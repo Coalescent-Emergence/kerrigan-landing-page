@@ -28,11 +28,24 @@
 // closes the results panel and asserts the Results toggle is still on screen and clickable.
 // Filters drawer: at 1440x900 and 390x844 its header (title, live count, close) is inside the window and topmost, and "Show N results" equals the page's "Showing N of" after the click.
 // If #finder-error is visible when a probe runs, the case fails naming the banner and its text.
+// Setting and level of care (tracker 300/301): level labels; housing-only hides and clears setting, level and
+// length (form, URL, request), Clear all and an organization link show them again; Length of stay under the
+// residential and hospital inpatient levels; the house note's three states and the q-alias cue; compare reads
+// setting.matches and level labels; town + distance sends near/radius_mi; town alone keeps "x mi" on rows; old
+// URLs (setting=otp, setting=intensive_outpatient, a box with a town, housing-only with setting/level) restore
+// as today's controls; "Search this map area" sends the box alone. Requests are read from the stub API's log
+// (FINDER_STUB_URL, default http://127.0.0.1:1314, GET/DELETE /finder/__requests): with no log those cases print
+// "not applicable: no stub", and fail under --require-stub. The area click needs a WebGL map: without one it
+// prints "not applicable: no map", and fails under --require-map.
 // Needs geckodriver on GECKO (default http://127.0.0.1:4444) and the page URL as argv[2]:
-//   geckodriver --port 4444 & node scripts/finder-controls-check.mjs http://127.0.0.1:1313/finder/
+//   geckodriver --port 4444 & node scripts/finder-controls-check.mjs http://127.0.0.1:1313/finder/ [--require-stub] [--require-map]
 const GECKO = process.env.GECKO || 'http://127.0.0.1:4444';
+const STUB = (process.env.FINDER_STUB_URL || 'http://127.0.0.1:1314').replace(/\/+$/, '');
 const url = process.argv[2];
-if (!url) { console.error('usage: finder-controls-check.mjs <finder url>'); process.exit(2); }
+const FLAGS = process.argv.slice(3);
+const REQUIRE_STUB = FLAGS.includes('--require-stub');
+const REQUIRE_MAP = FLAGS.includes('--require-map');
+if (!url) { console.error('usage: finder-controls-check.mjs <finder url> [--require-stub] [--require-map]'); process.exit(2); }
 
 async function wd(method, path, body) {
   const r = await fetch(GECKO + path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
@@ -364,6 +377,233 @@ try {
     if (entered.n !== 0) bad.push('Enter no longer searches');
     if (bad.length) failed = true;
     console.log(`${bad.length ? 'FAIL' : 'PASS'} live search (type of care -> ${housed.atlantic} Atlantic card(s), typed "zzqqxx" -> ${none.n} cards "${none.status}", focus kept ${none.focusQ}, newer "atlantic" -> ${fresh.atlantic}, still ${later.atlantic} after the delayed old answer, ${calls} search calls, Enter -> ${entered.n} cards)${bad.length ? ': ' + bad.join('; ') : ''}`);
+  }
+
+  // ── setting and level of care (tracker 300/301) ──────────────────────────────
+  {
+    const exec = (script, args = []) => wd('POST', `/session/${sid}/execute/sync`, { script, args });
+    const ALL = 'addiction,mental_health,crisis,recovery_housing';
+    const LEVELS = [['outpatient', 'Outpatient (1.0)'], ['iop', 'Intensive outpatient (2.1)'], ['php', 'Partial hospitalization (2.5)'],
+      ['residential', 'Residential (3.x; exact level not yet published)'], ['hospital_inpatient', 'Hospital inpatient (4.0)'],
+      ['otp', 'Opioid treatment program'], ['crisis', '23-hour crisis stabilization'], ['act', 'Assertive community treatment']];
+    const CUE = 'Recovery housing is not shown when a setting or level is chosen.';
+    const asObj = (qs) => Object.fromEntries(new URLSearchParams(qs));
+    const show = (o) => JSON.stringify(o);
+    let stub = false;
+    try { const r = await fetch(STUB + '/finder/__requests'); stub = r.ok && Array.isArray(await r.json()); } catch { stub = false; }
+    const clearLog = async () => { if (stub) await fetch(STUB + '/finder/__requests', { method: 'DELETE' }); };
+    // A request matches when its params (limit and offset aside) are exactly the keys of want: a string value
+    // must be equal, a RegExp must match. Only limit=200 requests count: the town lookup (limit=100) is ignored.
+    const matches = (got, want) => {
+      const keys = Object.keys(got).filter((k) => k !== 'limit' && k !== 'offset');
+      if (keys.length !== Object.keys(want).length) return false;
+      return keys.every((k) => k in want && (want[k] instanceof RegExp ? want[k].test(got[k]) : want[k] === got[k]));
+    };
+    const fmt = (want) => JSON.stringify(want, (k, v) => (v instanceof RegExp ? String(v) : v));
+    const reqBad = async (bad, want, ms = 15000) => {
+      let seen = [];
+      for (let t = 0; t < ms / 250; t++) {
+        seen = (await (await fetch(STUB + '/finder/__requests')).json()).map(asObj).filter((o) => o.limit === '200');
+        if (seen.some((o) => matches(o, want))) return;
+        await sleep(250);
+      }
+      bad.push(`no search request ${fmt(want)}; saw ${seen.map(show).join(' ') || 'none'}`);
+    };
+    const urlParams = async () => asObj(await exec('return location.search;'));
+    const urlIs = async (bad, want) => { const got = await urlParams(); if (show(Object.entries(got).sort()) !== show(Object.entries(want).sort())) bad.push(`URL params ${show(got)}, want exactly ${show(want)}`); };
+    const load = async (query) => { await clearLog(); await wd('POST', `/session/${sid}/url`, { url: url + (query ? '?' + query : '') }); await sleep(3000); };
+    const click = (css) => exec(`const e = document.querySelector(arguments[0]); if (!e) return false; e.click(); return true;`, [css]);
+    const CARE_STATE = `const g = (n) => document.querySelector('[data-care-group="' + n + '"]');
+      const li = document.querySelector('input[name=length]'); const len = li ? li.closest('[data-showif]') : null;
+      return { setting: g('setting') ? !g('setting').hidden : null, level: g('level') ? !g('level').hidden : null,
+        checked: [...document.querySelectorAll('input[name=setting]:checked, input[name=level]:checked, input[name=length]:checked')].map((i) => i.name + '=' + i.value),
+        length: len ? !len.hidden : null, any: !!document.querySelector('input[name=domain][value=""]:checked') };`;
+    const NOTE2 = `const n = document.getElementById('finder-house-note'); const r = n.getBoundingClientRect();
+      return { shown: !n.hidden && r.width > 0 && r.height > 0, text: n.textContent.trim() };`;
+    const report = (name, bad, extra = '') => { if (bad.length) failed = true; console.log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${extra ? ' (' + extra + ')' : ''}${bad.length ? ': ' + bad.join('; ') : ''}`); };
+    const na = (name, why, required) => { if (required) { failed = true; console.log(`FAIL ${name}: ${why} (required)`); } else console.log(`not applicable: ${why} (${name})`); };
+    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+
+    { // Level labels: name and number, in the Go vocabulary's order; Residential carries the 3.x note.
+      const bad = [];
+      await load('');
+      const got = await exec(`return [...document.querySelectorAll('[data-care-group=level] input[name=level]')].map((i) => [i.value, i.closest('label').textContent.trim()]);`);
+      if (show(got) !== show(LEVELS)) bad.push(`level inputs ${show(got)}, want ${show(LEVELS)}`);
+      const old = await exec(`return [...document.querySelectorAll('input[name=setting]')].map((i) => i.value);`);
+      if (show(old) !== show(['outpatient', 'residential', 'hospital_inpatient'])) bad.push(`setting inputs ${show(old)}, want outpatient, residential, hospital_inpatient`);
+      report('level of care labels', bad, `${got.length} levels`);
+    }
+    if (!stub) na('3.5 note', 'no stub', REQUIRE_STUB);
+    else { // q=3.5 reads as Residential: the API's interpreted label and note are shown.
+      const bad = [];
+      await load('q=3.5');
+      await reqBad(bad, { q: '3.5', domain: ALL });
+      let it = null;
+      for (let t = 0; t < 20; t++) { it = await exec(`const e = document.getElementById('finder-interpreted'); return e && !e.hidden ? e.textContent : null;`); if (it) break; await sleep(250); }
+      if (!it) bad.push('#finder-interpreted not shown for q=3.5');
+      else {
+        if (!it.includes('Residential (3.x; exact level not yet published)')) bad.push(`interpreted line "${it}" lacks the Residential label`);
+        if (!/3\.1, 3\.3, 3\.5 or 3\.7/.test(it)) bad.push(`interpreted line "${it}" lacks the stub's 3.x note`);
+      }
+      report('3.5 note', bad, it || '');
+    }
+    if (!stub) na('housing-only clears setting, level and length', 'no stub', REQUIRE_STUB);
+    else {
+      const bad = [];
+      await load('level=residential&length=short_term');
+      const before = await exec(CARE_STATE);
+      if (!before.length || !before.checked.includes('length=short_term') || !before.checked.includes('level=residential')) bad.push(`restore of level=residential&length=short_term: ${show(before)}`);
+      await clearLog();
+      await click('input[name=domain][value=recovery_housing]');
+      await sleep(400);
+      const after = await exec(CARE_STATE);
+      if (after.setting !== false || after.level !== false) bad.push(`housing-only left setting ${after.setting ? 'shown' : 'hidden'}, level ${after.level ? 'shown' : 'hidden'}`);
+      if (after.checked.length) bad.push(`housing-only left ${after.checked.join(', ')} checked`);
+      if (after.length) bad.push('Length of stay still shown under housing-only');
+      await reqBad(bad, { domain: 'recovery_housing' });
+      const u = await urlParams();
+      for (const k of ['setting', 'level', 'length']) if (k in u) bad.push(`URL still carries ${k}=${u[k]}`);
+      await click('#finder-drawer button[type=reset]');
+      await sleep(800);
+      const reset = await exec(CARE_STATE);
+      if (!reset.setting || !reset.level || !reset.any) bad.push(`after Clear all: setting ${reset.setting}, level ${reset.level}, Any checked ${reset.any}`);
+      report('housing-only clears setting, level and length', bad, `then Clear all: setting ${reset.setting ? 'shown' : 'hidden'}, level ${reset.level ? 'shown' : 'hidden'}`);
+    }
+    if (!stub) na('organization link after housing-only', 'no stub', REQUIRE_STUB);
+    else {
+      const bad = [];
+      await load('domain=recovery_housing');
+      let n = 0;
+      for (let t = 0; t < 40 && !n; t++) { n = await exec(`return document.querySelectorAll('.finder-item button.finder-org').length;`); if (!n) await sleep(250); }
+      if (!n) bad.push('no organization button on housing results');
+      else {
+        await click('.finder-item button.finder-org');
+        await sleep(800);
+        const st = await exec(CARE_STATE);
+        const u = await urlParams();
+        if (!u.org) bad.push(`organization click left URL ${show(u)}`);
+        if (!st.setting || !st.level) bad.push(`after the organization link: setting ${st.setting}, level ${st.level}`);
+        if (st.checked.length) bad.push(`after the organization link ${st.checked.join(', ')} checked`);
+      }
+      report('organization link after housing-only shows setting and level, empty', bad);
+    }
+    { // Length of stay shows for the residential and hospital inpatient levels and hides when they clear.
+      const bad = [];
+      await load('');
+      const len = async () => (await exec(CARE_STATE)).length;
+      for (const v of ['residential', 'hospital_inpatient']) {
+        await click(`input[name=level][value=${v}]`); await sleep(200);
+        if (!(await len())) bad.push(`Length of stay hidden with level=${v}`);
+        await click(`input[name=level][value=${v}]`); await sleep(200);
+        if (await len()) bad.push(`Length of stay still shown after level=${v} cleared`);
+      }
+      report('Length of stay under residential and hospital inpatient levels', bad);
+    }
+    { // House note: hidden on Any; privacy text on housing-only; cue under Any + level; cue for a q alias.
+      const bad = [];
+      await load('');
+      const any = await exec(NOTE2);
+      if (any.shown) bad.push(`note shown on Any with no filter: "${any.text}"`);
+      await click('input[name=domain][value=recovery_housing]'); await sleep(300);
+      const housing = await exec(NOTE2);
+      if (!housing.shown || !/privacy/.test(housing.text)) bad.push(`housing-only note ${housing.shown ? 'shown' : 'hidden'}: "${housing.text}"`);
+      await click('input[name=domain][value=""]'); await sleep(300);
+      await click('input[name=level][value=php]'); await sleep(300);
+      const cue = await exec(NOTE2);
+      if (!cue.shown || cue.text !== CUE) bad.push(`Any + level=php note ${cue.shown ? 'shown' : 'hidden'}: "${cue.text}"`);
+      await click('input[name=level][value=php]'); await sleep(1500);
+      const off = await exec(NOTE2);
+      if (off.shown) bad.push(`note still shown after level=php cleared: "${off.text}"`);
+      let alias = { shown: false, text: '' };
+      if (!stub) na('house note for q=php', 'no stub', REQUIRE_STUB);
+      else {
+        await load('q=php');
+        for (let t = 0; t < 40 && !alias.shown; t++) { alias = await exec(NOTE2); if (!alias.shown) await sleep(250); }
+        if (!alias.shown || alias.text !== CUE) bad.push(`Any + q=php (stub interpreted) note ${alias.shown ? 'shown' : 'hidden'}: "${alias.text}"`);
+      }
+      report('house note states', bad, `Any ${any.shown ? 'shown' : 'hidden'}, housing ${housing.shown ? 'shown' : 'hidden'}, level=php ${cue.shown ? 'shown' : 'hidden'}, cleared ${off.shown ? 'shown' : 'hidden'}, q=php ${alias.shown ? 'shown' : 'hidden'}`);
+    }
+    if (!stub) na('compare reads setting.matches and level labels', 'no stub', REQUIRE_STUB);
+    else {
+      const bad = [];
+      await load('');
+      let ok = false;
+      for (let t = 0; t < 40 && !ok; t++) { ok = await click('#finder-r-s1 .finder-cmp input'); if (!ok) await sleep(250); }
+      if (!ok) bad.push('no compare box on the IOP-only stub program (Ashburn Clinic)');
+      else {
+        await sleep(300);
+        await click('#finder-compare-open');
+        await sleep(500);
+        const cmp = await exec(`const b = document.getElementById('finder-compare-body');
+          const row = (name) => [...b.querySelectorAll('tr')].find((tr) => tr.querySelector('th') && tr.querySelector('th').textContent.trim() === name);
+          const op = row('Outpatient'), iop = row('Intensive outpatient'), lv = row('Level of care');
+          return { outpatient: op ? op.querySelector('.finder-st').className : null, iop: iop ? iop.querySelector('.finder-st').className : null,
+            level: lv ? lv.querySelector('td').textContent : null, text: b.textContent };`);
+        if (!cmp.outpatient || !/st-y/.test(cmp.outpatient)) bad.push(`compare Outpatient for an IOP-only program is ${cmp.outpatient}, want st-y`);
+        if (!cmp.iop || !/st-y/.test(cmp.iop)) bad.push(`compare Intensive outpatient is ${cmp.iop}, want st-y`);
+        if (cmp.level !== 'Intensive outpatient (2.1)') bad.push(`compare Level of care "${cmp.level}", want the API label`);
+        if (/asam3:|asam4:/i.test(cmp.text)) bad.push('compare shows a raw medicaid_level code');
+        if (!cmp.text.includes('ASAM 2.1 Intensive outpatient')) bad.push('compare lacks the medicaid_level label');
+        await exec(`const d = document.getElementById('finder-compare-dialog'); if (d.open) d.close(); return 1;`);
+      }
+      report('compare reads setting.matches and level labels', bad);
+    }
+    if (!stub) na('town and distance requests', 'no stub', REQUIRE_STUB);
+    else {
+      const bad = [];
+      await load('town=Richmond&miles=10');
+      await reqBad(bad, { domain: ALL, near: /^-?\d+\.\d+,-?\d+\.\d+$/, radius_mi: '10' });
+      await load('town=Richmond');
+      await reqBad(bad, { domain: ALL, town: 'Richmond' });
+      let rows = { n: 0, mi: 0 };
+      for (let t = 0; t < 40 && !(rows.n && rows.n === rows.mi); t++) {
+        rows = await exec(`const li = [...document.querySelectorAll('#finder-full .finder-item, #finder-partial .finder-item')]; return { n: li.length, mi: li.filter((x) => /\\d+(\\.\\d)?\\u00a0mi/.test(x.textContent)).length };`);
+        if (!(rows.n && rows.n === rows.mi)) await sleep(250);
+      }
+      if (!rows.n) bad.push('town=Richmond rendered no rows');
+      else if (rows.mi !== rows.n) bad.push(`town=Richmond with Anywhere: ${rows.mi} of ${rows.n} rows show "x mi"`);
+      report('town + 10 miles sends near/radius_mi; town alone sends town and shows miles', bad, `${rows.mi}/${rows.n} rows with miles`);
+    }
+    if (!stub) na('old URLs restore as today\'s controls', 'no stub', REQUIRE_STUB);
+    else {
+      const BOX = '-77.60000,37.40000,-77.30000,37.70000';
+      const restore = [
+        ['bbox + town + miles', `bbox=${BOX}&town=Richmond&miles=10`, { bbox: BOX }, { domain: ALL, bbox: BOX }],
+        ['setting=otp', 'setting=otp', { level: 'otp' }, { domain: ALL, level: 'otp' }, 'otp'],
+        ['setting=intensive_outpatient', 'setting=intensive_outpatient', { level: 'iop' }, { domain: ALL, level: 'iop' }, 'iop'],
+        ['setting=otp,residential', 'setting=otp,residential', { setting: 'otp,residential' }, { domain: ALL, setting: 'otp,residential' }],
+        ['housing-only with setting and level', 'domain=recovery_housing&setting=residential&level=php', { domain: 'recovery_housing' }, { domain: 'recovery_housing' }],
+      ];
+      for (const [name, query, wantUrl, wantReq, level] of restore) {
+        const bad = [];
+        await load(query);
+        await reqBad(bad, wantReq);
+        await urlIs(bad, wantUrl);
+        if (level) {
+          const st = await exec(`return { checked: [...document.querySelectorAll('input[name=level]:checked')].map((i) => i.value), count: document.getElementById('finder-filter-count').textContent, countShown: !document.getElementById('finder-filter-count').hidden };`);
+          if (show(st.checked) !== show([level])) bad.push(`level checked ${show(st.checked)}, want [${level}]`);
+          if (st.count !== '1' || !st.countShown) bad.push(`filter count badge "${st.count}" (${st.countShown ? 'shown' : 'hidden'}), want 1`);
+        }
+        report(`restore ${name}`, bad);
+      }
+    }
+    { // "Search this map area": the box replaces the town and the distance in the URL and the request.
+      await load('town=Richmond&miles=10');
+      const hasMap = await exec(`const a = document.getElementById('finder-area'); if (a) a.hidden = false; return !!document.querySelector('#finder-map canvas.maplibregl-canvas');`);
+      if (!hasMap) na('Search this map area', 'no map', REQUIRE_MAP);
+      else if (!stub) na('Search this map area', 'no stub', REQUIRE_STUB);
+      else {
+        const bad = [];
+        await sleep(1500);
+        await clearLog();
+        await exec(`const a = document.getElementById('finder-area'); a.hidden = false; return 1;`);
+        await wd('POST', `/session/${sid}/element/${await find0('#finder-area')}/click`, {});
+        await reqBad(bad, { domain: ALL, bbox: /^-?\d+\.\d{5},-?\d+\.\d{5},-?\d+\.\d{5},-?\d+\.\d{5}$/ });
+        const u = await urlParams();
+        if ('town' in u || 'miles' in u || !u.bbox) bad.push(`URL after the area click ${show(u)}, want bbox and no town or miles`);
+        report('Search this map area sends the box alone', bad);
+      }
+    }
   }
 } finally {
   await wd('DELETE', `/session/${sid}`).catch(() => {});

@@ -1,4 +1,4 @@
-.PHONY: care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview nav-check controls-check finder-style-lint transit-check org-check
+.PHONY: care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check
 
 serve-lan:
 	@IP=$$(hostname -I | awk '{print $$1}'); \
@@ -35,6 +35,11 @@ stop:
 finder-preview:
 	hugo server --config hugo.toml,deploy/finder-dev.toml --bind 127.0.0.1 --port 1313
 
+# Finder preview against the local stub API (scripts/finder-stub-api.mjs on 1314, deploy/finder-stub.toml), the one
+# controls-check passes on: the dev search service has no request log (finder-preview cannot pass it).
+finder-stub-preview:
+	node scripts/finder-stub-api.mjs 1314 & STUB=$$!; trap 'kill $$STUB' EXIT INT TERM; hugo server --config hugo.toml,deploy/finder-stub.toml --bind 127.0.0.1 --port 1313
+
 # Browser check that the site-nav links are visible and not covered on the finder page, at
 # 1400px and 375px, and that the finder and Articles pills are marked current on their pages. Needs geckodriver running (geckodriver --port 4444) and finder-preview up.
 NAV_URL ?= http://127.0.0.1:1313
@@ -43,9 +48,12 @@ nav-check:
 	CURRENT=/articles/ node scripts/finder-nav-check.mjs $(NAV_URL)/articles/
 
 # Browser check that the map-style buttons and "Search this map area" sit inside the window and are clickable
-# at 1280x720 (crisis strip hidden and shown), 1440x900, 1920x1080, 900x800 and a phone window, plus the sign-up link and no leftover scroll on desktop. Needs geckodriver (:4444) and finder-preview up.
+# at 1280x720 (crisis strip hidden and shown), 1440x900, 1920x1080, 900x800 and a phone window, plus the sign-up link and no leftover scroll on desktop,
+# and the setting / level-of-care controls against the stub's request log (tracker 300/301). Runs the finder-params unit tests first.
+# Needs geckodriver (:4444) and finder-stub-preview up (or the CI stub build; FINDER_STUB_URL defaults to http://127.0.0.1:1314).
 controls-check:
-	node scripts/finder-controls-check.mjs $(NAV_URL)/finder/
+	node --test assets/js/finder-params.test.mjs
+	node scripts/finder-controls-check.mjs $(NAV_URL)/finder/ --require-stub
 
 # Fails when the search service supports a type of care the page does not offer (tracker 285). Reads the built
 # page (public/finder/index.html) and scripts/fixtures/finder-service-domains.json; no network.
