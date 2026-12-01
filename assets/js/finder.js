@@ -85,11 +85,11 @@
 
   // Filters in the API contract, in form order. Multi-valued ones are sent comma-joined.
   // 'miles' is page-only: it becomes a map box around the place typed in q (see run).
-  var FILTERS = ['q', 'town', 'miles', 'domain', 'setting', 'wm', 'length', 'payment', 'moud',
+  var FILTERS = ['q', 'town', 'miles', 'domain', 'setting', 'level', 'wm', 'length', 'payment', 'moud',
     'co_occurring', 'gender', 'age', 'population', 'language', 'org'];
 
   var FILTER_NAMES = {
-    q: 'name or town', town: 'town', domain: 'type of care', setting: 'setting',
+    q: 'name or town', town: 'town', domain: 'type of care', setting: 'setting', level: 'level of care',
     wm: 'withdrawal management', length: 'length of stay', payment: 'payment',
     moud: 'medication for opioid use disorder', co_occurring: 'co-occurring disorders',
     gender: 'gender served', age: 'age', population: 'population', language: 'language',
@@ -98,7 +98,7 @@
 
   // Facets in display order, with their row label.
   var FACETS = [
-    ['setting', 'Setting'], ['wm', 'Withdrawal management'], ['length', 'Length of stay'],
+    ['setting', 'Setting'], ['level', 'Level of care'], ['wm', 'Withdrawal management'], ['length', 'Length of stay'],
     ['payment', 'Payment'], ['moud', 'Medication for OUD'], ['co_occurring', 'Co-occurring'],
     ['gender', 'Gender served'], ['age', 'Age'], ['population', 'Population'],
     ['language', 'Language'], ['admission_rules', 'Admission rules'],
@@ -186,19 +186,35 @@
         else i.value = vals.length ? vals.join(',') : (i.type === 'range' ? '0' : '');
       });
     });
-    syncReveal();
+    syncCareControls(); // runs syncReveal
+    syncHouseNote();
     showMiles();
   }
 
   // A sub-choice shows only under the choice it belongs to, and is cleared when hidden.
+  // data-showif holds rules split by ';' (name=a|b); the box shows when any rule matches.
   function syncReveal() {
     Array.prototype.forEach.call(form.querySelectorAll('[data-showif]'), function (box) {
-      var rule = box.getAttribute('data-showif').split('=');
-      var wanted = rule[1].split('|');
-      var on = Array.prototype.some.call(form.querySelectorAll('[name="' + rule[0] + '"]'), function (i) { return i.checked && wanted.indexOf(i.value) !== -1; });
+      var on = box.getAttribute('data-showif').split(';').some(function (r) {
+        var rule = r.split('=');
+        var wanted = (rule[1] || '').split('|');
+        return Array.prototype.some.call(form.querySelectorAll('[name="' + rule[0] + '"]'), function (i) { return i.checked && wanted.indexOf(i.value) !== -1; });
+      });
       box.hidden = !on;
       if (!on) Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.checked = false; });
     });
+  }
+
+  // Setting and level of care apply to treatment programs, never to recovery housing (tracker 300):
+  // with Recovery housing alone chosen, both groups are hidden and cleared; any other type shows them.
+  function syncCareControls() {
+    var dom = form.querySelector('input[name="domain"]:checked');
+    var housingOnly = !!dom && dom.value === 'recovery_housing';
+    Array.prototype.forEach.call(form.querySelectorAll('[data-care-group]'), function (g) {
+      g.hidden = housingOnly;
+      if (housingOnly) Array.prototype.forEach.call(g.querySelectorAll('input'), function (i) { i.checked = false; });
+    });
+    syncReveal();
   }
 
   function showMiles() {
@@ -220,8 +236,8 @@
     if (!append) origin = null;
     return apiParamsFor(userParams, true).then(function (api) {
       if (rseq !== runSeq) return;
-      // A distance search frames the box it asked for (search() only frames results when no box was sent).
-      var wsen = (parseFloat(userParams.miles) > 0 && api.bbox) ? parseBbox(api.bbox) : null;
+      // A distance search frames the circle it asked for (search() frames results only when no box or centre was sent).
+      var wsen = api.near ? nearBox(api.near, api.radius_mi) : null;
       if (wsen && map && !append) {
         try { map.fitBounds([[wsen[0], wsen[1]], [wsen[2], wsen[3]]], { animate: false }); } catch (e) { /* keep the view */ }
       }
@@ -229,24 +245,6 @@
     }).catch(function (err) {
       showError('The search could not reach the directory (' + err.message + '). Check your connection and try again.');
     });
-  }
-
-  // Counselors choose Outpatient; the directory also files day treatment and
-  // intensive outpatient there. Outpatient sends outpatient + day treatment;
-  // with "Intensive outpatient only" it sends intensive outpatient alone.
-  // Setting values combine as OR, so the narrowing choice replaces, never adds.
-  function mapSettingParams(api) {
-    if (!api.setting) return api;
-    var list = String(api.setting).split(',');
-    var only = list.indexOf('intensive_outpatient') !== -1;
-    var out = [];
-    list.forEach(function (v) {
-      if (v === 'outpatient') { if (only) out.push('intensive_outpatient'); else out.push('outpatient', 'day_treatment'); }
-      else if (v !== 'intensive_outpatient') out.push(v);
-    });
-    if (only && list.indexOf('outpatient') === -1) out.push('intensive_outpatient');
-    api.setting = out.join(',');
-    return api;
   }
 
   // "Any" type of care sends every type the page offers, in form order, so recovery houses join
@@ -259,7 +257,7 @@
     if (!api.domain) api.domain = allDomains();
     return api;
   }
-  function mapApiParams(api) { return mapDomainParams(mapSettingParams(api)); }
+  function mapApiParams(api) { return mapDomainParams(api); }
 
   function apiParamsFor(userParams, keepOrigin) {
     return apiParamsBase(userParams, keepOrigin).then(mapApiParams);
@@ -301,12 +299,19 @@
       var lng = median(pts.map(function (r) { return r.lng; }));
       if (keepOrigin) origin = { lat: lat, lng: lng };
       if (!(miles > 0)) return api; // no distance asked: the town filter stays as it is
-      var dLat = miles / 69;
-      var dLng = miles / (69 * Math.max(0.2, Math.cos(lat * Math.PI / 180)));
-      delete api.town; // the box replaces the town so neighbouring towns count
-      api.bbox = [lng - dLng, lat - dLat, lng + dLng, lat + dLat].map(function (x) { return x.toFixed(5); }).join(',');
-      return api;
+      // A distance is a circle: the API takes the centre and radius and drops the town (tracker 300).
+      return window.FinderParams.nearParams(api, { lat: lat, lng: lng }, miles);
     });
+  }
+
+  // The box around a near=lat,lng centre and radius in miles, as [w, s, e, n], for framing the map.
+  function nearBox(near, radius) {
+    var c = String(near || '').split(',').map(Number);
+    var miles = parseFloat(radius);
+    if (c.length !== 2 || !isFinite(c[0]) || !isFinite(c[1]) || !(miles > 0)) return null;
+    var dLat = miles / 69;
+    var dLng = miles / (69 * Math.max(0.2, Math.cos(c[0] * Math.PI / 180)));
+    return [c[1] - dLng, c[0] - dLat, c[1] + dLng, c[0] + dLat];
   }
 
   function paramsFromLocation() {
@@ -529,8 +534,12 @@
       state.results = state.results.concat(results);
       state.offset = state.results.length;
       if (!append) {
-        if (map && !parseBbox(params.bbox)) fitToResults(results);
+        // A distance search measures from the centre the API used.
+        if (params.near && validPoint(body.origin)) origin = { lat: body.origin.lat, lng: body.origin.lng };
+        if (map && !parseBbox(params.bbox) && !params.near) fitToResults(results);
         lookupCrisis(params, cseq, crisisPoint(params, body, results));
+        syncHouseNote(body);
+        syncInterpreted(body);
       }
       render();
     }).catch(function (err) {
@@ -542,7 +551,14 @@
   }
 
   // ── rendering ────────────────────────────────────────────
+  // Levels are shown only through the API's labels, never as a raw code (tracker 301).
+  var LABEL_ONLY = { level: true, medicaid_level: true };
+
   function facetValue(key, facet) {
+    if (LABEL_ONLY[key]) {
+      var ls = facet && Array.isArray(facet.labels) ? facet.labels.filter(Boolean) : [];
+      return ls.length ? [[ls.join(', '), false]] : [['Unknown', true]];
+    }
     if (!facet || facet.value === undefined || facet.value === null) return [['Unknown', true]];
     var v = facet.value;
     if (typeof v === 'string') {
@@ -625,7 +641,7 @@
 
   // ── facts as a matrix: one row per fact, one icon per program ─────────
   var MX_ROWS = [
-    ['Setting', 'setting', [['outpatient', 'Outpatient'], ['intensive_outpatient', 'Intensive outpatient'], ['residential', 'Residential'], ['hospital_inpatient', 'Hospital inpatient'], ['otp', 'Opioid treatment program']]],
+    ['Setting', 'setting', [['outpatient', 'Outpatient'], ['intensive_outpatient', 'Intensive outpatient'], ['residential', 'Residential'], ['hospital_inpatient', 'Hospital inpatient'], ['otp', 'Opioid treatment program'], ['crisis', 'Crisis'], ['community_based', 'Community-based']]],
     ['Length of stay', 'length', [['short_term', 'Short-term'], ['long_term', 'Long-term']]],
     ['Services', 'wm', null, 'Withdrawal management'],
     ['Services', 'moud', null, 'Medication for opioid use disorder'],
@@ -635,7 +651,7 @@
     ['Gender served', 'gender', [['female', 'Female'], ['male', 'Male']]],
     ['Population', 'population', [['pregnant_postpartum', 'Pregnant / postpartum'], ['veterans', 'Veterans'], ['justice_involved', 'Justice involved'], ['adolescents', 'Adolescents']]]
   ];
-  var MX_TEXT = [['admission_rules', 'Admission rules'], ['referral_paperwork', 'Referral paperwork'], ['medicaid_level', 'Medicaid level'], ['licensed_level', 'Licensed level']];
+  var MX_TEXT = [['level', 'Level of care'], ['admission_rules', 'Admission rules'], ['referral_paperwork', 'Referral paperwork'], ['medicaid_level', 'Medicaid level'], ['licensed_level', 'Licensed level']];
   var ST = {
     y: { tip: 'Yes', body: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>' },
     n: { tip: 'No', body: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>' },
@@ -650,8 +666,8 @@
     if (Array.isArray(v)) {
       if (facetKey === 'language' && f.reported === false) return 'u';
       if (!v.length) return 'u';
-      // Day treatment is not a choice counselors make: it counts as outpatient.
-      if (facetKey === 'setting' && key === 'outpatient' && v.indexOf('day_treatment') !== -1) return 'y';
+      // Setting containment is the API's (setting.matches: outpatient contains IOP, day treatment and OTP).
+      if (facetKey === 'setting' && Array.isArray(f.matches)) return f.matches.indexOf(key) !== -1 ? 'y' : 'n';
       return v.indexOf(key) !== -1 ? 'y' : 'n';
     }
     if (typeof v === 'object') return v[key] === 'yes' ? 'y' : (v[key] === 'no' ? 'n' : 'u');
@@ -1950,13 +1966,35 @@
   form.addEventListener('reset', function () { window.setTimeout(syncClear, 0); });
 
   // Recovery housing has no street address or pin on this page: say so while it is the chosen type of care.
+  // Under Any, a setting or level (chosen, or read from the typed search: body.interpreted) leaves
+  // houses out; say that instead (tracker 300). Otherwise the note is hidden.
   var houseNote = document.getElementById('finder-house-note');
-  function syncHouseNote() {
-    var d = readForm().domain;
-    if (houseNote) houseNote.hidden = d !== '' && d !== 'recovery_housing';
+  var HOUSE_PRIVACY = houseNote ? houseNote.textContent : '';
+  var HOUSE_CUE = 'Recovery housing is not shown when a setting or level is chosen.';
+  function syncHouseNote(body) {
+    if (!houseNote) return;
+    var p = readForm();
+    var it = body && body.interpreted;
+    var text = null;
+    if (p.domain === 'recovery_housing') text = HOUSE_PRIVACY;
+    else if (!p.domain && (p.setting || p.level || (it && (it.filter === 'setting' || it.filter === 'level')))) text = HOUSE_CUE;
+    houseNote.hidden = text === null;
+    if (text !== null) houseNote.textContent = text;
   }
-  form.addEventListener('change', syncHouseNote);
-  form.addEventListener('reset', function () { window.setTimeout(syncHouseNote, 0); });
+  // How the API read the typed search (body.interpreted {filter, value, label, note}), e.g. "3.5" as Residential.
+  var interpretedEl = document.getElementById('finder-interpreted');
+  function syncInterpreted(body) {
+    if (!interpretedEl) return;
+    var it = body && body.interpreted;
+    var parts = [];
+    if (it && it.label) parts.push('Searched as ' + (FILTER_NAMES[it.filter] || humanize(it.filter || '')) + ': ' + it.label + '.');
+    if (it && it.note) parts.push(String(it.note));
+    interpretedEl.textContent = parts.join(' ');
+    interpretedEl.hidden = !parts.length;
+  }
+  // Before the live search reads the form: a housing-only choice clears setting, level and length first.
+  form.addEventListener('change', function () { syncCareControls(); syncHouseNote(); });
+  form.addEventListener('reset', function () { window.setTimeout(function () { syncCareControls(); syncHouseNote(); }, 0); });
   syncHouseNote();
 
   // Live search (tracker 292): typing in the program-name or town box searches after a short pause
@@ -2002,7 +2040,7 @@
     updateOrgBar();
     window.setTimeout(function () {
       pushLocation({});
-      syncReveal();
+      syncCareControls();
       showMiles();
       search(mapApiParams({}), false);
     }, 0);
@@ -2013,13 +2051,11 @@
   areaBtn.addEventListener('click', function () {
     if (!map) return;
     var b = map.getBounds();
-    var p = readForm();
-    p.bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(function (x) { return x.toFixed(5); }).join(',');
+    // The visible area replaces the town and the distance, in the URL and in the request.
+    var p = window.FinderParams.areaParams(readForm(), [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
     areaBtn.hidden = true;
     pushLocation(p);
-    var q = {};
-    Object.keys(p).forEach(function (k) { if (k !== 'miles') q[k] = p[k]; });
-    search(mapApiParams(q), false);
+    search(mapApiParams(p), false);
   });
 
 
@@ -2134,8 +2170,10 @@
   stageMq.addEventListener('change', function () { setBarCollapsed(barState); selectItem(null); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && stage.getAttribute('data-panel') === 'open' && drawer.hidden && !cmpDialog.open) selectItem(null); });
 
-  var initial = paramsFromLocation();
+  // Old URLs (setting=otp, a box with a town) become today's controls; the URL is rewritten to match.
+  var initial = window.FinderParams.normaliseParams(paramsFromLocation());
   writeForm(initial); syncHouseNote(); updateOrgBar();
+  pushLocation(initial);
   syncClear();
   setBarCollapsed(Object.keys(initial).length > 0);
   initialBbox = initial.bbox || '';
