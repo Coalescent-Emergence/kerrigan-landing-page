@@ -539,6 +539,7 @@
       var results = (body && Array.isArray(body.results)) ? body.results : [];
       state.total = typeof body.total === 'number' ? body.total : results.length;
       state.results = state.results.concat(results);
+      if (!append) state.interpreted = (body && body.interpreted) || null;
       state.offset = state.results.length;
       if (!append) {
         // A distance search measures from the centre the API used.
@@ -635,15 +636,49 @@
     return wrap;
   }
 
+  // Settings each searched setting or level stands for (plan 300/301 §2-§3: outpatient contains IOP, day treatment and OTP).
+  var OUTPATIENT_SETTINGS = ['outpatient', 'intensive_outpatient', 'day_treatment', 'otp'];
+  var LEVEL_SETTING = { outpatient: 'outpatient', iop: 'intensive_outpatient', php: 'day_treatment', residential: 'residential',
+    hospital_inpatient: 'hospital_inpatient', otp: 'otp', crisis: 'crisis', act: 'community_based' };
+
+  // The setting and level values the current search asked for: chosen, or read from the typed search (interpreted).
+  function searchedCare() {
+    var p = state.params || {};
+    var it = state.interpreted;
+    var split = function (v) { return v ? String(v).split(',').filter(Boolean) : []; };
+    var settings = split(p.setting), levels = split(p.level);
+    if (it && it.filter === 'setting' && it.value) settings.push(it.value);
+    if (it && it.filter === 'level' && it.value) levels.push(it.value);
+    return { settings: settings, levels: levels };
+  }
+
+  // Two setting tags per card. Under a setting or level search they lead with what matched (tracker 300: a
+  // program stating outpatient, IOP, day treatment and residential must read Residential under Residential),
+  // then fill in list order. A level with no matching setting shows the level's own name (its label before " · ").
   function compactTags(r) {
     var f = r.facets || {};
-    var out = [];
-    var st = f.setting && f.setting.value;
-    if (Array.isArray(st) && st.length) {
-      var labels = Array.isArray(f.setting.labels) && f.setting.labels.length === st.length ? f.setting.labels : st.map(humanize);
-      labels.slice(0, 2).forEach(function (l) { out.push(l); });
+    var st = f.setting && Array.isArray(f.setting.value) ? f.setting.value : [];
+    var labels = st.length && Array.isArray(f.setting.labels) && f.setting.labels.length === st.length ? f.setting.labels : st.map(humanize);
+    var care = searchedCare();
+    var lead = [];
+    function push(t) { if (t && lead.indexOf(t) === -1) lead.push(t); }
+    function wantSettings(list) {
+      list.forEach(function (s) {
+        var want = s === 'outpatient' ? OUTPATIENT_SETTINGS : [s];
+        st.forEach(function (v, i) { if (want.indexOf(v) !== -1) push(labels[i]); });
+      });
     }
-    return out;
+    wantSettings(care.settings);
+    care.levels.forEach(function (l) {
+      var before = lead.length;
+      wantSettings([LEVEL_SETTING[l] || l]);
+      if (lead.length > before) return;
+      var lv = f.level && Array.isArray(f.level.value) ? f.level.value : [];
+      var i = lv.indexOf(l);
+      if (i !== -1 && Array.isArray(f.level.labels) && f.level.labels[i]) push(String(f.level.labels[i]).split(' \u00b7 ')[0]);
+    });
+    labels.forEach(push);
+    return lead.slice(0, 2);
   }
 
   // ── facts as a matrix: one row per fact, one icon per program ─────────
@@ -1052,7 +1087,9 @@
       var gh = el('div', 'finder-group-head');
       gh.appendChild(el('h3', 'finder-group-name', r0.name));
       var a = [r0.street, r0.street2, [r0.town, r0.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-      gh.appendChild(el('p', 'finder-addr', a + ' · ' + members.length + ' programs'));
+      // The group's one address carries the distance (its rows leave it out).
+      var gd = distanceText(r0);
+      gh.appendChild(el('p', 'finder-addr', a + ' · ' + members.length + ' programs' + (gd ? ' \u00b7\u00a0' + gd : '')));
       if (r0.phone) {
         var ph = el('p', 'finder-phone');
         if (TEL_RE.test(String(r0.phone))) { var al = el('a', null, r0.phone); al.href = 'tel:' + String(r0.phone).replace(/[^0-9+]/g, ''); ph.appendChild(al); }
