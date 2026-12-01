@@ -1,4 +1,4 @@
-.PHONY: care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check
+.PHONY: csp-check care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check
 
 serve-lan:
 	@IP=$$(hostname -I | awk '{print $$1}'); \
@@ -83,3 +83,12 @@ domain-check:
 # the stub API (scripts/finder-stub-api.mjs) with FINDER_BASE_URL set to the served site; needs geckodriver (:4444).
 org-check:
 	node scripts/finder-org-check.mjs
+
+# Script integrity and CSP, site-wide (Kerrigan tracker 274, P3). Builds the production config with drafts
+# into public-csp/ (twice), serves it on 127.0.0.1:1316 and checks every page in headless Firefox: a positive
+# control must trip, then the CSP meta, no inline script, PostHog with SRI, 0 violations, the finder map and the
+# draft content/csp-fixture/ shortcodes. Then proves the normal build never ships the fixture.
+# Needs Node 22+, hugo and geckodriver (:4444). Live mode: node scripts/finder-csp-check.mjs --live <url>...
+csp-check:
+	node scripts/finder-csp-check.mjs
+	hugo --gc --minify && test ! -e public/csp-fixture

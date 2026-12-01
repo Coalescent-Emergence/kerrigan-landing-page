@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  {{/* ── Content-Security-Policy: before any script (tracker 274, P3) ── */}}
+  {{ partial "csp.html" . }}
+
   {{/* ── SEO ─────────────────────────────────────── */}}
   <title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   {{ if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
@@ -24,6 +27,7 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:image" content="{{ $ogImage | absURL }}">
+  {{ with .Params.image_alt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}
   {{ if not .Params.image }}<meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">{{ else if .Params.imageWidth }}<meta property="og:image:width" content="{{ .Params.imageWidth }}">
   <meta property="og:image:height" content="{{ .Params.imageHeight }}">{{ end }}
@@ -51,131 +55,31 @@
   <link rel="stylesheet" href="{{ $designSystem.RelPermalink }}" integrity="{{ $designSystem.Data.Integrity }}">
   {{ end }}
 
+  {{/* ── Analytics ────────────────────────────────
+       No inline script (tracker 274, P3; layouts/partials/csp.html): every block is a
+       fingerprinted file with SRI. Templated values ride on data- attributes of the script's own
+       tag. Deferred, so they keep this order and run once the document has parsed. */}}
   {{ if .Site.Params.analyticsEnabled }}
     {{ with .Site.Params.posthogKey }}
-      <script>
-        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing start_batch_senders stop_batch_senders set_person_properties set_person_properties_for_flags remove_person_properties group set_group_properties set_group_properties_once remove_group_properties reset_group_properties reset_group_properties_once capture_once capture_analytics random_url random_key isFeatureEnabled get_distinct_id getGroups get_session_id get_session_replay_url get_property set_property get_feature_flag get_feature_flag_payload reload_feature_flags updateEarlyAccessFeatureEnrollment getFlags get_flag_variants register_for_session remove_for_session unregister_for_session",n=0;n<o.split(" ").length;n++)g(u,o.split(" ")[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('{{ . }}', {
-          api_host: '{{ $.Site.Params.posthogHost }}',
-          person_profiles: 'identified_only',
-          capture_pageview: true,
-          capture_pageleave: true,
-        });
-      </script>
+      {{/* posthog-js 1.450.0 dist/array.no-external.js, byte-for-byte from the npm tarball
+           (registry integrity sha512-KsjBOy0At8HFm8aYIb3zZ+0oYdOeAMCDkGcvM4po/N08K+nyvFNJgqHL2DzyVXkN0FiB6lvdWzjbZk7QQbxJCQ==;
+           file sha256 f470ba2259264ac1327765f56543ee8ffc2a4ba9f4c8484419378050f4a98e8c). Not
+           re-minified. The no-external build never loads script from PostHog's CDN: no remote
+           config, surveys, session recording or toolbar; the site uses init, capture, identify. */}}
+      {{ $ph := resources.Get "js/vendor/posthog-1.450.0.no-external.js" | fingerprint }}
+      {{ $phInit := slice (resources.Get "js/internal-traffic.js") (resources.Get "js/posthog-init.js") | resources.Concat "js/posthog-init.bundle.js" | minify | fingerprint }}
+      <script src="{{ $ph.RelPermalink }}" integrity="{{ $ph.Data.Integrity }}" defer></script>
+      <script src="{{ $phInit.RelPermalink }}" integrity="{{ $phInit.Data.Integrity }}" data-posthog-key="{{ . }}" data-posthog-host="{{ $.Site.Params.posthogHost }}" defer></script>
     {{ end }}
 
     {{ with .Site.Params.ga4MeasurementId }}
+      {{ $ga4 := resources.Get "js/ga4-init.js" | minify | fingerprint }}
       <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '{{ . }}');
-      </script>
+      <script src="{{ $ga4.RelPermalink }}" integrity="{{ $ga4.Data.Integrity }}" data-ga4-id="{{ . }}" defer></script>
     {{ end }}
 
-    {{ with .Site.Params.clarityProjectId }}
-      <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "{{ . }}");
-      </script>
-    {{ end }}
-
-    <script>
-      (function () {
-        const fired = new Set();
-
-        function once(key, fn) {
-          if (fired.has(key)) return;
-          fired.add(key);
-          fn();
-        }
-
-        function trackEvent(name, props) {
-          const eventProps = props || {};
-          if (window.posthog && typeof window.posthog.capture === 'function') {
-            window.posthog.capture(name, eventProps);
-          }
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', name, eventProps);
-          }
-          if (typeof window.clarity === 'function') {
-            window.clarity('event', name);
-          }
-        }
-
-        function getUtmProps() {
-          const params = new URLSearchParams(window.location.search);
-          const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-          const props = {};
-          keys.forEach((key) => {
-            const value = params.get(key);
-            if (value) props[key] = value;
-          });
-          return props;
-        }
-
-        const baseProps = {
-          page_path: window.location.pathname,
-          referrer: document.referrer || '',
-          ...getUtmProps(),
-        };
-
-        once('page_load', function () {
-          trackEvent('lp_page_view', baseProps);
-        });
-
-        if (window.location.pathname.startsWith('/privacy')) {
-          once('privacy_view', function () {
-            trackEvent('privacy_view', baseProps);
-          });
-        }
-
-        document.addEventListener('click', function (event) {
-          const target = event.target.closest('[data-analytics-event]');
-          if (!target) return;
-          const name = target.getAttribute('data-analytics-event');
-          const label = target.getAttribute('data-analytics-label') || '';
-          trackEvent(name, { ...baseProps, label });
-        });
-
-        // This script runs in <head>, before the form exists, so the form is
-        // looked up once the document has parsed. Wired inline it found nothing
-        // and neither listener was ever attached.
-        function wireAccessForm() {
-          const accessForm = document.querySelector('#access form');
-          if (!accessForm) return;
-          let formStarted = false;
-          accessForm.addEventListener('input', function () {
-            if (formStarted) return;
-            formStarted = true;
-            trackEvent('access_form_start', baseProps);
-          });
-
-          accessForm.addEventListener('submit', function () {
-            // person_profiles is identified_only, so without identify() no person
-            // is ever created. Identifying by email merges the visitor's earlier
-            // anonymous page views into the request (gtm/analytics-spec.md section 3).
-            var emailEl = accessForm.querySelector('input[name="email"]');
-            var nameEl = accessForm.querySelector('input[name="name"]');
-            if (emailEl && emailEl.value && window.posthog && typeof window.posthog.identify === 'function') {
-              var email = emailEl.value.trim().toLowerCase();
-              posthog.identify(email, { email: email, name: nameEl ? nameEl.value : '' });
-            }
-            trackEvent('access_form_submit', { ...baseProps, label: 'access_request' });
-          });
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', wireAccessForm);
-        } else {
-          wireAccessForm();
-        }
-      })();
-    </script>
+    {{ $analytics := resources.Get "js/analytics.js" | minify | fingerprint }}
+    <script src="{{ $analytics.RelPermalink }}" integrity="{{ $analytics.Data.Integrity }}" defer></script>
   {{ end }}
 </head>
 <body>
@@ -183,97 +87,7 @@
 
   {{/* First-touch attribution capture: runs regardless of analyticsEnabled so
        every Formspree lead carries real source data instead of showing $direct. */}}
-  <script>
-    (function () {
-      var STORAGE_KEY = 'kerrigan_attribution';
-      var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-
-      function readStored() {
-        try {
-          return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function writeStored(data) {
-        try {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (e) {}
-      }
-
-      function referrerHost(ref) {
-        try {
-          return new URL(ref).hostname;
-        } catch (e) {
-          return '';
-        }
-      }
-
-      var attribution = readStored();
-      if (!attribution.captured) {
-        var params = new URLSearchParams(window.location.search);
-        attribution = {
-          captured: true,
-          referrer: document.referrer || '',
-          landing_page: window.location.pathname,
-        };
-        UTM_KEYS.forEach(function (key) {
-          var value = params.get(key);
-          if (value) attribution[key] = value;
-        });
-        // No tags on arrival but the visitor came from LinkedIn: name the source
-        // and say it was inferred, so it is never mistaken for a tagged click.
-        if (!attribution.utm_source && /(^|\.)(linkedin\.com|lnkd\.in)$/.test(referrerHost(attribution.referrer))) {
-          attribution.utm_source = 'linkedin';
-          attribution.utm_medium = 'inferred-from-referrer';
-        }
-        writeStored(attribution);
-      }
-
-      var fieldMap = {
-        utm_source: 'access-utm-source',
-        utm_medium: 'access-utm-medium',
-        utm_campaign: 'access-utm-campaign',
-        utm_term: 'access-utm-term',
-        utm_content: 'access-utm-content',
-        referrer: 'access-referrer',
-        landing_page: 'access-landing-page',
-      };
-
-      Object.keys(fieldMap).forEach(function (key) {
-        var el = document.getElementById(fieldMap[key]);
-        if (el && attribution[key]) el.value = attribution[key];
-      });
-
-      // Carry the stored post tag to the signup page so the trial records which post sent
-      // the visitor. Runs after the capture above, so a tag on this very URL counts.
-      // Only well-formed values are forwarded; nothing is added when no tag is stored.
-      var SIGNUP_URL = {{ .Site.Params.signupUrl | default "" }};
-      var CARRY_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-      var TAG_RE = /^[a-z0-9_-]{1,64}$/;
-      if (SIGNUP_URL) {
-        var carry = [];
-        CARRY_KEYS.forEach(function (key) {
-          var v = String(attribution[key] || '').toLowerCase();
-          if (TAG_RE.test(v)) carry.push([key, v]);
-        });
-        if (carry.length) {
-          document.querySelectorAll('a[href]').forEach(function (a) {
-            var href = a.getAttribute('href');
-            if (href.indexOf(SIGNUP_URL) !== 0) return;
-            var rest = href.slice(SIGNUP_URL.length);
-            if (rest !== '' && !/^[?#]/.test(rest)) return;
-            var hash = '';
-            var h = rest.indexOf('#');
-            if (h >= 0) { hash = rest.slice(h); rest = rest.slice(0, h); }
-            var q = new URLSearchParams(rest.replace(/^\?/, ''));
-            carry.forEach(function (kv) { if (!q.has(kv[0])) q.set(kv[0], kv[1]); });
-            a.setAttribute('href', SIGNUP_URL + '?' + q.toString() + hash);
-          });
-        }
-      }
-    })();
-  </script>
+  {{ $attribution := resources.Get "js/attribution.js" | minify | fingerprint }}
+  <script src="{{ $attribution.RelPermalink }}" integrity="{{ $attribution.Data.Integrity }}" data-signup-url="{{ .Site.Params.signupUrl | default "" }}"></script>
 </body>
 </html>

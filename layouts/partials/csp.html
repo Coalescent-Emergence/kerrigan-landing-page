@@ -1,0 +1,45 @@
+{{- /* Site CSP (Kerrigan tracker 274, P3; plan docs/plans/274-finder-signin.md on branch
+       plan/274-finder-signin). latentworx.com is GitHub Pages and cannot send headers, so the
+       policy is a <meta> placed before every script on every page. Only this site's own files
+       (and the pinned MapLibre build on the finder) may run; there is no inline script anywhere.
+       A meta CSP cannot carry frame-ancestors, report-uri or sandbox (CSP3 3.3), so finder.js
+       hides its sign-in controls when framed. Styles and images stay open (Google Fonts,
+       jsdelivr CSS, map tiles). Checked by `make csp-check` (scripts/finder-csp-check.mjs). */ -}}
+{{- with site.Params.ga4MeasurementId -}}
+  {{- errorf "csp.html: ga4MeasurementId is set but GA4's script and connect hosts are not in the CSP; add them here before enabling GA4" -}}
+{{- end -}}
+{{- with site.Params.clarityProjectId -}}
+  {{- errorf "csp.html: clarityProjectId is set but Clarity is neither loaded by the templates nor allowed by the CSP" -}}
+{{- end -}}
+{{- $finder := eq site.Params.finderEnabled true -}}
+{{- $script := slice "'self'" -}}
+{{- $connect := slice "'self'" -}}
+{{- if $finder -}}
+  {{- /* layouts/_default/finder.html loads exactly this file, with SRI. */ -}}
+  {{- $script = $script | append "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" -}}
+  {{- range slice site.Params.finderApiBase site.Params.kerrApiBase -}}
+    {{- with . -}}
+      {{- $u := urls.Parse . -}}
+      {{- $connect = $connect | append (printf "%s://%s" $u.Scheme $u.Host) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* Basemaps in assets/js/finder.js (BASEMAPS): OpenFreeMap styles, tiles, glyphs; USGS imagery. */ -}}
+  {{- $connect = $connect | append "https://tiles.openfreemap.org" "https://basemap.nationalmap.gov" -}}
+{{- end -}}
+{{- if and site.Params.analyticsEnabled site.Params.posthogKey site.Params.posthogHost -}}
+  {{- /* Events go to the API host; the project's remote config JSON (/array/<key>/config, data only,
+         never run as script) comes from its assets host, named the way PostHog's own loader does. */ -}}
+  {{- $u := urls.Parse site.Params.posthogHost -}}
+  {{- $connect = $connect | append (printf "%s://%s" $u.Scheme $u.Host) -}}
+  {{- $connect = $connect | append (printf "%s://%s" $u.Scheme (replace $u.Host ".i.posthog.com" "-assets.i.posthog.com")) -}}
+{{- end -}}
+{{- $d := slice
+  (printf "script-src %s" (delimit $script " "))
+  (printf "connect-src %s" (delimit ($connect | uniq) " "))
+  (cond $finder "worker-src blob:" "")
+  "frame-src https://www.youtube-nocookie.com"
+  "object-src 'none'"
+  "base-uri 'self'"
+-}}
+{{- $out := slice -}}{{- range $d -}}{{- with . -}}{{- $out = $out | append . -}}{{- end -}}{{- end -}}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $out "; " }}">

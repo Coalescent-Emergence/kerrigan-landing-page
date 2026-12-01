@@ -43,16 +43,24 @@ let failed = false;
 try {
   for (const [name, w, h] of [['desktop', 1400, 900], ['phone', 375, 800]]) {
     await wd('POST', `/session/${sid}/window/rect`, { width: w, height: h });
-    await wd('POST', `/session/${sid}/url`, { url });
-    await new Promise((r) => setTimeout(r, 4000));
     // Firefox headless will not make the window narrower than ~500px, so the phone width is a
-    // same-origin 375px iframe of the same page, probed through its own document.
-    const script = name === 'phone'
-      ? `const done = arguments[arguments.length - 1]; document.body.innerHTML = ''; const f = document.createElement('iframe');
-         f.src = location.href; f.style.cssText = 'width:${w}px;height:${h}px;border:0'; document.body.append(f);
-         f.onload = () => setTimeout(() => { const probe = new Function(${JSON.stringify(PROBE)}); done(probe.call(null, f.contentDocument)); }, 3000);`
-      : `const probe = new Function(${JSON.stringify(PROBE)}); return probe.call(null, document);`;
-    const res = await wd('POST', `/session/${sid}/execute/${name === 'phone' ? 'async' : 'sync'}`, { script, args: [] });
+    // 375px iframe of the page, probed from inside the frame. The frame's parent is about:blank:
+    // the site CSP (frame-src, tracker 274 P3) blocks a same-origin frame inside the page itself.
+    let res;
+    if (name === 'phone') {
+      await wd('POST', `/session/${sid}/url`, { url: 'about:blank' });
+      await wd('POST', `/session/${sid}/execute/async`, { script: `const done = arguments[arguments.length - 1]; const f = document.createElement('iframe');
+         f.src = ${JSON.stringify(url)}; f.style.cssText = 'width:${w}px;height:${h}px;border:0'; f.onload = () => done(1); document.body.append(f);`, args: [] });
+      await new Promise((r) => setTimeout(r, 3000));
+      const frame = await wd('POST', `/session/${sid}/element`, { using: 'css selector', value: 'iframe' });
+      await wd('POST', `/session/${sid}/frame`, { id: frame });
+      res = await wd('POST', `/session/${sid}/execute/sync`, { script: PROBE, args: [] });
+      await wd('POST', `/session/${sid}/frame/parent`, {});
+    } else {
+      await wd('POST', `/session/${sid}/url`, { url });
+      await new Promise((r) => setTimeout(r, 4000));
+      res = await wd('POST', `/session/${sid}/execute/sync`, { script: PROBE, args: [] });
+    }
     console.log(name, JSON.stringify(res, null, 1));
     const want = ['/', '/articles/', '/finder/'];
     // The page's own pill carries aria-current=page (finder on /finder/, Articles on /articles/);
