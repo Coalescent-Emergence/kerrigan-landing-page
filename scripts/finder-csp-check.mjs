@@ -254,7 +254,7 @@ if (!live) {
 }
 
 await new Promise((ok) => server.listen(PORT, '127.0.0.1', ok));
-const sess = await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', webSocketUrl: true, 'moz:firefoxOptions': { args: ['-headless'] } } } });
+const sess = await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', webSocketUrl: true, 'moz:firefoxOptions': { args: ['-headless'], prefs: { 'webgl.force-enabled': true } } } } });
 const sid = sess.sessionId;
 let socket;
 try {

@@ -45,12 +45,14 @@ jobs:
           tar -C "$HOME/bin" -xzf /tmp/hugo.tar.gz hugo
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
+      # libgl1/libegl1/libgl1-mesa-dri: Mesa software GL, so headless Firefox has WebGL and the CSP
+      # check can render the finder map (without it: FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS, tracker 274 P3).
       - name: Install Firefox and geckodriver
         run: |
           SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO=sudo
           $SUDO apt-get update
-          $SUDO apt-get install -y --no-install-recommends xz-utils bzip2 ca-certificates curl libgtk-3-0 libdbus-glib-1-2 libasound2t64 libx11-xcb1 libxtst6 libxt6 || \
-            $SUDO apt-get install -y --no-install-recommends xz-utils bzip2 ca-certificates curl libgtk-3-0 libdbus-glib-1-2 libasound2 libx11-xcb1 libxtst6 libxt6
+          $SUDO apt-get install -y --no-install-recommends xz-utils bzip2 ca-certificates curl libgtk-3-0 libdbus-glib-1-2 libasound2t64 libx11-xcb1 libxtst6 libxt6 libgl1 libegl1 libgl1-mesa-dri || \
+            $SUDO apt-get install -y --no-install-recommends xz-utils bzip2 ca-certificates curl libgtk-3-0 libdbus-glib-1-2 libasound2 libx11-xcb1 libxtst6 libxt6 libgl1 libegl1 libgl1-mesa-dri
           curl -fsSL "https://download.mozilla.org/?product=firefox-latest&os=linux64&lang=en-US" -o /tmp/firefox.tar
           mkdir -p "$HOME/firefox" && tar -C "$HOME" -xf /tmp/firefox.tar
           curl -fsSL "https://github.com/mozilla/geckodriver/releases/download/v${GECKODRIVER_VERSION}/geckodriver-v${GECKODRIVER_VERSION}-linux64.tar.gz" | tar -C "$HOME/bin" -xz
