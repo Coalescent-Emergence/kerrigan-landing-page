@@ -23,6 +23,7 @@
     <a class="toc-top" href="#article-title">Back to top</a>
   </details>
 </nav>
-<script>(function(){var d=document.getElementById('toc-details');if(d&&window.matchMedia('(max-width:1179px)').matches)d.open=false;})();</script>
+{{- $collapse := resources.Get "js/article-toc-collapse.js" | minify | fingerprint }}
+<script src="{{ $collapse.RelPermalink }}" integrity="{{ $collapse.Data.Integrity }}"></script>
 <a class="toc-fab" href="#contents">Contents &uarr;</a>
 {{- end -}}
