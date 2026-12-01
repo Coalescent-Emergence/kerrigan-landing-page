@@ -8,7 +8,20 @@
 // interpreted. Every /finder/v1/search query string is logged: GET /finder/__requests lists them,
 // DELETE /finder/__requests clears the log (scripts/finder-controls-check.mjs request waiter).
 //   node scripts/finder-stub-api.mjs [port]      (default 1314; pair with deploy/finder-stub.toml)
+//
+// Web sessions (Kerrigan tracker 274, P1; contract in docs/plans/274 plan of record): POST
+// /api/auth/web/{redeem,refresh,logout} with the __Host-kerr_web httpOnly cookie, the rotation
+// table (rows 1-6: rotate, 60 s grace served once, retired-hash reuse kills the session), the
+// exact-Origin and JSON guards (403 / 415), and the legacy body-mode /api/auth/logout and
+// /api/auth/refresh for the sessionStorage upgrade path. Access JWTs live ACCESS_TTL s (default 10).
+// Bearer routes: /api/me, /finder/v1/me/shortlists, /finder/v1/me/residences/{id}.
+// Control routes for scripts/finder-session-check.mjs (never in the real API):
+//   POST /__stub/reset · POST /__stub/link?user=<id> -> {token} · POST /__stub/legacy?mode=ok|expired|dead|500|neterr
+//   POST /__stub/flags {dropRefresh:n, delayRefreshMs, graceMs, logoutStatus} · GET /__stub/state
+// Users: counselor, staff-mfa (MFA, ops.system_admin), pilot (pilot-named, MFA not enrolled):
+// a link signs in every class alike, as Kerrigan's link redeem does.
 import { createServer } from 'node:http';
+import { createHash, randomBytes } from 'node:crypto';
 
 const PORT = Number(process.argv[2] || 1314);
 const FPS = { id: 'org-mcd-6bdda43a-029f-46fb-a67f-d655e6edc8ad', name: 'Family Preservation Services' };
@@ -62,16 +75,229 @@ export function search(params) {
 
 const requests = []; // query strings of /finder/v1/search, in order
 
-createServer((req, res) => {
+const WEB_ORIGINS = (process.env.WEB_SESSION_ORIGINS || 'http://127.0.0.1:1313').split(',').map((x) => x.trim()).filter(Boolean);
+const ACCESS_TTL = Number(process.env.ACCESS_TTL || 10); // s; Kerrigan prod is 900
+const REFRESH_TTL = 604800; // s, REFRESH_TOKEN_DURATION
+const COOKIE = '__Host-kerr_web';
+const USERS = {
+  counselor: { email: 'counselor@stub.example', role: 'therapist' },
+  'staff-mfa': { email: 'staff@stub.example', role: 'admin', mfa: true, roles: ['ops.system_admin'] },
+  pilot: { email: 'pilot@stub.example', role: 'therapist', pilot: true, mfa: false },
+};
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const rnd = () => randomBytes(24).toString('base64url');
+const now = () => Date.now();
+
+let st;
+function reset() {
+  st = {
+    links: new Map(), // token -> { user, used }
+    sessions: new Map(), // id -> { user, hash, prev, prevUntil, graceUsed, graceNext, retired: Set, expires, lastAccess }
+    access: new Map(), // jwt -> { sid, exp } (legacy sessions use sid 'legacy:<id>')
+    legacy: new Map(), // id -> { mode, refresh, alive }
+    flags: { dropRefresh: 0, delayRefreshMs: 0, graceMs: 60000, logoutStatus: 0 },
+    log: [], inflight: 0, maxInflight: 0,
+  };
+}
+reset();
+
+function mintAccess(sid, user) {
+  const iat = Math.floor(now() / 1000);
+  const b = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const jwt = b({ alg: 'none', typ: 'JWT' }) + '.' + b({ sub: user, session_id: sid, iat, exp: iat + ACCESS_TTL }) + '.' + rnd();
+  st.access.set(jwt, { sid, exp: (iat + ACCESS_TTL) * 1000 });
+  const s = st.sessions.get(sid);
+  if (s) s.lastAccess = jwt;
+  return jwt;
+}
+// The session a bearer token belongs to, if it is unexpired and the session still exists.
+function bearer(req) {
+  const m = /^Bearer (.+)$/.exec(req.headers.authorization || '');
+  const a = m && st.access.get(m[1]);
+  if (!a || a.exp <= now()) return null;
+  if (a.sid.startsWith('legacy:')) { const l = st.legacy.get(a.sid.slice(7)); return l && l.alive ? { sid: a.sid, legacy: l } : null; }
+  const s = st.sessions.get(a.sid);
+  return s ? { sid: a.sid, s } : null;
+}
+function cookies(req) {
+  return (req.headers.cookie || '').split(';').map((c) => c.trim()).filter((c) => c.startsWith(COOKIE + '=')).map((c) => c.slice(COOKIE.length + 1));
+}
+const setCookie = (res, tok) => res.setHeader('Set-Cookie', `${COOKIE}=${tok}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${REFRESH_TTL}`);
+const clearCookie = (res) => res.setHeader('Set-Cookie', `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+function findByHash(h) {
+  for (const [id, s] of st.sessions) {
+    if (s.hash === h) return { id, s, row: 'current' };
+    if (s.prev === h) return { id, s, row: 'prev' };
+  }
+  for (const [id, s] of st.sessions) if (s.retired.has(h)) return { id, s, row: 'retired' };
+  return null;
+}
+function newSession(user) {
+  const id = randomBytes(8).toString('hex');
+  const tok = rnd();
+  st.sessions.set(id, { user, hash: sha(tok), prev: null, prevUntil: 0, graceUsed: false, graceNext: null, retired: new Set(), expires: now() + REFRESH_TTL * 1000, lastAccess: null });
+  return { id, tok };
+}
+function body(req) {
+  return new Promise((ok) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => { try { ok(b ? JSON.parse(b) : {}); } catch { ok(null); } }); });
+}
+const send = (res, code, obj) => { res.statusCode = code; if (obj === undefined) res.end(); else res.end(JSON.stringify(obj)); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// /api/auth/web/*: exact Origin, JSON only, credentialed CORS for the allowed origin.
+function webGuard(req, res) {
+  const origin = req.headers.origin || '';
+  if (WEB_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Headers', 'accept, content-type');
+    res.setHeader('Access-Control-Allow-Methods', 'POST');
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') { send(res, 204); return false; }
+  if (!WEB_ORIGINS.includes(origin)) { send(res, 403, { error: { code: 'forbidden_origin' } }); return false; }
+  if (!/^application\/json\b/.test(req.headers['content-type'] || '')) { send(res, 415, { error: { code: 'unsupported_media_type' } }); return false; }
+  return true;
+}
+
+async function web(route, req, res, entry) {
+  const cs = cookies(req);
+  entry.cookie = cs.length;
+  if (cs.length > 1) { // duplicate cookies: every presented session goes
+    cs.forEach((c) => { const f = findByHash(sha(c)); if (f) st.sessions.delete(f.id); });
+    clearCookie(res);
+    if (route !== 'redeem') return send(res, 401, { error: { code: 'unauthorized' } });
+  }
+  const b = await body(req);
+  if (route === 'redeem') {
+    const l = b && st.links.get(b.token);
+    if (!l || l.used) return send(res, 400, { error: { code: 'invalid_or_expired_token' } });
+    l.used = true;
+    const { id, tok } = newSession(l.user);
+    cs.forEach((c) => { const f = findByHash(sha(c)); if (f) st.sessions.delete(f.id); }); // incoming session, after the mint
+    setCookie(res, tok);
+    return send(res, 200, { access_token: mintAccess(id, l.user), email: USERS[l.user].email, role: USERS[l.user].role });
+  }
+  if (route === 'logout') {
+    if (st.flags.logoutStatus) return send(res, st.flags.logoutStatus, { error: { message: 'stub failure' } });
+    const f = cs.length === 1 ? findByHash(sha(cs[0])) : null;
+    clearCookie(res);
+    if (!f) return send(res, 401, { error: { code: 'unauthorized' } });
+    st.sessions.delete(f.id);
+    return send(res, 204);
+  }
+  // refresh: the rotation table.
+  st.inflight++; st.maxInflight = Math.max(st.maxInflight, st.inflight);
+  try {
+    const h = cs.length === 1 ? sha(cs[0]) : null;
+    const f = h && findByHash(h);
+    let out;
+    if (!f) out = [401]; // row 6
+    else if (f.row === 'retired') { st.sessions.delete(f.id); out = [401]; entry.row = 5; } // row 5: reuse kills the session
+    else if (f.row === 'current') {
+      if (f.s.expires <= now()) { st.sessions.delete(f.id); out = [401]; entry.row = 2; } else {
+        if (f.s.prev) f.s.retired.add(f.s.prev);
+        const next = rnd();
+        Object.assign(f.s, { prev: f.s.hash, prevUntil: now() + st.flags.graceMs, graceUsed: false, graceNext: next, hash: sha(next), expires: now() + REFRESH_TTL * 1000 });
+        out = [200, next, mintAccess(f.id, f.s.user)]; entry.row = 1;
+      }
+    } else if (f.s.prevUntil > now() && !f.s.graceUsed && f.s.graceNext) { // row 3: same B once
+      const next = f.s.graceNext;
+      Object.assign(f.s, { graceUsed: true, graceNext: null });
+      out = [200, next, mintAccess(f.id, f.s.user)]; entry.row = 3;
+    } else { st.sessions.delete(f.id); out = [401]; entry.row = 4; }
+    if (st.flags.delayRefreshMs) await sleep(st.flags.delayRefreshMs);
+    // A lost answer: the session has rotated but the page never sees B. A 502 (what the proxy answers
+    // when the backend connection drops) rather than a reset socket: Firefox re-sends a POST whose
+    // reused connection resets before any byte, within 1 ms, which would hide the page's own retry.
+    if (st.flags.dropRefresh > 0) { st.flags.dropRefresh--; entry.dropped = true; return send(res, 502, { error: 'stub: answer lost' }); }
+    if (out[0] !== 200) return send(res, 401, { error: { code: 'unauthorized' } });
+    setCookie(res, out[1]);
+    return send(res, 200, { access_token: out[2], email: USERS[f.s.user].email, role: USERS[f.s.user].role });
+  } finally { st.inflight--; }
+}
+
+// Body-mode (pre-274) tokens for the sessionStorage upgrade path.
+function legacyIssue(mode) {
+  const id = randomBytes(6).toString('hex');
+  const refresh = rnd();
+  st.legacy.set(id, { mode, refresh, alive: true });
+  const iat = Math.floor(now() / 1000);
+  const exp = mode === 'ok' || mode === '500' || mode === 'neterr' ? iat + 600 : iat - 1;
+  const access = 'legacy.' + Buffer.from(JSON.stringify({ iat, exp })).toString('base64url') + '.' + rnd();
+  st.access.set(access, { sid: 'legacy:' + id, exp: exp * 1000 });
+  if (mode === 'dead') st.legacy.get(id).refresh = null; // refresh token already gone server-side
+  return { id, access, refresh };
+}
+
+createServer(async (req, res) => {
   const u = new URL(req.url, 'http://stub');
+  const entry = { at: now(), method: req.method, path: u.pathname };
+  if (!u.pathname.startsWith('/__stub/') && req.method !== 'OPTIONS') st.log.push(entry);
+  res.setHeader('content-type', 'application/json');
+  const web_ = /^\/api\/auth\/web\/(redeem|refresh|logout)$/.exec(u.pathname);
+  if (web_) {
+    if (!webGuard(req, res)) { entry.status = res.statusCode; return; }
+    await web(web_[1], req, res, entry);
+    entry.status = res.statusCode;
+    return;
+  }
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'authorization, accept, content-type');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, DELETE, OPTIONS');
-  res.setHeader('content-type', 'application/json');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   if (req.method === 'OPTIONS') { res.statusCode = 204; res.end(); return; }
   if (u.pathname === '/finder/__requests') {
     if (req.method === 'DELETE') requests.length = 0;
     res.end(JSON.stringify(requests)); return;
+  }
+  if (u.pathname.startsWith('/__stub/')) {
+    const c = u.pathname.slice(8);
+    if (c === 'reset') { reset(); return send(res, 200, { ok: true }); }
+    if (c === 'link') { const user = u.searchParams.get('user') || 'counselor'; if (!USERS[user]) return send(res, 400, {}); const t = rnd(); st.links.set(t, { user, used: false }); return send(res, 200, { token: t }); }
+    if (c === 'legacy') return send(res, 200, legacyIssue(u.searchParams.get('mode') || 'ok'));
+    if (c === 'flags') { Object.assign(st.flags, await body(req)); st.maxInflight = st.inflight; return send(res, 200, st.flags); }
+    if (c === 'state') {
+      return send(res, 200, {
+        flags: st.flags, maxInflight: st.maxInflight, log: st.log,
+        sessions: [...st.sessions.entries()].map(([id, s]) => ({ id, user: s.user, graceUsed: s.graceUsed, retired: s.retired.size, lastAccess: s.lastAccess })),
+        legacy: [...st.legacy.entries()].map(([id, l]) => ({ id, mode: l.mode, alive: l.alive })),
+      });
+    }
+    return send(res, 404, {});
+  }
+  if (u.pathname === '/api/auth/logout' && req.method === 'POST') {
+    const m = /^Bearer (.+)$/.exec(req.headers.authorization || '');
+    const a = m && st.access.get(m[1]);
+    const l = a && a.sid.startsWith('legacy:') ? st.legacy.get(a.sid.slice(7)) : null;
+    if (l && l.mode === 'neterr') { entry.status = 'dropped'; req.socket.destroy(); return; }
+    if (l && l.mode === '500') { entry.status = 500; return send(res, 500, { error: { message: 'stub failure' } }); }
+    const b = bearer(req);
+    if (!b) { entry.status = 401; return send(res, 401, { error: { message: 'unauthorized' } }); }
+    if (b.legacy) b.legacy.alive = false; else st.sessions.delete(b.sid);
+    entry.status = 204; return send(res, 204);
+  }
+  if (u.pathname === '/api/auth/refresh' && req.method === 'POST') { // body mode, legacy sessions only
+    const b = await body(req);
+    for (const [id, l] of st.legacy) {
+      if (l.alive && l.refresh && b && l.refresh === b.refresh_token) {
+        l.refresh = rnd();
+        const iat = Math.floor(now() / 1000);
+        const access = 'legacy.' + Buffer.from(JSON.stringify({ iat, exp: iat + 600 })).toString('base64url') + '.' + rnd();
+        st.access.set(access, { sid: 'legacy:' + id, exp: (iat + 600) * 1000 });
+        entry.status = 200; return send(res, 200, { access_token: access, refresh_token: l.refresh });
+      }
+    }
+    entry.status = 401; return send(res, 401, { error: { message: 'invalid refresh token' } });
+  }
+  if (u.pathname === '/api/me' || u.pathname.startsWith('/finder/v1/me/')) {
+    const b = bearer(req);
+    entry.auth = !!b;
+    if (!b || b.legacy) { entry.status = 401; return send(res, 401, { error: 'unauthorized' }); }
+    entry.status = 200;
+    if (u.pathname === '/api/me') return send(res, 200, { email: USERS[b.s.user].email, role: USERS[b.s.user].role });
+    if (u.pathname === '/finder/v1/me/shortlists') return send(res, 200, { account: b.s.user, shortlists: [] });
+    const r = /^\/finder\/v1\/me\/residences\/(.+)$/.exec(u.pathname);
+    if (r) return send(res, 200, { house_number: '12', street: 'Stub Street', town: 'Norfolk', zip: '23510' });
   }
   if (u.pathname === '/finder/v1/search') {
     requests.push(u.search.replace(/^\?/, ''));

@@ -1,4 +1,4 @@
-.PHONY: csp-check care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check
+.PHONY: csp-check care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check session-check
 
 serve-lan:
 	@IP=$$(hostname -I | awk '{print $$1}'); \
@@ -92,3 +92,10 @@ org-check:
 csp-check:
 	node scripts/finder-csp-check.mjs
 	hugo --gc --minify && test ! -e public/csp-fixture
+
+# Browser check that a finder sign-in lasts and ends on the server (Kerrigan tracker 274, P1): link redeem,
+# new tab, restart, renewal, lost answers, sign-out in every tab, the old sessionStorage upgrade. Needs the
+# CI stub build served on :1313, scripts/finder-stub-api.mjs on :1314 and geckodriver (:4444).
+# Live: node scripts/finder-session-check.mjs --target <origin> [--link <emailed link>] (exit 2 without a link).
+session-check:
+	node scripts/finder-session-check.mjs
