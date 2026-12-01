@@ -35,7 +35,8 @@
 // URLs (setting=otp, setting=intensive_outpatient, a box with a town, housing-only with setting/level) restore
 // as today's controls; "Search this map area" sends the box alone. Requests are read from the stub API's log
 // (FINDER_STUB_URL, default http://127.0.0.1:1314, GET/DELETE /finder/__requests): with no log those cases print
-// "not applicable: no stub", and fail under --require-stub. The area click needs a WebGL map: without one it
+// "not applicable: no stub", and fail under --require-stub. The area click needs a WebGL map (the maplibre canvas
+// holding a WebGL context): without one it
 // prints "not applicable: no map", and fails under --require-map.
 // Needs geckodriver on GECKO (default http://127.0.0.1:4444) and the page URL as argv[2]:
 //   geckodriver --port 4444 & node scripts/finder-controls-check.mjs http://127.0.0.1:1313/finder/ [--require-stub] [--require-map]
@@ -589,7 +590,11 @@ try {
     }
     { // "Search this map area": the box replaces the town and the distance in the URL and the request.
       await load('town=Richmond&miles=10');
-      const hasMap = await exec(`const a = document.getElementById('finder-area'); if (a) a.hidden = false; return !!document.querySelector('#finder-map canvas.maplibregl-canvas');`);
+      // maplibre adds its canvas even when WebGL is refused (CI's headless Firefox), and the map then never
+      // starts: a map is present only when that canvas holds a WebGL context (getContext returns the one in use).
+      const hasMap = await exec(`const a = document.getElementById('finder-area'); if (a) a.hidden = false;
+        const c = document.querySelector('#finder-map canvas.maplibregl-canvas'); if (!c) return false;
+        try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }`);
       if (!hasMap) na('Search this map area', 'no map', REQUIRE_MAP);
       else if (!stub) na('Search this map area', 'no stub', REQUIRE_STUB);
       else {
