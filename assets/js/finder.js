@@ -2521,7 +2521,6 @@
   // Old URLs (setting=otp, a box with a town) become today's controls; the URL is rewritten to match.
   var initial = window.FinderParams.normaliseParams(paramsFromLocation());
   writeForm(initial); syncHouseNote(); updateOrgBar();
-  pushLocation(initial);
   syncClear();
   setBarCollapsed(Object.keys(initial).length > 0);
   initialBbox = initial.bbox || '';
@@ -2532,5 +2531,8 @@
   // A link in the URL signs in; otherwise a hint renews from the cookie. Lists and street
   // lines load when the session arrives (setSession), so the search does not wait for it.
   landing().then(function (redeemed) { if (!redeemed) wakeSession(); });
+  // After landing() has taken the #t= link token (it reads the fragment synchronously): this
+  // rewrite drops the fragment, so run before it the sign-in link never reached redeem.
+  pushLocation(initial);
   run(initial, false);
 })();
