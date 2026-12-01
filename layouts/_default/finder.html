@@ -8,6 +8,7 @@
 {{- $cert := resources.Get "js/finder-cert.js" | minify | fingerprint -}}
 {{- $street := resources.Get "js/finder-street.js" | minify | fingerprint -}}
 {{- $lists := resources.Get "js/finder-lists.js" | minify | fingerprint -}}
+{{- $params := resources.Get "js/finder-params.js" | minify | fingerprint -}}
 {{- $upgrade := resources.Get "js/finder-upgrade.js" | minify | fingerprint -}}
 {{- $js := resources.Get "js/finder.js" | minify | fingerprint -}}
 {{- $transit := eq site.Params.finderTransit true -}}
@@ -201,21 +202,29 @@
         <label><input type="radio" name="domain" value="crisis"><span>Crisis care</span></label>
         <label><input type="radio" name="domain" value="recovery_housing"><span>Recovery housing</span></label>
       </div></div>
-      <fieldset class="f-group"><legend class="f-label">Setting</legend>
+      <fieldset class="f-group" data-care-group="setting"><legend class="f-label">Setting</legend>
         <div class="chips">
           <label><input type="checkbox" name="setting" value="outpatient"><span>Outpatient</span></label>
           <label><input type="checkbox" name="setting" value="residential"><span>Residential</span></label>
           <label><input type="checkbox" name="setting" value="hospital_inpatient"><span>Hospital inpatient</span></label>
-          <label><input type="checkbox" name="setting" value="otp"><span>Opioid treatment program</span></label>
         </div>
-        <div class="f-sub" data-showif="setting=outpatient"><span class="f-sublabel">Outpatient level</span>
-          <div class="chips"><label><input type="checkbox" name="setting" value="intensive_outpatient"><span>Intensive outpatient only</span></label></div>
-        </div>
-        <div class="f-sub" data-showif="setting=residential|hospital_inpatient"><span class="f-sublabel">Length of stay</span>
+        <div class="f-sub" data-showif="setting=residential|hospital_inpatient;level=residential|hospital_inpatient"><span class="f-sublabel">Length of stay</span>
           <div class="chips">
             <label><input type="checkbox" name="length" value="short_term"><span>Short-term</span></label>
             <label><input type="checkbox" name="length" value="long_term"><span>Long-term</span></label>
           </div>
+        </div>
+      </fieldset>
+      <fieldset class="f-group" data-care-group="level"><legend class="f-label">Level of care</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="level" value="outpatient"><span>Outpatient (1.0)</span></label>
+          <label><input type="checkbox" name="level" value="iop"><span>Intensive outpatient (2.1)</span></label>
+          <label><input type="checkbox" name="level" value="php"><span>Partial hospitalization (2.5)</span></label>
+          <label><input type="checkbox" name="level" value="residential"><span>Residential (3.x; exact level not yet published)</span></label>
+          <label><input type="checkbox" name="level" value="hospital_inpatient"><span>Hospital inpatient (4.0)</span></label>
+          <label><input type="checkbox" name="level" value="otp"><span>Opioid treatment program</span></label>
+          <label><input type="checkbox" name="level" value="crisis"><span>23-hour crisis stabilization</span></label>
+          <label><input type="checkbox" name="level" value="act"><span>Assertive community treatment</span></label>
         </div>
       </fieldset>
         </div></section>
@@ -292,6 +301,7 @@
       <div class="finder-listhead">
         <details class="finder-about"><summary>About these results</summary><p class="finder-lede">Virginia addiction and mental health treatment as listed on FindTreatment.gov. Where the directory says nothing about something you filter on, the result still shows, marked <strong>Unknown</strong>. Call the program to confirm before you refer.</p></details>
         <p id="finder-house-note" class="finder-house-note" role="note" hidden>Recovery houses are listed without a street address or a map pin, to protect residents' privacy. Each listing shows the certifying body and the town.</p>
+        <p id="finder-interpreted" class="finder-house-note" role="note" hidden></p>
         <p id="finder-status" class="finder-status" role="status" aria-live="polite"></p>
         <button id="finder-compare-open" type="button" class="btn btn-secondary" hidden>Compare (0)</button>
         <button id="finder-shortlist-open" type="button" class="btn btn-secondary" hidden>Shortlist (0)</button>
@@ -382,5 +392,6 @@
 {{- $transitJs := resources.Get "js/finder-transit.js" | minify | fingerprint }}
 <script src="{{ $transitJs.RelPermalink }}" integrity="{{ $transitJs.Data.Integrity }}" defer></script>
 {{- end }}
+<script src="{{ $params.RelPermalink }}" integrity="{{ $params.Data.Integrity }}" defer></script>
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}
