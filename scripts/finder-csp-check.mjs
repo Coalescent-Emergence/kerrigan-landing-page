@@ -16,8 +16,8 @@
 //      script:not([src]):not([type="application/json"]):not([type="application/ld+json"]); PostHog
 //      from a fingerprinted /js/vendor/ URL with integrity; 0 violations after load (a listener
 //      installed with BiDi script.addPreloadScript, so it runs before the page's own scripts); on
-//      /finder/ the map fires MapLibre's load event (or, with no WebGL, the style request and the
-//      blob: worker are seen with 0 violations).
+//      /finder/ the map fires MapLibre's load event (style, tiles and the blob: worker all ran under
+//      the CSP). A browser with no WebGL fails here: MapLibre cannot even start without it.
 //   Build mode also: 0 inline scripts across every .html in public-csp/; the draft fixture
 //   content/csp-fixture/ has one script tag per shortcode kind, carousel ids pc-1, pc-2 in both
 //   builds, and 0 violations after the video facade is clicked.
@@ -195,7 +195,6 @@ const PROBE = `return {
   inlineRan: document.body && document.body.getAttribute('data-inline-ran'),
   map: window.__map || null, mapHookError: window.__mapHookError || null, workers: window.__workers || [],
   webgl: (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })(),
-  styleReq: performance.getEntriesByType('resource').some((e) => /tiles\\.openfreemap\\.org\\/styles\\//.test(e.name)),
   mapNote: (() => { const n = document.getElementById('finder-map-note'); return n && !n.hidden ? n.textContent : ''; })(),
 };`;
 
@@ -211,11 +210,12 @@ async function browserCheck(sid, url, opts = {}) {
   let mapLine = '';
   if (opts.finder) {
     for (let i = 0; i < 40 && !(r.map && r.map.loaded); i++) { await sleep(500); r = await probe(sid); }
-    if (r.map && r.map.loaded) mapLine = 'map rendered (MapLibre load event)';
-    else if (!r.webgl) {
-      if (r.styleReq && r.workers.some((w) => w.startsWith('blob:')) && r.cspv && r.cspv.length === 0) mapLine = 'map: no WebGL here; style request and blob: worker seen (fallback)';
-      else bad.push(`map: no WebGL and fallback evidence missing (style request ${r.styleReq}, workers ${JSON.stringify(r.workers)}, note "${r.mapNote}")`);
-    } else bad.push(`map did not fire load (${JSON.stringify(r.map)}, hook error ${r.mapHookError}, note "${r.mapNote}")`);
+    if (r.map && r.map.loaded) mapLine = `map rendered (MapLibre load event; workers ${r.workers.filter((w) => w.startsWith('blob:')).length} blob:)`;
+    // Without WebGL MapLibre throws in its constructor, before any style, tile or worker request,
+    // so nothing about connect-src or worker-src can be shown: that is a failure of the test
+    // browser, reported as such (CI gives Firefox an Xvfb display for Mesa GL; finder-check.yml).
+    else if (!r.webgl) bad.push(`map: this browser has no WebGL, so the map cannot be checked (give it a GL display; note "${r.mapNote}")`);
+    else bad.push(`map did not fire load (${JSON.stringify(r.map)}, hook error ${r.mapHookError}, note "${r.mapNote}")`);
   }
   if (!r.cspv) bad.push('violation listener missing (preload script did not run)');
   else if (r.cspv.length) bad.push(`${r.cspv.length} CSP violation(s): ${fmtV(r.cspv)}`);
