@@ -89,7 +89,7 @@
 .finder-signin .finder-text input::placeholder { color: var(--color-text-secondary); opacity: 1; }
 .finder-signedin, .finder-signin-msg { margin: 0 0 var(--wp-space-3); font-size: var(--wp-text-sm); }
 /* A third item on the sign-in row (tracker 274): beside the button where it fits, its own line where not. */
-.finder-signin-app { flex: 0 1 300px; align-self: center; margin: 0; font-size: var(--wp-text-sm); color: var(--color-text-secondary); }
+.finder-signin-app { flex: 0 1 220px; align-self: center; margin: 0; font-size: var(--wp-text-sm); color: var(--color-text-secondary); }
 .finder-signin-retry { margin-left: var(--wp-space-2); }
 
 /* ── Crisis strip, status ────────────────────────────────── */
