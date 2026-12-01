@@ -2,7 +2,7 @@
 # checksum as deploy/Dockerfile), serves it on 127.0.0.1:1313 (the one origin the dev search
 # service allows) against a local stub search API (deploy/finder-stub.toml, scripts/finder-stub-api.mjs:
 # the blocking job never calls api.jhax.dev), then runs the headless-Firefox controls check (`make controls-check`), the type-of-care check (`make domain-check`), the parent-organization check (`make org-check`), the site-wide
-# script-integrity and CSP check (`make csp-check`, tracker 274 P3) and the finder style lint (`make finder-style-lint`). Either exits non-zero -> the run fails.
+# script-integrity and CSP check (`make csp-check`, tracker 274 P3), the session check (`make session-check`, tracker 274 P1) and the finder style lint (`make finder-style-lint`). Either exits non-zero -> the run fails.
 # Free tooling only: Firefox and geckodriver tarballs, no paid browser service, no visible window.
 # Gitea ignores .github/workflows while this directory exists.
 name: finder-check
@@ -89,6 +89,9 @@ jobs:
 
       - name: Script integrity and CSP, site-wide (tracker 274 P3; production config + drafts on :1316)
         run: make csp-check
+
+      - name: Session check (finder sign-in lasts and ends on the server, Kerrigan tracker 274)
+        run: make session-check
 
       - name: Browser logs on failure
         if: failure()
