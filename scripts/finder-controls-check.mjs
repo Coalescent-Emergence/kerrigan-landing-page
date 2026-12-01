@@ -524,6 +524,27 @@ try {
       }
       report('house note states', bad, `Any ${any.shown ? 'shown' : 'hidden'}, housing ${housing.shown ? 'shown' : 'hidden'}, level=php ${cue.shown ? 'shown' : 'hidden'}, cleared ${off.shown ? 'shown' : 'hidden'}, q=php ${alias.shown ? 'shown' : 'hidden'}`);
     }
+    if (!stub) na('card tags lead with the matched setting or level', 'no stub', REQUIRE_STUB);
+    else { // A card's two tags lead with what was searched for: a program stating four settings shows Residential under setting=residential.
+      const bad = [];
+      const notes = [];
+      for (const [query, want] of [['setting=residential', 'Residential'], ['level=residential', 'Residential'], ['level=php', 'Day treatment or partial hospitalization'], ['q=3.5', 'Residential'], ['q=php', 'Day treatment or partial hospitalization']]) {
+        await load(query);
+        let cards = [];
+        for (let t = 0; t < 40; t++) {
+          cards = await exec(`return [...document.querySelectorAll('#finder-full .finder-item, #finder-partial .finder-item')].map((li) => ({ id: li.getAttribute('data-id'), tags: [...li.querySelectorAll('.finder-tag')].map((x) => x.textContent) }));`);
+          if (cards.some((c) => c.id === 's4')) break;
+          await sleep(250);
+        }
+        const four = cards.find((c) => c.id === 's4');
+        if (!four) { bad.push(`${query}: the four-level stub program is not listed`); continue; }
+        const off = cards.filter((c) => !c.tags.includes(want));
+        if (off.length) bad.push(`${query}: ${off.length} of ${cards.length} cards lack the "${want}" tag (${off.map((c) => c.id + ' [' + c.tags.join(', ') + ']').join('; ')})`);
+        if (cards.some((c) => c.tags.some((x) => /asam\d?:|·/.test(x)))) bad.push(`${query}: a tag shows a raw code or a level source line`);
+        notes.push(`${query} -> s4 [${four.tags.join(', ')}]`);
+      }
+      report('card tags lead with the matched setting or level', bad, notes.join('; '));
+    }
     if (!stub) na('compare reads setting.matches and level labels', 'no stub', REQUIRE_STUB);
     else {
       const bad = [];
@@ -554,14 +575,24 @@ try {
       const bad = [];
       await load('town=Richmond&miles=10');
       await reqBad(bad, { domain: ALL, near: /^-?\d+\.\d+,-?\d+\.\d+$/, radius_mi: '10' });
+      let nearRows = { n: 0, mi: 0, heads: [] };
+      for (let t = 0; t < 40 && !(nearRows.n && nearRows.n === nearRows.mi); t++) {
+        nearRows = await exec(`const li = [...document.querySelectorAll('#finder-full > li, #finder-partial > li')]; return { n: li.length, mi: li.filter((x) => /\\d+(\\.\\d)?\\u00a0mi/.test(x.textContent)).length, heads: li.filter((x) => x.classList.contains('finder-group') && !/\\d+(\\.\\d)?\\u00a0mi/.test(x.textContent)).map((x) => x.querySelector('.finder-group-head').textContent.trim()) };`);
+        if (!(nearRows.n && nearRows.n === nearRows.mi)) await sleep(250);
+      }
+      if (nearRows.mi !== nearRows.n) bad.push(`town + 10 miles: ${nearRows.mi} of ${nearRows.n} rows show "x mi"${nearRows.heads.length ? ' (groups without: ' + nearRows.heads.join(' | ') + ')' : ''}`);
       await load('town=Richmond');
       await reqBad(bad, { domain: ALL, town: 'Richmond' });
+      // A row is a top-level result: one program, or a group of programs at one address (its header carries the distance).
       let rows = { n: 0, mi: 0 };
       for (let t = 0; t < 40 && !(rows.n && rows.n === rows.mi); t++) {
-        rows = await exec(`const li = [...document.querySelectorAll('#finder-full .finder-item, #finder-partial .finder-item')]; return { n: li.length, mi: li.filter((x) => /\\d+(\\.\\d)?\\u00a0mi/.test(x.textContent)).length };`);
+        rows = await exec(`const li = [...document.querySelectorAll('#finder-full > li, #finder-partial > li')]; return { n: li.length, mi: li.filter((x) => /\\d+(\\.\\d)?\\u00a0mi/.test(x.textContent)).length };`);
         if (!(rows.n && rows.n === rows.mi)) await sleep(250);
       }
       if (!rows.n) bad.push('town=Richmond rendered no rows');
+      const groups = await exec(`return [...document.querySelectorAll('#finder-full > li.finder-group, #finder-partial > li.finder-group')].map((g) => ({ head: g.querySelector('.finder-group-head').textContent, mi: /\\d+(\\.\\d)?\\u00a0mi/.test(g.querySelector('.finder-group-head').textContent) }));`);
+      if (!groups.length) bad.push('no address group rendered (stub James River Clinic)');
+      for (const g of groups) if (!g.mi) bad.push(`group header "${g.head.trim()}" shows no distance`);
       else if (rows.mi !== rows.n) bad.push(`town=Richmond with Anywhere: ${rows.mi} of ${rows.n} rows show "x mi"`);
       report('town + 10 miles sends near/radius_mi; town alone sends town and shows miles', bad, `${rows.mi}/${rows.n} rows with miles`);
     }

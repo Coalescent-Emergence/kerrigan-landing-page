@@ -32,11 +32,27 @@ const IOP_ONLY = {
   level: { value: ['iop'], labels: ['Intensive outpatient (2.1)'], basis: ['dmas-mes'] },
   medicaid_level: { value: ['asam3:2.1'], labels: ['ASAM 2.1 Intensive outpatient'], basis: ['dmas-mes'] },
 };
+// A program stating four settings and levels, as the dev API reports Avenues Recovery Center at Norfolk
+// (kerr-finder 37a48a6): residential is last in list order, so a card that keeps the first two tags hides it.
+const FOUR_LEVELS = {
+  setting: { value: ['outpatient', 'intensive_outpatient', 'day_treatment', 'residential'],
+    labels: ['Outpatient', 'Intensive outpatient', 'Day treatment or partial hospitalization', 'Residential'],
+    matches: ['outpatient', 'intensive_outpatient', 'day_treatment', 'residential'] },
+  level: { value: ['outpatient', 'iop', 'php', 'residential'],
+    labels: ['Outpatient · FindTreatment setting: Outpatient', 'Intensive outpatient · FindTreatment setting: Intensive outpatient treatment',
+      'Partial hospitalization · FindTreatment setting: Outpatient day treatment or partial hospitalization', 'Residential · FindTreatment setting: Residential/24-hour residential'],
+    basis: ['findtreatment_setting', 'findtreatment_setting', 'findtreatment_setting', 'findtreatment_setting'] },
+};
+const OUTPATIENT = { setting: { value: ['outpatient'], labels: ['Outpatient'], matches: ['outpatient'] }, level: { value: ['outpatient'], labels: ['Outpatient · FindTreatment setting: Outpatient'] } };
 const rec = (id, name, extra) => ({ id, kind: 'service', match: 'full', name, town: 'Ashburn', type_label: 'Outpatient', lat: 39.04, lng: -77.49, facets: {}, checked: {}, organizations: [], ...extra });
 export const FIXTURES = [
   rec('s1', 'Ashburn Clinic', { organizations: [FPS], facets: IOP_ONLY }),
   rec('s2', 'Roanoke Valley Counseling', { town: 'Roanoke', lat: 37.27, lng: -79.94, organizations: [FPS] }),
   rec('s3', 'Brightview Treatment', { match: 'partial', town: 'Richmond', lat: 37.54, lng: -77.44, organizations: [{ id: 'org-mcd-stub-brightview', name: 'Brightview Health' }] }),
+  rec('s4', 'Tidewater Four Levels', { town: 'Norfolk', lat: 36.86, lng: -76.28, facets: FOUR_LEVELS }),
+  // Two programs at one address: the page shows them as one group (finder.js groupKey: name, street, zip).
+  rec('g1', 'James River Clinic', { town: 'Richmond', street: '10 Main St', zip: '23219', lat: 37.54, lng: -77.43, type_label: 'Outpatient', facets: OUTPATIENT }),
+  rec('g2', 'James River Clinic', { town: 'Richmond', street: '10 Main St', zip: '23219', lat: 37.54, lng: -77.43, type_label: 'Intensive outpatient', facets: IOP_ONLY }),
   rec('res-1', 'Atlantic House', { kind: 'residence', type_label: 'Recovery housing', operator: 'Atlantic Outreach Group', town: 'Norfolk', lat: 36.85, lng: -76.29, organizations: [{ id: 'org-op-stub-atlantic', name: 'Atlantic Outreach Group' }] }),
   rec('res-2', 'Harbor Home', { kind: 'residence', type_label: 'Recovery housing', operator: 'Harbor Recovery', town: 'Hampton', lat: 37.03, lng: -76.35, organizations: [{ id: 'org-op-stub-harbor', name: 'Harbor Recovery' }] }),
 ];
@@ -63,6 +79,8 @@ export function search(params) {
   if (interpreted) levels.push(interpreted.value);
   else if (q) rows = rows.filter((r) => [r.name, r.operator || '', r.town].some((s) => s.toLowerCase().includes(q)));
   if (!housingOnly && (levels.length || params.get('setting'))) rows = rows.filter((r) => r.kind !== 'residence');
+  const settings = list(params.get('setting'));
+  if (!housingOnly && settings.length) rows = rows.filter((r) => ((r.facets.setting && r.facets.setting.matches) || []).some((v) => settings.includes(v)));
   if (!housingOnly && levels.length) rows = rows.filter((r) => ((r.facets.level && r.facets.level.value) || []).some((l) => levels.includes(l)));
   const org = (params.get('org') || '').split(',').filter(Boolean);
   if (org.length) rows = rows.filter((r) => r.organizations.some((o) => org.includes(o.id)));
