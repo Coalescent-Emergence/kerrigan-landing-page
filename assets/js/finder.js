@@ -2210,12 +2210,15 @@
   // Old URLs (setting=otp, a box with a town) become today's controls; the URL is rewritten to match.
   var initial = window.FinderParams.normaliseParams(paramsFromLocation());
   writeForm(initial); syncHouseNote(); updateOrgBar();
-  pushLocation(initial);
   syncClear();
   setBarCollapsed(Object.keys(initial).length > 0);
   initialBbox = initial.bbox || '';
   initMap();
   updateAuthUI();
   updateCount();
-  landing().then(function () { loadLists(); run(initial, false); });
+  var landed = landing();
+  // After landing() has taken the #t= sign-in link token (it reads the fragment synchronously): this
+  // rewrite drops the fragment, so run before it the emailed link would never reach redeem.
+  pushLocation(initial);
+  landed.then(function () { loadLists(); run(initial, false); });
 })();

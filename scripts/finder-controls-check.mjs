@@ -619,6 +619,23 @@ try {
         report(`restore ${name}`, bad);
       }
     }
+    if (!stub) na('emailed sign-in link survives the old-URL rewrite', 'no stub', REQUIRE_STUB);
+    else { // An emailed link (#t=<token>) on an old URL: the token is redeemed before the URL is rewritten, and the
+      // fragment does not stay in the address bar.
+      const bad = [];
+      await load('setting=otp#t=testtoken');
+      let redeemed = [];
+      for (let t = 0; t < 40 && !redeemed.length; t++) {
+        redeemed = (await (await fetch(STUB + '/finder/__requests')).json()).map(asObj).filter((o) => o.redeem === '1');
+        if (!redeemed.length) await sleep(250);
+      }
+      if (!redeemed.length) bad.push('no POST /api/auth/magic-link/redeem reached the stub');
+      else if (!redeemed.some((o) => o.token === 'testtoken')) bad.push(`redeem sent token ${show(redeemed.map((o) => o.token))}, want "testtoken"`);
+      await urlIs(bad, { level: 'otp' });
+      const hash = await exec('return location.hash;');
+      if (hash) bad.push(`URL still carries the fragment "${hash}"`);
+      report('emailed sign-in link survives the old-URL rewrite', bad, `redeem tokens ${show(redeemed.map((o) => o.token))}, hash "${hash}"`);
+    }
     { // "Search this map area": the box replaces the town and the distance in the URL and the request.
       await load('town=Richmond&miles=10');
       // maplibre adds its canvas even when WebGL is refused (CI's headless Firefox), and the map then never

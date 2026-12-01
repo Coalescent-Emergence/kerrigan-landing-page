@@ -6,7 +6,9 @@
 // come back under a setting or level unless the domain is housing-only); facets carry setting.matches, level
 // and medicaid_level labels; near=lat,lng with radius_mi returns origin; q=php (mixed domains) and q=3.5 return
 // interpreted. Every /finder/v1/search query string is logged: GET /finder/__requests lists them,
-// DELETE /finder/__requests clears the log (scripts/finder-controls-check.mjs request waiter).
+// DELETE /finder/__requests clears the log (scripts/finder-controls-check.mjs request waiter). A POST to
+// /api/auth/magic-link/redeem (the emailed sign-in link, finder.js landing) is logged as "redeem=1&token=<token>"
+// and answered 400 (expired), so no session is made.
 //   node scripts/finder-stub-api.mjs [port]      (default 1314; pair with deploy/finder-stub.toml)
 import { createServer } from 'node:http';
 
@@ -84,12 +86,23 @@ createServer((req, res) => {
   const u = new URL(req.url, 'http://stub');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'authorization, accept, content-type');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('content-type', 'application/json');
   if (req.method === 'OPTIONS') { res.statusCode = 204; res.end(); return; }
   if (u.pathname === '/finder/__requests') {
     if (req.method === 'DELETE') requests.length = 0;
     res.end(JSON.stringify(requests)); return;
+  }
+  if (u.pathname === '/api/auth/magic-link/redeem' && req.method === 'POST') {
+    let raw = '';
+    req.on('data', (c) => { raw += c; });
+    req.on('end', () => {
+      let token = '';
+      try { token = String(JSON.parse(raw).token || ''); } catch { token = ''; }
+      requests.push(new URLSearchParams({ redeem: '1', token }).toString());
+      res.statusCode = 400; res.end(JSON.stringify({ error: 'stub: link expired' }));
+    });
+    return;
   }
   if (u.pathname === '/finder/v1/search') {
     requests.push(u.search.replace(/^\?/, ''));
