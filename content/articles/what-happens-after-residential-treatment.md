@@ -23,8 +23,7 @@ image_alt: "Diagram: treatment, housing and billing lanes meet the discharge lin
 
 - In Virginia Medicaid's Addiction and Recovery Treatment Services (ARTS), a reviewer at the health plan reviews each residential request and makes the level of care and length of stay recommendations. The provider plans discharge from the day of admission ([ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), from the Department of Medical Assistance Services (DMAS)).
 - Intensive outpatient (IOP) at Level 2.1 and partial hospitalization at Level 2.5 each need their own approval; routine outpatient (Level 1.0) does not (DMAS, ARTS manual p. 29).
-- Medicaid does not pay for room and board, and recovery residences are self-pay, with a state fund that covers at most 42 nights (DMAS, ARTS manual; Department of Behavioral Health and Developmental Services (DBHDS) report RD214, January 16, 2026).
-- The questions at the end are grouped by clock, and each one names who answers it.
+- Medicaid does not pay for room and board, and recovery residences are self-pay. A state fund covered at most 42 nights in fiscal 2025 (DMAS, ARTS manual; Department of Behavioral Health and Developmental Services (DBHDS) report RD214, January 16, 2026).
 
 ![Diagram: treatment, housing and billing lanes meet the discharge line at different points](/img/articles/what-happens-after-residential-treatment-16x9.png)
 
@@ -36,7 +35,7 @@ Whether you write the discharge plan or take the intake, these dates aren't your
 |---|---|---|---|
 | Who runs it | The residential team, then the receiving program | The house operator and the client or family | The health plan's ARTS Care Coordinator ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) pp. 17-18) |
 | What starts it | Admission, when discharge planning begins (DMAS, ARTS manual p. 44) | A bed coming free, and the first rent | An approved authorization for each level (DMAS, ARTS manual p. 29) |
-| What it waits on | An intake slot and a new treatment plan at the next program (DMAS, ARTS manual p. 20) | A vacancy at a house that will take the client | A request filed on time, and a decision within 72 hours (DMAS, ARTS manual p. 30) |
+| What it waits on | An intake slot and a new treatment plan at the next program (DMAS, ARTS manual p. 20) | A vacancy at a house that will take the client | A request filed on the plan's timeline, and a decision within 72 hours (DMAS, ARTS manual pp. 29-30, 39, 42, 55) |
 | What the family hears | "The program will call you" | "Call around for an open bed" | "Insurance covers it through the end of the stay" |
 
 Sources: [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) (revised 7/7/2025), page numbers as printed; [Virginia Association of Recovery Residences (VARR) directory](https://varronline.org/accredited-residences-2/). The family-hears row is illustrative.
@@ -47,12 +46,12 @@ For what each level number means, read [levels of care explained](/articles/leve
 
 R. is a synthetic adult client on Virginia Medicaid in residential care at Level 3.5. The days are invented; the rules are cited ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf)).
 
-1. **Day 0, admission.** The provider asks for authorization, and the plan answers within 72 hours. A reviewer at the plan makes the length of stay recommendation, and the provider "shall begin planning for the member's discharge at time of their admission" (DMAS, ARTS manual pp. 17-18, 30, 44).
-2. **Day 18, extension.** The first authorization runs to day 21, and a request to extend may go in no earlier than 5 calendar days before it ends. The provider files on day 18, and the plan approves the stay through day 30 (DMAS, ARTS manual p. 30).
+1. **Day 0, admission.** The provider asks for authorization, and the plan answers within 72 hours. A reviewer at the plan makes the length of stay recommendation, and the provider "shall begin planning for the member's discharge at time of their admission" (DMAS, ARTS manual pp. 44, 55).
+2. **Day 18, extension.** The first authorization runs to day 21. DMAS recommends filing an extension no earlier than 5 calendar days before it ends; the fee-for-service contractor follows that, and health plans follow National Committee for Quality Assurance (NCQA) requirements instead. The provider files on day 18, and the plan approves the stay through day 30 (DMAS, ARTS manual pp. 29-30).
 3. **Day 23, discharge plan.** At Level 3.5 the provider submits the discharge plan to the health plan at least seven calendar days before discharge. It shows continuity of medication for opioid use disorder (MOUD) "with an in-network Medicaid provider," and the provider asks R. for written permission to share records with the next programs (DMAS, ARTS manual pp. 44, 54).
-4. **Day 24, housing.** The family calls certified residences. One has a bed on day 33. The rent is R.'s to pay, and the Indigent Bed Program pays $40 a night for up to 42 nights if the house takes part (DBHDS report RD214, January 16, 2026).
-5. **Day 26, step-down request.** The IOP program requests its own authorization for Level 2.1, and the plan answers within 72 hours. The program writes a new treatment plan and offers intake on day 35 (DMAS, ARTS manual pp. 20, 29).
-6. **Day 30, discharge.** The residential authorization ends on its approved date (DMAS, ARTS manual p. 30). R. has no bed for three nights and no treatment for five days.
+4. **Day 24, housing.** The family calls certified residences. One has a bed on day 33. The rent is R.'s to pay, and in fiscal 2025 the Indigent Bed Program paid $40 a night for up to 42 nights if the house took part (DBHDS report RD214, January 16, 2026).
+5. **Day 26, step-down request.** The IOP program requests its own authorization for Level 2.1, and the plan answers within 72 hours, so approval lands before discharge. The program writes a new treatment plan and offers intake on day 35 (DMAS, ARTS manual pp. 20, 29, 39).
+6. **Day 30, discharge.** The residential authorization ends on its approved date (DMAS, ARTS manual p. 55). R. has no bed for three nights and no treatment for five days; the IOP approval is in hand, but nothing is billed until intake.
 7. **Day 75.** If R. used every funded night from day 33, the Indigent Bed funding is gone and the rent is R.'s alone while IOP continues (DBHDS report RD214).
 
 ![Timeline: residential stay ends day 30, bed opens day 33, IOP intake day 35, funded bed nights end day 75](/img/articles/what-happens-after-residential-treatment-timeline.png)
@@ -73,9 +72,9 @@ Our [cornerstone piece on note tools and federal SUD record rules](/articles/ai-
 
 Housing runs on a vacancy and money, and neither knows the discharge date. "Medicaid does not pay for room and board" ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), Level 3.1), and the Virginia Association of Recovery Residences (VARR) is blunter: "Recovery residences are self pay and are NOT COVERED BY INSURANCE" ([VARR directory](https://varronline.org/accredited-residences-2/)). Its directory gives each house's level, population, location and last inspection date; Oxford House runs its own [vacancy site](https://www.oxfordvacancies.com/).
 
-Virginia requires a recovery residence to be certified by the Department of Behavioral Health and Developmental Services (DBHDS), which links its certified and conditional lists from one page ([DBHDS](https://dbhds.virginia.gov/office-of-recovery-services/recovery-residences)). An Oxford House also votes on who joins ([Oxford House](https://www.oxfordhouse.org/)), which is one more date you don't control.
+Since the 2025 General Assembly, recovery residences must be certified by the Department of Behavioral Health and Developmental Services (DBHDS) "in order to remain active," and DBHDS links its certified and conditional lists from one page ([DBHDS](https://dbhds.virginia.gov/information-for-providers-about-recovery-residences/)). An Oxford House also votes on who joins ([Oxford House](https://www.oxfordhouse.org/)), which is one more date you don't control.
 
-For the Indigent Bed Program, operators must be VARR accredited and DBHDS certified, and they are paid $40 a bed night, capped at 42 nights per resident. In fiscal year 2025, 166 residents used all 42 (DBHDS report RD214, January 16, 2026, [published by the General Assembly](https://rga.lis.virginia.gov/Published/2026/RD214/PDF)).
+For the Indigent Bed Program, operators must be VARR accredited and DBHDS certified. In fiscal 2025 they were paid $40 a bed night, capped at 42 nights per resident, and 166 residents used all 42 (DBHDS report RD214, January 16, 2026, [published by the General Assembly](https://rga.lis.virginia.gov/Published/2026/RD214/PDF)).
 
 ## The billing clock
 
@@ -83,32 +82,38 @@ Each level carries its own authorization, so leaving residential is a new reques
 
 What the client owes is narrow on covered care. A Medicaid provider accepts the agency's payment plus any required copayment as payment in full ([42 CFR 447.15](https://www.ecfr.gov/current/title-42/section-447.15)). Who pays for a day outside any authorization is a different question, and the sources we read don't answer it (see below).
 
-**If the plan cuts care early.** A Medicaid managed care plan sends notice at least 10 days before it ends or reduces care it already authorized, with exceptions listed in 42 CFR 431.213 and 431.214 ([42 CFR 431.211](https://www.ecfr.gov/current/title-42/section-431.211), [42 CFR 438.404](https://www.ecfr.gov/current/title-42/section-438.404)).
+**If the plan cuts care early.** A Medicaid managed care plan sends notice at least 10 days before it ends or reduces care it already authorized, with exceptions in 42 CFR 431.213 and 431.214 ([42 CFR 431.211](https://www.ecfr.gov/current/title-42/section-431.211), [42 CFR 438.404](https://www.ecfr.gov/current/title-42/section-438.404)).
 
-Benefits continue during the appeal only if all five conditions hold ([42 CFR 438.420](https://www.ecfr.gov/current/title-42/section-438.420)): the appeal is filed on time; it is about ending or reducing services already authorized; an authorized provider ordered them; the period of the original authorization has not expired; and the client files for continuation within 10 calendar days of the notice, or by the effective date if later.
+Benefits continue during the appeal only if all five conditions hold ([42 CFR 438.420](https://www.ecfr.gov/current/title-42/section-438.420)):
 
-The expiry condition is the one that matters at discharge: once the approved stay has run out, it is not met. If the appeal is lost, the plan may recover the cost of care given while it was pending (42 CFR 438.420(d)).
+1. The appeal is filed on time.
+2. It is about ending or reducing services already authorized.
+3. An authorized provider ordered them.
+4. The period of the original authorization has not expired.
+5. The client files for continuation within 10 calendar days of the notice, or by the effective date if later.
 
-**If the client has an employer plan.** Cutting an approved course of treatment early counts as an adverse decision, with notice early enough to appeal. An urgent request to extend is decided within 24 hours if filed at least 24 hours before the approval runs out ([29 CFR 2560.503-1](https://www.ecfr.gov/current/title-29/section-2560.503-1)). Coverage continues pending the appeal ([45 CFR 147.136](https://www.ecfr.gov/current/title-45/section-147.136)). A request to extend past the approved period is a new claim, so these protections don't reach it (our reading).
+The expiry condition is the one that matters at discharge: once the approved stay has run out, it is not met. If the appeal is lost, the plan may recover the cost of care given while it was pending, consistent with state policy and its contract (42 CFR 438.420(d)).
+
+**If the client has an employer group health plan covered by ERISA (the Employee Retirement Income Security Act).** Cutting an approved course of treatment early counts as an adverse decision, with notice early enough to appeal. An urgent request to extend is decided within 24 hours if filed at least 24 hours before the approval runs out ([29 CFR 2560.503-1](https://www.ecfr.gov/current/title-29/section-2560.503-1)). Coverage continues pending the appeal, though grandfathered plans are generally excluded ([45 CFR 147.136](https://www.ecfr.gov/current/title-45/section-147.136)). A request to extend past the approved period is a new claim, so these protections don't reach it (our reading).
 
 ## Where the handoff stalls
 
-- **A late extension (billing).** If the request goes in after the authorization ends, "the begin date of extension will be based on the day of receipt" (DMAS, ARTS manual p. 30). The days in between belong to neither authorization (our reading).
+- **A late extension (billing).** Under the DMAS recommendation the fee-for-service contractor follows, a request filed after the authorization ends starts on "the day of receipt" (DMAS, ARTS manual p. 30), not on the day the old one ended. Health plans follow NCQA rules instead, so ask the client's plan what its own rule is.
 - **An end date nobody chose (billing against treatment).** A hospital stay, running away, or detention for more than 7 days at Levels 3.3 to 3.7 (10 days at 3.1) end-dates the authorization as a discharge, and a return is a new admission (DMAS, ARTS manual p. 21).
 - **Each side assumed the other (treatment).** An illustrative case: the residential team assumes the family is booking outpatient, while the family assumes the team already made the referral.
 - **The bed opens on its own date (housing).** A bed that opens after discharge leaves nights with nowhere to sleep, as in R.'s example above.
 
-Substance use case management can be billed for the 30 calendar days before discharge from an institution, which makes the case manager the one role placed to watch all three dates (DMAS, ARTS manual p. 35).
+Substance use case management can be billed for the 30 calendar days before discharge from an institution, if it doesn't duplicate the institution's own services. It can't be billed for clients aged 22 to 64 in an institution for mental diseases, a facility of more than 16 beds (DMAS, ARTS manual pp. 34-35). Where it applies, the case manager is the one role placed to watch all three dates (our reading).
 
 ## Questions to hand to a family
 
 Give the family this list before the discharge meeting.
 
-**Billing clock.** These turn on the authorization rules (DMAS, ARTS manual pp. 28-30) and the federal appeal rules ([42 CFR 438.420](https://www.ecfr.gov/current/title-42/section-438.420)).
+**Billing clock.** These turn on the authorization rules (DMAS, ARTS manual pp. 28-30, 39, 42) and the federal appeal rules ([42 CFR 438.420](https://www.ecfr.gov/current/title-42/section-438.420)).
 
-1. What is the last covered day of this stay, and when does the extension request go in (DMAS, ARTS manual p. 30)? Answered by: the residential provider.
+1. What is the last covered day of this stay, and by when does this plan want the extension request (DMAS, ARTS manual p. 30)? Answered by: the residential provider.
 2. Has the next level of care been requested, and when will the plan decide? Answered by: the receiving program.
-3. "What is the specific plan if the insurance authorization for the next level of care is delayed?" Answered by: the residential provider.
+3. What is the specific plan if the insurance authorization for the next level of care is delayed? Answered by: the residential provider.
 4. Are the next program and the prescriber in this plan's network? Answered by: the health plan, at the number on the member card.
 5. If the plan cuts care before the approved period ends, how do we appeal, and how do we file to keep benefits running while we wait? Answered by: the health plan, in its written notice.
 
@@ -116,7 +121,7 @@ Give the family this list before the discharge meeting.
 
 6. What day and time is the first appointment, and who booked it? Answered by: the residential provider.
 7. Has the client signed written permission to send records, and have they gone? Answered by: the residential provider.
-8. "Which individual at this facility is my primary point of contact for coordinating with the new therapist?" Answered by: the residential provider.
+8. Which individual at this facility is my primary point of contact for coordinating with the new therapist? Answered by: the residential provider.
 
 **Housing clock.** These follow the payment and certification rules (DBHDS report RD214; [DBHDS recovery residences](https://dbhds.virginia.gov/office-of-recovery-services/recovery-residences)).
 
