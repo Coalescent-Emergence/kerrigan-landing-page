@@ -23,7 +23,7 @@ image_alt: "Diagram: treatment, housing and billing lanes meet the discharge lin
 
 - In Virginia Medicaid's Addiction and Recovery Treatment Services (ARTS), a reviewer at the health plan reviews each residential request and makes the level of care and length of stay recommendations. The provider plans discharge from the day of admission ([ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), from the Department of Medical Assistance Services (DMAS)).
 - Intensive outpatient (IOP) at Level 2.1 and partial hospitalization at Level 2.5 each need their own approval; routine outpatient (Level 1.0) does not (DMAS, ARTS manual p. 29).
-- Medicaid does not pay for room and board, and recovery residences are self-pay. A state fund covered at most 42 nights in fiscal 2025 (DMAS, ARTS manual; Department of Behavioral Health and Developmental Services (DBHDS) report RD214, January 16, 2026).
+- Recovery residences are self-pay, according to the Virginia Association of Recovery Residences (VARR), and a state fund covered at most 42 nights in fiscal 2025, per Department of Behavioral Health and Developmental Services (DBHDS) report RD214 (DBHDS, January 16, 2026).
 
 ![Diagram: treatment, housing and billing lanes meet the discharge line at different points](/img/articles/what-happens-after-residential-treatment-16x9.png)
 
@@ -38,20 +38,20 @@ Whether you write the discharge plan or take the intake, these dates aren't your
 | What it waits on | An intake slot and a new treatment plan at the next program (DMAS, ARTS manual p. 20) | A vacancy at a house that will take the client | A request filed on the plan's timeline, and a decision within 72 hours (DMAS, ARTS manual pp. 29-30, 39, 42, 55) |
 | What the family hears | "The program will call you" | "Call around for an open bed" | "Insurance covers it through the end of the stay" |
 
-Sources: [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) (revised 7/7/2025), page numbers as printed; [Virginia Association of Recovery Residences (VARR) directory](https://varronline.org/accredited-residences-2/). The family-hears row is illustrative.
+Sources: [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) (revised 7/7/2025), page numbers as printed; [VARR directory](https://varronline.org/accredited-residences-2/). The family-hears row is illustrative.
 
 For what each level number means, read [levels of care explained](/articles/levels-of-care-explained/). For what a recovery residence is and is not, read [how recovery housing works](/articles/how-recovery-housing-works/).
 
 ## A worked example: three dates that miss each other
 
-R. is a synthetic adult client on Virginia Medicaid in residential care at Level 3.5. The days are invented; the rules are cited ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf)).
+R. is a synthetic adult client in a Virginia Medicaid managed care plan, in residential care at Level 3.5. The days are invented; the rules are cited ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf)).
 
 1. **Day 0, admission.** The provider asks for authorization, and the plan answers within 72 hours. A reviewer at the plan makes the length of stay recommendation, and the provider "shall begin planning for the member's discharge at time of their admission" (DMAS, ARTS manual pp. 44, 55).
-2. **Day 18, extension.** The first authorization runs to day 21. DMAS recommends filing an extension no earlier than 5 calendar days before it ends; the fee-for-service contractor follows that, and health plans follow National Committee for Quality Assurance (NCQA) requirements instead. The provider files on day 18, and the plan approves the stay through day 30 (DMAS, ARTS manual pp. 29-30).
+2. **Day 18, extension.** The first authorization runs to day 21. DMAS recommends filing an extension no earlier than 5 calendar days before it ends; the fee-for-service contractor follows that, while health plans like R.'s follow National Committee for Quality Assurance (NCQA) requirements. The provider files on day 18, and the plan approves the stay through day 30 (DMAS, ARTS manual pp. 29-30).
 3. **Day 23, discharge plan.** At Level 3.5 the provider submits the discharge plan to the health plan at least seven calendar days before discharge. It shows continuity of medication for opioid use disorder (MOUD) "with an in-network Medicaid provider," and the provider asks R. for written permission to share records with the next programs (DMAS, ARTS manual pp. 44, 54).
 4. **Day 24, housing.** The family calls certified residences. One has a bed on day 33. The rent is R.'s to pay, and in fiscal 2025 the Indigent Bed Program paid $40 a night for up to 42 nights if the house took part (DBHDS report RD214, January 16, 2026).
-5. **Day 26, step-down request.** The IOP program requests its own authorization for Level 2.1, and the plan answers within 72 hours, so approval lands before discharge. The program writes a new treatment plan and offers intake on day 35 (DMAS, ARTS manual pp. 20, 29, 39).
-6. **Day 30, discharge.** The residential authorization ends on its approved date (DMAS, ARTS manual p. 55). R. has no bed for three nights and no treatment for five days; the IOP approval is in hand, but nothing is billed until intake.
+5. **Day 26, step-down request.** The IOP program requests its own authorization for Level 2.1, and the plan responds within 72 hours, so an answer lands before discharge. The program writes a new treatment plan and offers intake on day 35 (DMAS, ARTS manual pp. 20, 29, 39).
+6. **Day 30, discharge.** The stay approved in step 2 reaches its authorization end date (DMAS, ARTS manual p. 30). R. has no bed for three nights and no treatment for five days; the IOP approval is in hand, but nothing is billed until intake (our reading).
 7. **Day 75.** If R. used every funded night from day 33, the Indigent Bed funding is gone and the rent is R.'s alone while IOP continues (DBHDS report RD214).
 
 ![Timeline: residential stay ends day 30, bed opens day 33, IOP intake day 35, funded bed nights end day 75](/img/articles/what-happens-after-residential-treatment-timeline.png)
@@ -62,7 +62,7 @@ R. is a synthetic adult client on Virginia Medicaid in residential care at Level
 
 Two things wait on this clock: the first appointment and the records. For a client stepping down to outpatient Level 1.0, the first appointment "should be provided within 7 business days of discharge" ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), Level 1.0).
 
-Book the first visit before discharge. At Level 3.5 the residential provider reports every scheduled appointment to the health plan within seven calendar days of discharge, and naloxone is part of discharge planning at every level (DMAS, ARTS manual pp. 21, 55).
+Book the first visit before discharge. At Level 3.5 the residential provider informs the health plan "of all scheduled appointments within seven calendar days of discharge," and naloxone is part of discharge planning at every level (DMAS, ARTS manual pp. 21, 55).
 
 **The records.** Substance use disorder (SUD) records move under 42 Code of Federal Regulations (CFR) Part 2. One written consent can cover all future treatment, payment and health care operations until the client revokes it in writing ([42 CFR 2.33](https://www.ecfr.gov/current/title-42/section-2.33)). Compliance with the 2024 rule was due February 16, 2026 ([Federal Register 2024-02544](https://www.federalregister.gov/documents/2024/02/16/2024-02544/confidentiality-of-substance-use-disorder-sud-patient-records)). Whether Part 2 applies to a given program is a question for your compliance officer.
 
@@ -70,7 +70,7 @@ Our [cornerstone piece on note tools and federal SUD record rules](/articles/ai-
 
 ## The housing clock
 
-Housing runs on a vacancy and money, and neither knows the discharge date. "Medicaid does not pay for room and board" ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), Level 3.1), and the Virginia Association of Recovery Residences (VARR) is blunter: "Recovery residences are self pay and are NOT COVERED BY INSURANCE" ([VARR directory](https://varronline.org/accredited-residences-2/)). Its directory gives each house's level, population, location and last inspection date; Oxford House runs its own [vacancy site](https://www.oxfordvacancies.com/).
+Housing runs on a vacancy and money, and neither knows the discharge date. "Medicaid does not pay for room and board" ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), Level 3.1), and VARR is blunter: "Recovery residences are self pay and are NOT COVERED BY INSURANCE" ([VARR directory](https://varronline.org/accredited-residences-2/)). Its directory gives each house's level, population, location and last inspection date; Oxford House runs its own [vacancy site](https://www.oxfordvacancies.com/).
 
 Since the 2025 General Assembly, recovery residences must be certified by the Department of Behavioral Health and Developmental Services (DBHDS) "in order to remain active," and DBHDS links its certified and conditional lists from one page ([DBHDS](https://dbhds.virginia.gov/information-for-providers-about-recovery-residences/)). An Oxford House also votes on who joins ([Oxford House](https://www.oxfordhouse.org/)), which is one more date you don't control.
 
@@ -103,7 +103,7 @@ The expiry condition is the one that matters at discharge: once the approved sta
 - **Each side assumed the other (treatment).** An illustrative case: the residential team assumes the family is booking outpatient, while the family assumes the team already made the referral.
 - **The bed opens on its own date (housing).** A bed that opens after discharge leaves nights with nowhere to sleep, as in R.'s example above.
 
-Substance use case management can be billed for the 30 calendar days before discharge from an institution, if it doesn't duplicate the institution's own services. It can't be billed for clients aged 22 to 64 in an institution for mental diseases, a facility of more than 16 beds (DMAS, ARTS manual pp. 34-35). Where it applies, the case manager is the one role placed to watch all three dates (our reading).
+Substance use case management can be billed for the 30 calendar days before discharge from an institution, if it doesn't duplicate the institution's own services. It can't be billed for clients aged 22 to 64 in an institution for mental diseases, a facility of more than 16 beds (DMAS, ARTS manual pp. 34-35).
 
 ## Questions to hand to a family
 
