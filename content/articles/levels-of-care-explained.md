@@ -90,7 +90,7 @@ Compare the hour minimums in the Virginia text. Level 2.5 requires 20 or more ho
 
 Sources: [12VAC35-105-20](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/), [12VAC30-130-5100](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5100/), [5110](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5110/), [5130](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5130/) and [5140](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5140/). The rule texts name residential and 24-hour settings. "Where the person sleeps" is our wording, not the rules'.
 
-Housing is its own subject, because a recovery residence is not a treatment level. We cover it in [how recovery housing works](/articles/how-recovery-housing-works/).
+Housing is its own subject, because a recovery residence is not a treatment level. We cover it in [how recovery housing works](/articles/how-recovery-housing-works/). For what happens when a client steps down from a 3.x level, with treatment, housing and billing each on its own date, read [what happens after residential treatment](/articles/what-happens-after-residential-treatment/).
 
 ## What the 4th edition changed
 

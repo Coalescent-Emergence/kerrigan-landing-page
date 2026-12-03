@@ -71,7 +71,7 @@ SAMHSA notes many residents stay in recovery housing during or after outpatient 
 
 For the assessment that decides which treatment level a client needs, see [ASAM dimensions explained](/articles/asam-dimensions-explained/).
 
-In practice that means two arrangements running side by side: a house with its own rules and rent, and a treatment program, such as intensive outpatient, with its own schedule and clinical record. Which housing fits which client is a clinical judgment for you and the client's treatment team.
+In practice that means two arrangements running side by side: a house with its own rules and rent, and a treatment program, such as intensive outpatient, with its own schedule and clinical record. Which housing fits which client is a clinical judgment for you and the client's treatment team. For a client leaving a residential stay, the bed and the next program's intake each open on their own date; [what happens after residential treatment](/articles/what-happens-after-residential-treatment/) walks through where that handoff stalls.
 
 Payment follows the split. VARR, which accredits Virginia residences to NARR standards, puts it this way: "Recovery residences are self pay and are NOT COVERED BY INSURANCE." It points to the statewide Indigent Bed Program for people who cannot pay ([VARR directory](https://varronline.org/accredited-residences-2/)).
 
