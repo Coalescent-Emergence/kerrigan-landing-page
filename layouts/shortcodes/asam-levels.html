@@ -2,8 +2,9 @@
        levels (entry point, outpatient, residential, hospital), one step per level. Every step has
        the same four-column grid (Hours | Setting | Staff | Medical) at the same x positions, with
        "Not stated" where the rule text says nothing, so columns read straight down the page. The
-       grid sits at one fixed offset under the level name in every step: the optional one-line
-       summary goes under the grid, never between the name and the grid. Each step closes with a
+       header block (the level name, plus its one-line summary when it has one) is followed by the
+       grid at one fixed offset, so every grid sits the same distance below its header; a level
+       without a summary reserves no empty line. Each step closes with a
        disclosure holding the article's rule text verbatim and its sources. A band caption that
        states a number carries its source tag. On phones each grid stacks into label/value rows. */ -}}
 {{- $d := hugo.Data.asam_levels -}}
@@ -20,7 +21,12 @@
       <li class="lv-step" id="level-{{ replace $l.num "." "-" }}">
         <span class="lv-num" aria-hidden="true">{{ $l.num }}</span>
         <div class="lv-step-body">
-          <h3 class="lv-name"><span class="lv-sr">Level {{ $l.num }}, </span>{{ $l.name }}</h3>
+          <div class="lv-step-head">
+            <h3 class="lv-name"><span class="lv-sr">Level {{ $l.num }}, </span>{{ $l.name }}</h3>
+            {{- with $l.desc }}
+            <p class="lv-desc">{{ .v }}</p>
+            {{- end }}
+          </div>
           <dl class="lv-grid">
             {{- range $c := $d.columns }}
             {{- $cell := index $l $c }}
@@ -28,9 +34,6 @@
               {{- with $cell }}<dd>{{ .v }}</dd>{{ else }}<dd class="lv-ns">Not stated</dd>{{ end }}</div>
             {{- end }}
           </dl>
-          {{- with $l.desc }}
-          <p class="lv-desc">{{ .v }}</p>
-          {{- end }}
           <details class="lv-rule">
             <summary>Rule text and sources</summary>
             {{- range $l.claims }}

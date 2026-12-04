@@ -1896,8 +1896,8 @@ tr:nth-child(even) .danger-container::after,
 /* ==========================================================================
    ASAM levels ladder (layouts/shortcodes/asam-levels.html, data/asam_levels.yaml).
    One spacing scale: 4 / 8 / 16 / 32. Every step has the same four-column grid at the same
-   x positions, and the grid sits 16px under the level name in every step; the optional
-   one-line summary goes under the grid. Band hues follow the Kerrigan mark's gradient
+   x positions, and the grid sits 16px under the header block (the level name, plus its
+   one-line summary when it has one) in every step. Band hues follow the Kerrigan mark's gradient
    (cyan, then emerald, then white); neon only on marks of 4px or less and 12px labels.
    ========================================================================== */
 .lv-band--entry { --lv-c: var(--wp-color-charcoal-400); }
@@ -1971,7 +1971,7 @@ tr:nth-child(even) .danger-container::after,
 /* "Not stated" at text-2 contrast (#a1a1aa on #121215, about 7:1). */
 .lv-cell dd.lv-ns { color: var(--wp-color-charcoal-400); font-style: italic; }
 .article-content .lv-desc {
-  margin: var(--wp-space-2) 0 0; max-width: none;
+  margin: var(--wp-space-1) 0 0; max-width: none;
   font-size: var(--wp-text-sm); line-height: 20px; color: var(--color-text-secondary);
 }
 .article-content .lv-rule { margin-top: var(--wp-space-2); }
@@ -2000,7 +2000,9 @@ tr:nth-child(even) .danger-container::after,
    and a dash for an empty cell. */
 .article-content table sup { font-family: var(--font-code); font-size: 10px; line-height: 0; margin-left: 2px; }
 .article-content table sup a { color: #93bafa; text-decoration: none; padding: 0 1px; }
+/* Several numbers on one value read as a list ("1, 3, 4"), never as one number ("134"). */
 .article-content table sup + sup { margin-left: 0; }
+.article-content table sup + sup::before { content: ","; margin-right: 3px; color: var(--wp-color-charcoal-400); }
 .article-content tbody th code {
   padding: 0; background: none; border: 0;
   font-family: var(--font-code); font-weight: 700; font-size: inherit; color: var(--color-text-primary);
