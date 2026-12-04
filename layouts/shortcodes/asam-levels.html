@@ -1,0 +1,49 @@
+{{- /* The ASAM levels as an intensity ladder, from data/asam_levels.yaml. One band per group of
+       levels (entry point, outpatient, residential, hospital), one step per level. Every step has
+       the same four-column grid (Hours | Setting | Staff | Medical) at the same x positions, with
+       "Not stated" where the rule text says nothing, so columns read straight down the page. The
+       header block (the level name, plus its one-line summary when it has one) is followed by the
+       grid at one fixed offset, so every grid sits the same distance below its header; a level
+       without a summary reserves no empty line. Each step closes with a
+       disclosure holding the article's rule text verbatim and its sources. A band caption that
+       states a number carries its source tag. On phones each grid stacks into label/value rows. */ -}}
+{{- $d := hugo.Data.asam_levels -}}
+{{- $src := $d.sources -}}
+<div class="lv-ladder">
+  {{- range $b := $d.bands }}
+  <section class="lv-band lv-band--{{ $b.id }}" aria-labelledby="band-{{ $b.id }}">
+    <header class="lv-band-head">
+      <p class="lv-eyebrow" id="band-{{ $b.id }}">{{ $b.name }}</p>
+      <p class="lv-band-cap">{{ $b.caption.v }}{{ with $b.caption.s }} <span class="lv-tags">{{ range . }}{{ with index $src . }}<a class="lv-tag" href="{{ .url }}">{{ .label }}</a>{{ end }}{{ end }}</span>{{ end }}</p>
+    </header>
+    <ol class="lv-steps">
+      {{- range $l := $b.levels }}
+      <li class="lv-step" id="level-{{ replace $l.num "." "-" }}">
+        <span class="lv-num" aria-hidden="true">{{ $l.num }}</span>
+        <div class="lv-step-body">
+          <div class="lv-step-head">
+            <h3 class="lv-name"><span class="lv-sr">Level {{ $l.num }}, </span>{{ $l.name }}</h3>
+            {{- with $l.desc }}
+            <p class="lv-desc">{{ .v }}</p>
+            {{- end }}
+          </div>
+          <dl class="lv-grid">
+            {{- range $c := $d.columns }}
+            {{- $cell := index $l $c }}
+            <div class="lv-cell lv-cell--{{ $c }}"><dt>{{ index $d.labels $c }}</dt>
+              {{- with $cell }}<dd>{{ .v }}</dd>{{ else }}<dd class="lv-ns">Not stated</dd>{{ end }}</div>
+            {{- end }}
+          </dl>
+          <details class="lv-rule">
+            <summary>Rule text and sources</summary>
+            {{- range $l.claims }}
+            <p>{{ .t | markdownify }}{{ with .s }} <span class="lv-tags">{{ range . }}{{ with index $src . }}<a class="lv-tag" href="{{ .url }}">{{ .label }}</a>{{ end }}{{ end }}</span>{{ end }}</p>
+            {{- end }}
+          </details>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</div>

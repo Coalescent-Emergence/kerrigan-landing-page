@@ -1892,3 +1892,126 @@ tr:nth-child(even) .danger-container::after,
   font-size: var(--wp-text-sm);
   color: var(--color-text-secondary);
 }
+
+/* ==========================================================================
+   ASAM levels ladder (layouts/shortcodes/asam-levels.html, data/asam_levels.yaml).
+   One spacing scale: 4 / 8 / 16 / 32. Every step has the same four-column grid at the same
+   x positions, and the grid sits 16px under the header block (the level name, plus its
+   one-line summary when it has one) in every step. Band hues follow the Kerrigan mark's gradient
+   (cyan, then emerald, then white); neon only on marks of 4px or less and 12px labels.
+   ========================================================================== */
+.lv-band--entry { --lv-c: var(--wp-color-charcoal-400); }
+.lv-band--outpatient { --lv-c: var(--wp-color-acid-neon); }
+.lv-band--residential { --lv-c: var(--wp-color-acid-magenta); }
+.lv-band--hospital { --lv-c: var(--wp-color-white); }
+
+.lv-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.lv-ladder { --lv-tile: 56px; --lv-gap: var(--wp-space-4); --lv-cap-shift: 6.5px; margin: var(--wp-space-6) 0 var(--wp-space-8); }
+.lv-band { position: relative; }
+.lv-band + .lv-band { margin-top: var(--wp-space-8); }
+.lv-band-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--wp-space-1) var(--wp-space-3);
+  padding: 0 0 var(--wp-space-2) calc(var(--lv-tile) + var(--lv-gap));
+  border-bottom: 1px solid var(--color-border);
+}
+.article-content .lv-eyebrow {
+  display: inline-block; margin: 0;
+  font-family: var(--font-code); font-size: var(--wp-text-xs); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--lv-c, var(--color-accent-primary));
+}
+.article-content .lv-band-cap { margin: 0; max-width: none; font-size: var(--wp-text-sm); color: var(--wp-color-charcoal-400); }
+.article-content .lv-tags { display: inline; }
+.article-content a.lv-tag {
+  display: inline-block; margin: 2px 4px 2px 0; padding: 0 6px;
+  font-family: var(--font-code); font-size: 11px; line-height: 1.7;
+  color: #93bafa; text-decoration: none;
+  border: 1px solid var(--color-border); vertical-align: 1px;
+}
+.article-content a.lv-tag:hover,
+.article-content a.lv-tag:focus-visible { border-color: var(--color-accent-secondary); color: var(--color-text-primary); }
+
+.article-content ol.lv-steps { list-style: none; margin: 0; padding: 0; max-width: none; position: relative; }
+.lv-steps::before {
+  content: ""; position: absolute; left: calc(var(--lv-tile) / 2 - 1px); top: 0; bottom: 0; width: 2px;
+  background: var(--lv-c); opacity: 0.55;
+}
+.article-content .lv-step {
+  position: relative; display: grid;
+  grid-template-columns: var(--lv-tile) minmax(0, 1fr);
+  column-gap: var(--lv-gap); align-items: start;
+  margin: 0; padding: var(--wp-space-4) 0 var(--wp-space-2);
+  border-bottom: 1px solid var(--color-border-muted);
+}
+/* The tile's top meets the name's cap top: the cap offset of Space Grotesk 700 in a 24px line
+   at 18px is 6.5px (5.5px at 16px in a 22px line), measured with canvas measureText in Firefox. */
+.lv-num {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  width: var(--lv-tile); height: 40px; margin-top: var(--lv-cap-shift);
+  font-family: var(--font-code); font-weight: 700; font-size: var(--wp-text-lg);
+  color: var(--color-text-primary); background: var(--color-bg-canvas);
+  border: 1px solid var(--color-border); box-shadow: 3px 3px 0 var(--lv-c);
+}
+.article-content .lv-name { margin: 0; padding: 0; border: 0; max-width: none; font-size: var(--wp-text-lg); line-height: 24px; }
+.article-content .lv-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--wp-space-6); margin: var(--wp-space-4) 0 0; max-width: none;
+}
+.lv-cell { min-width: 0; }
+.lv-cell dt {
+  margin: 0 0 var(--wp-space-1);
+  font-family: var(--font-code); font-size: 11px; line-height: 16px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp-color-charcoal-400);
+}
+.lv-cell dd { margin: 0; font-size: 15px; line-height: 22px; color: var(--color-text-primary); }
+/* "Not stated" at text-2 contrast (#a1a1aa on #121215, about 7:1). */
+.lv-cell dd.lv-ns { color: var(--wp-color-charcoal-400); font-style: italic; }
+.article-content .lv-desc {
+  margin: var(--wp-space-1) 0 0; max-width: none;
+  font-size: var(--wp-text-sm); line-height: 20px; color: var(--color-text-secondary);
+}
+.article-content .lv-rule { margin-top: var(--wp-space-2); }
+.article-content .lv-rule > summary {
+  display: inline-flex; align-items: center; min-height: 44px; cursor: pointer;
+  font-family: var(--font-code); font-size: var(--wp-text-xs);
+  letter-spacing: 0.06em; text-transform: uppercase; color: #93bafa; list-style: none;
+}
+.article-content .lv-rule > summary::-webkit-details-marker { display: none; }
+.article-content .lv-rule > summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--color-accent-primary); }
+.article-content .lv-rule[open] > summary::before { content: "\2212"; }
+.article-content .lv-rule > p { font-size: var(--wp-text-sm); line-height: 1.7; margin: 0 0 var(--wp-space-3); }
+
+@media (max-width: 767.98px) {
+  .lv-ladder { --lv-tile: 44px; --lv-gap: var(--wp-space-3); --lv-cap-shift: 5.5px; }
+  .article-content .lv-name { font-size: var(--wp-text-base); line-height: 22px; }
+  .lv-num { height: 34px; font-size: var(--wp-text-base); }
+  .article-content .lv-grid { grid-template-columns: 1fr; row-gap: var(--wp-space-2); margin-top: var(--wp-space-3); }
+  .lv-cell { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: var(--wp-space-3); align-items: baseline; }
+  .lv-cell dt { margin: 0; }
+}
+
+/* Markdown tables in the ladder's table language (render-table.html): superscript source
+   numbers in cells, a one-line note and one numbered source list under the table
+   (`{.table-note}` and `{.table-sources}` block attributes), mono codes in the label column,
+   and a dash for an empty cell. */
+.article-content table sup { font-family: var(--font-code); font-size: 10px; line-height: 0; margin-left: 2px; }
+.article-content table sup a { color: #93bafa; text-decoration: none; padding: 0 1px; }
+/* Several numbers on one value read as a list ("1, 3, 4"), never as one number ("134"). */
+.article-content table sup + sup { margin-left: 0; }
+.article-content table sup + sup::before { content: ","; margin-right: 3px; color: var(--wp-color-charcoal-400); }
+.article-content tbody th code {
+  padding: 0; background: none; border: 0;
+  font-family: var(--font-code); font-weight: 700; font-size: inherit; color: var(--color-text-primary);
+}
+.tbl-none { color: var(--wp-color-charcoal-400); }
+.article-content p.table-note { margin: calc(-1 * var(--wp-space-4)) 0 0; font-size: var(--wp-text-xs); color: var(--wp-color-charcoal-400); }
+.article-content ol.table-sources {
+  margin: var(--wp-space-3) 0 var(--wp-space-6) var(--wp-space-5);
+  max-width: none; columns: 2 18rem; column-gap: var(--wp-space-8);
+  font-family: var(--font-code); font-size: var(--wp-text-xs); color: var(--wp-color-charcoal-400);
+}
+.article-content ol.table-sources li { margin-bottom: var(--wp-space-1); break-inside: avoid; }

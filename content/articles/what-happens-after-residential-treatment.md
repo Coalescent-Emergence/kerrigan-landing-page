@@ -34,12 +34,20 @@ Whether you write the discharge plan or take the intake, these dates aren't your
 
 | | Treatment | Housing | Billing |
 |---|---|---|---|
-| Who runs it | The residential team, then the receiving program | The house operator and the client or family | The health plan's ARTS Care Coordinator ([ARTS manual](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) pp. 17-18) |
-| What starts it | Admission, when discharge planning begins (DMAS, ARTS manual p. 44) | A bed coming free, and the first rent | An approved authorization for each level (DMAS, ARTS manual p. 29) |
-| What it waits on | An intake slot and a new treatment plan at the next program (DMAS, ARTS manual p. 20) | A vacancy at a house that will take the client | A request filed on the plan's timeline, and a decision within 72 hours (DMAS, ARTS manual pp. 29-30, 39, 42, 55) |
+| Who runs it | The residential team, then the receiving program | The house operator and the client or family | The health plan's ARTS Care Coordinator<sup>[1](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf "Source 1: ARTS manual, pp. 17-18")</sup> |
+| What starts it | Admission, when discharge planning begins<sup>[2](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf "Source 2: ARTS manual, p. 44")</sup> | A bed coming free, and the first rent | An approved authorization for each level<sup>[3](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf "Source 3: ARTS manual, p. 29")</sup> |
+| What it waits on | An intake slot and a new treatment plan at the next program<sup>[4](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf "Source 4: ARTS manual, p. 20")</sup> | A vacancy at a house that will take the client | A request filed on the plan's timeline, and a decision within 72 hours<sup>[5](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf "Source 5: ARTS manual, pp. 29-30, 39, 42, 55")</sup> |
 | What the family hears | "The program will call you" | "Call around for an open bed" | "Insurance covers it through the end of the stay" |
 
-Sources: [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) (revised 7/7/2025), page numbers as printed; [VARR directory](https://varronline.org/accredited-residences-2/). The family-hears row is illustrative.
+Page numbers as printed. The table also draws on the [VARR directory](https://varronline.org/accredited-residences-2/). The family-hears row is illustrative.
+{.table-note}
+
+1. [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf) (revised 7/7/2025), pp. 17-18
+2. [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), p. 44
+3. [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), p. 29
+4. [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), p. 20
+5. [ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf), pp. 29-30, 39, 42, 55
+{.table-sources}
 
 For what each level number means, read [levels of care explained](/articles/levels-of-care-explained/). For what a recovery residence is and is not, read [how recovery housing works](/articles/how-recovery-housing-works/).
 
