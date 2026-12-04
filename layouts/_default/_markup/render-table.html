@@ -1,0 +1,35 @@
+{{- /* Every Markdown table sits in a scroll box, so a wide table scrolls sideways on a
+       phone instead of squeezing its columns to a word per line or widening the page.
+       --table-cols sets the table's minimum width (see .table-scroll in design-system.css). */ -}}
+{{- $cols := 0 -}}
+{{- with index .THead 0 }}{{ $cols = len . }}{{ end -}}
+<div class="table-scroll" role="region" aria-label="Table, scrolls sideways" tabindex="0">
+<table style="--table-cols: {{ $cols }}"
+  {{- range $k, $v := .Attributes }}
+    {{- if $v }}{{ printf " %s=%q" $k $v | safeHTMLAttr }}{{ end }}
+  {{- end }}>
+  <thead>
+    {{- range .THead }}
+    <tr>
+      {{- range . }}
+      <th scope="col"{{ with .Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>{{ .Text }}</th>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>
+      {{- range $i, $c := . }}
+      {{- $align := "" }}{{ with $c.Alignment }}{{ $align = printf " style=%q" (printf "text-align: %s" .) }}{{ end }}
+      {{- if eq $i 0 }}
+      <th scope="row"{{ $align | safeHTMLAttr }}>{{ $c.Text }}</th>
+      {{- else }}
+      <td{{ $align | safeHTMLAttr }}>{{ $c.Text }}</td>
+      {{- end }}
+      {{- end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>
