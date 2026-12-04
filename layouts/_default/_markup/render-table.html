@@ -4,10 +4,20 @@
        table fits a phone as it is, so it stays a table. The explicit
        roles keep table semantics for screen readers when CSS changes the display.
        A table whose header row is empty cannot be labelled, so it keeps a sideways scroll
-       box as the fallback (.table-scroll in design-system.css). */ -}}
+       box as the fallback (.table-scroll in design-system.css).
+       Source numbers written as <sup>[n](url)</sup> in a header cell move to the end of its data-label
+       ("Housing · source 6"), since phones hide the header row. An empty body
+       cell shows a dash, with "Not stated" for screen readers; say what the dash means in a
+       {.table-note} line under the table. */ -}}
 {{- $cols := 0 -}}
 {{- $labels := slice -}}
-{{- with index .THead 0 }}{{ $cols = len . }}{{ range . }}{{ $labels = $labels | append (.Text | plainify | htmlUnescape | strings.TrimSpace) }}{{ end }}{{ end -}}
+{{- with index .THead 0 }}{{ $cols = len . }}{{ range . }}
+  {{- $t := string .Text }}
+  {{- $l := $t | replaceRE `<sup>.*?</sup>` "" | plainify | htmlUnescape | strings.TrimSpace }}
+  {{- $n := slice }}{{ range findRESubmatch `<sup>.*?>(\d+)</a></sup>` $t }}{{ $n = $n | append (index . 1) }}{{ end }}
+  {{- with $n }}{{ $l = printf "%s · %s %s" $l (cond (gt (len .) 1) "sources" "source") (delimit . ", ") }}{{ end }}
+  {{- $labels = $labels | append $l }}
+{{- end }}{{ end -}}
 {{- $labelled := false -}}
 {{- range after 1 $labels }}{{ if . }}{{ $labelled = true }}{{ end }}{{ end -}}
 {{- if and $labelled (ge $cols 3) }}
@@ -39,7 +49,7 @@
       {{- if eq $i 0 }}
       <th role="rowheader" scope="row"{{ $attrs | safeHTMLAttr }}>{{ $c.Text }}</th>
       {{- else }}
-      <td role="cell"{{ $attrs | safeHTMLAttr }}>{{ $c.Text }}</td>
+      <td role="cell"{{ $attrs | safeHTMLAttr }}>{{ with $c.Text }}{{ . }}{{ else }}<span class="tbl-none"><span aria-hidden="true">&mdash;</span><span class="lv-sr">Not stated</span></span>{{ end }}</td>
       {{- end }}
       {{- end }}
     </tr>

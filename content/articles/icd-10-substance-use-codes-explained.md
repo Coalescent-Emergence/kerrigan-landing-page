@@ -41,16 +41,16 @@ The block is titled "Mental and behavioral disorders due to psychoactive substan
 
 | Category | Substance family |
 |---|---|
-| F10 | Alcohol |
-| F11 | Opioid |
-| F12 | Cannabis |
-| F13 | Sedative, hypnotic, or anxiolytic |
-| F14 | Cocaine |
-| F15 | Other stimulant |
-| F16 | Hallucinogen |
-| F17 | Nicotine |
-| F18 | Inhalant |
-| F19 | Other psychoactive substance |
+| `F10` | Alcohol |
+| `F11` | Opioid |
+| `F12` | Cannabis |
+| `F13` | Sedative, hypnotic, or anxiolytic |
+| `F14` | Cocaine |
+| `F15` | Other stimulant |
+| `F16` | Hallucinogen |
+| `F17` | Nicotine |
+| `F18` | Inhalant |
+| `F19` | Other psychoactive substance |
 
 Two details trip people up.
 

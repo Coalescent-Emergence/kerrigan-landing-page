@@ -47,23 +47,7 @@ So the level numbers are ASAMs, and the hours, staffing and licences attached to
 
 The hours and staffing below are Virginia's regulatory definitions, in [12VAC35-105-20](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/) for licensing and 12VAC30-130 Part XX for Medicaid, because a Virginia program is held to those texts. Other states differ.
 
-**Level 0.5, early intervention.** The ARTS manual covers "0.5 Early Intervention/Screening Brief Intervention and Referral to Treatment (SBIRT)" as the entry point, ahead of the treatment levels ([ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf)).
-
-**Level 1.0, outpatient.** Virginia's definition is "center-based substance abuse treatment delivered to individuals for fewer than nine hours of service per week for adults" (12VAC35-105-20). The licensing program rule for 1.0 allows "no more than nine hours" ([12VAC35-105-1790](https://law.lis.virginia.gov/admincodefull/title12/agency35/chapter105/partVII/)). The two texts overlap at nine, and the intensive outpatient (IOP) definition below starts at nine.
-
-**Level 2.1, intensive outpatient (IOP).** Structured treatment, mainly counseling and education, for "nine to nineteen hours of services per week for adults" in Virginia's definition. Psychiatric and medical needs are generally handled by consultation and referral (12VAC35-105-20).
-
-**Level 2.5, partial hospitalization (PHP).** The next section covers this level in full, because the name misleads people.
-
-**Level 3.1, clinically managed low-intensity residential.** A residential therapeutic environment for people who need structured support. Medicaid's rule sets "at least five hours per week of professionally directed treatment" ([12VAC30-130-5110](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5110/)). The licensing rule makes the five hours "in addition to other treatment services offered to individuals, such as partial hospitalization or intensive outpatient treatment" ([12VAC35-105-1640](https://law.lis.virginia.gov/admincodefull/title12/agency35/chapter105/partVII/)). The rules also require awake staff onsite around the clock, and physician consultation and emergency services available at all times.
-
-**Level 3.3, clinically managed population-specific high-intensity residential.** This is a 24-hour SUD treatment level designed for individuals who need specialized treatment because of cognitive, developmental,  or other functional limitations (traumatic brain injuries, intellectual disabilities, etc.) Virginia's licensing definition describes "a structured recovery environment in combination with high-intensity clinical services" (12VAC35-105-20).
-
-**Level 3.5, clinically managed high-intensity residential.** "24-hour supportive treatment" with "daily scheduled professional services," awake onsite supervision, and credentialed medical staff reachable "on site or by telephone 24 hours per day" (12VAC35-105-20; [12VAC30-130-5130](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5130/)).
-
-**Level 3.7, medically monitored intensive inpatient.** Defined as "24-hour care in a facility under the supervision of medical personnel" (12VAC35-105-20). A physician must be able to assess the person "in person or via telemedicine within 24 hours of admission," and a licensed nurse must complete an alcohol and drug focused assessment on admission ([12VAC30-130-5140](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5140/)). A hospital can also deliver 3.7, though most 3.7 services are residential (ASAM FAQ).
-
-**Level 4.0, medically managed intensive inpatient.** This is the hospital level. "ASAM Level 4 is a hospital level of care" (ASAM FAQ). The Medicaid setting is "acute care hospitals licensed by the Virginia Department of Health", with physician management and primary nursing care "available 24 hours per day" ([12VAC30-130-5150](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5150/)).
+{{< asam-levels >}}
 
 ## What PHP is
 
@@ -81,14 +65,22 @@ What Virginia requires:
 
 Compare the hour minimums in the Virginia text. Level 2.5 requires 20 or more hours a week. Level 3.1 requires five hours a week of professionally directed treatment, in addition to other services. The 3.5 and 3.7 text we read sets no weekly hour minimum. Level 4.0 requires counseling "available 16 hours per day" (12VAC30-130-5150). What the residential levels add is the 24-hour setting, with staff and medical coverage around the clock (our reading).
 
-| | Level 2.5 (PHP) | Levels 3.1 to 3.5 (residential) | Level 3.7 |
+| | Level 2.5 (PHP)<sup>[1](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/ "Source 1: 12VAC35-105-20")</sup><sup>[2](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5100/ "Source 2: 12VAC30-130-5100")</sup> | Levels 3.1 to 3.5 (residential)<sup>[1](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/ "Source 1: 12VAC35-105-20")</sup><sup>[3](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5110/ "Source 3: 12VAC30-130-5110")</sup><sup>[4](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5130/ "Source 4: 12VAC30-130-5130")</sup> | Level 3.7<sup>[1](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/ "Source 1: 12VAC35-105-20")</sup><sup>[5](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5140/ "Source 5: 12VAC30-130-5140")</sup> |
 |---|---|---|---|
 | Where the client sleeps | Not at the program; it is "nonresidential" (but more often than not partnered with a supportive housing service) | At the program; these are residential levels | At the facility, under medical supervision |
 | Hours | 20+ per week, 5+ per service day | 3.1: 5+ hours per week, in addition to other services; 3.5: daily scheduled services, no weekly minimum stated; staff present 24 hours | 24-hour care; no weekly minimum stated |
-| Staffing | Interdisciplinary team (consisting of nursing as clinically indicated, a physician,counselors/therapists) emergency services by phone when the program is not in session | Awake onsite supervision 24 hours a day | Physician-overseen team plus nursing |
+| Staffing | Interdisciplinary team (consisting of nursing as clinically indicated, a physician, counselors/therapists) emergency services by phone when the program is not in session | Awake onsite supervision 24 hours a day | Physician-overseen team plus nursing |
 | Medical coverage | Consult by phone within 8 hours or in person or by telemedicine within 48 hours; emergency services 24/7 | Physician consultation and emergency services 24/7; at 3.5, credentialed medical staff on site or by phone around the clock | Physician assessment within 24 hours of admission; nurse assessment on admission |
 
-Sources: [12VAC35-105-20](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/), [12VAC30-130-5100](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5100/), [5110](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5110/), [5130](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5130/) and [5140](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5140/). The rule texts name residential and 24-hour settings. "Where the person sleeps" is our wording, not the rules'.
+Numbers point to the sources below. The rule texts, such as [12VAC35-105-20](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/), name residential and 24-hour settings. "Where the person sleeps" is our wording, not the rules'.
+{.table-note}
+
+1. [12VAC35-105-20](https://law.lis.virginia.gov/admincode/title12/agency35/chapter105/section20/)
+2. [12VAC30-130-5100](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5100/)
+3. [12VAC30-130-5110](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5110/)
+4. [12VAC30-130-5130](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5130/)
+5. [12VAC30-130-5140](https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5140/)
+{.table-sources}
 
 Housing is its own subject, because a recovery residence is not a treatment level. We cover it in [how recovery housing works](/articles/how-recovery-housing-works/). For what happens when a client steps down from a 3.x level, with treatment, housing and billing each on its own date, read [what happens after residential treatment](/articles/what-happens-after-residential-treatment/).
 

@@ -50,3 +50,8 @@ disableKinds = ["taxonomy", "term"]
 
 [markup.goldmark.renderer]
   unsafe = true
+
+# Block attributes let an article mark the note and source list under a table:
+# a `{.table-note}` or `{.table-sources}` line after the block (render-table.html).
+[markup.goldmark.parser.attribute]
+  block = true
