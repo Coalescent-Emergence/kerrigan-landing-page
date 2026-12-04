@@ -1286,8 +1286,100 @@ code, pre {
 .legal-content li { margin-bottom: var(--wp-space-2); }
 .legal-content a { color: var(--color-accent-secondary); text-decoration: underline; }
 .legal-content strong { color: var(--color-text-primary); }
-.article-content table { display: block; overflow-x: auto; max-width: 100%; }
 .article-content img { max-width: 100%; height: auto; }
+
+/* Article page: a wide shell (the .section-container default) with running text held to a
+   readable measure. Tables and images break out to the card's full width. */
+.article-shell { --measure-prose: 46rem; }  /* about 75 characters of body text */
+.article-shell > .article-meta,
+.article-content p,
+.article-content ul,
+.article-content ol,
+.article-content blockquote,
+.article-content h3,
+.article-content h4 { max-width: var(--measure-prose); }
+.article-content p:has(> img) { max-width: none; }
+
+/* Tables come wrapped by layouts/_default/_markup/render-table.html. Wide screens show the
+   full table; below 768px a table with a header row stacks into one block per row (see the
+   media query below). A table without header labels keeps a sideways scroll box instead. */
+.table-wrap { margin: var(--wp-space-4) 0 var(--wp-space-6); border: 1px solid var(--color-border); }
+.table-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.table-scroll:focus-visible { outline: 2px solid var(--color-border-active); outline-offset: 2px; }
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--wp-text-sm);
+  line-height: 1.6;
+}
+/* Fallback only: each column keeps at least 9rem, so an unlabelled table scrolls rather than
+   squeezing to a word per line. */
+.table-scroll table { min-width: calc(var(--table-cols, 2) * 9rem); }
+.article-content th,
+.article-content td {
+  padding: var(--wp-space-3) var(--wp-space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+.article-content tbody tr:last-child > * { border-bottom: 0; }
+.article-content thead th {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  font-weight: 700;
+  border-bottom-width: 2px;
+}
+.article-content tbody th {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background: var(--color-bg-surface);
+}
+
+@media (max-width: 767.98px) {
+  .table-stack { border: 0; }
+  .table-stack table,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack th,
+  .table-stack td { display: block; width: auto; }
+  /* The header row stays in the page for screen readers; each cell repeats it visually. */
+  .table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-stack tr {
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--wp-space-3);
+  }
+  .table-stack tbody th {
+    font-size: var(--wp-text-base);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .table-stack tbody tr:last-child > th { border-bottom: 1px solid var(--color-border); }
+  .table-stack td { border-bottom: 0; padding-top: var(--wp-space-2); padding-bottom: var(--wp-space-2); }
+  .table-stack td:nth-child(2) { padding-top: var(--wp-space-3); }
+  .table-stack td:last-child { padding-bottom: var(--wp-space-3); }
+  .table-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--wp-space-1);
+    font-family: var(--font-code);
+    font-size: var(--wp-text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  .table-stack td { color: var(--color-text-primary); }
+}
 
 .legal-section-card {
   padding: var(--wp-space-5);
@@ -1623,6 +1715,12 @@ tr:nth-child(even) .danger-container::after,
   .section-container {
     padding: 0 var(--gutter-mobile);
   }
+  .legal-shell {
+    padding: var(--wp-space-8) 0;
+  }
+  .legal-card {
+    padding: var(--wp-space-5);
+  }
   .site-nav {
     padding: var(--wp-space-3) var(--gutter-mobile);
   }
@@ -1654,6 +1752,9 @@ tr:nth-child(even) .danger-container::after,
 @media (max-width: 560px) {
   .specialty-pill {
     width: 100%;
+  }
+  .legal-card {
+    padding: var(--wp-space-4);
   }
 }
 
