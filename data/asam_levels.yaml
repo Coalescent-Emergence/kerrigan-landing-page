@@ -1,11 +1,13 @@
 # The "The levels, one at a time" section of content/articles/levels-of-care-explained.md,
 # rendered by layouts/shortcodes/asam-levels.html as the intensity ladder.
 #
-# claims[].t is the article's own sentence, verbatim, with its citation parenthetical moved
-# to s (the keys of `sources`). Every level's claims show in its "Rule text and sources"
-# disclosure, so no sentence or citation of the section is dropped.
-# hours / setting / staff / medical are short restatements of those claims for the grid; a
-# column a level leaves out renders as "Not stated". desc is a one-line summary under the grid.
+# claims[].t is the article's own sentence with its citation parenthetical moved to s (the keys
+# of `sources`), shown in the level's "Rule text and sources" disclosure. Every fact and citation
+# of the section is kept between the grid, desc and the claims.
+# hours / setting / staff / medical are short restatements for the grid, from the section's claims
+# or, where noted, from elsewhere in the article; a column the article states nowhere renders
+# as "Not stated". desc is the one-line summary under the level name. A claim the grid or desc
+# already carries in full is not repeated in the disclosure; its source stays on the level.
 # Each restatement keeps the source keys of the claim it restates (s: [] where the article's
 # sentence carries no citation).
 
@@ -22,6 +24,9 @@ sources:
   vac1640:
     label: "12VAC35-105-1640"
     url: "https://law.lis.virginia.gov/admincodefull/title12/agency35/chapter105/partVII/"
+  vac5100:
+    label: "12VAC30-130-5100"
+    url: "https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5100/"
   vac5110:
     label: "12VAC30-130-5110"
     url: "https://law.lis.virginia.gov/admincode/title12/agency30/chapter130/section5110/"
@@ -52,7 +57,7 @@ bands:
         name: "Early intervention"
         desc: { v: "Screening, brief intervention and referral to treatment (SBIRT).", s: [arts] }
         claims:
-          - t: 'The ARTS manual covers "0.5 Early Intervention/Screening Brief Intervention and Referral to Treatment (SBIRT)" as the entry point, ahead of the treatment levels.'
+          - t: 'The ARTS manual covers "0.5 Early Intervention/Screening Brief Intervention and Referral to Treatment (SBIRT)" as the entry point.'
             s: [arts]
 
   - id: outpatient
@@ -74,17 +79,22 @@ bands:
         name: "Intensive outpatient (IOP)"
         desc: { v: "Structured treatment, mainly counseling and education.", s: [vac20] }
         hours: { v: "9 to 19 a week", s: [vac20] }
-        medical: { v: "By consultation and referral", s: [vac20] }
+        medical: { v: "Psychiatric and medical needs generally handled by consultation and referral", s: [vac20] }
         claims:
-          - t: 'Structured treatment, mainly counseling and education, for "nine to nineteen hours of services per week for adults" in Virginia''s definition. Psychiatric and medical needs are generally handled by consultation and referral.'
+          - t: 'Virginia''s definition sets "nine to nineteen hours of services per week for adults".'
             s: [vac20]
       - num: "2.5"
         name: "Partial hospitalization (PHP)"
         hours: { v: "20 or more a week", s: [vac20] }
         setting: { v: "Day program, nonresidential", s: [vac20] }
+        # Staff and medical come from the article's "What PHP is" section, word for word.
+        staff: { v: "An interdisciplinary team of credentialed addiction treatment professionals (CATPs) and certified substance abuse counselors (CSACs)", s: [arts] }
+        medical: { v: "By consult or referral, with formal agreements to provide a medical consult within 8 hours by telephone or within 48 hours in person or by telemedicine. Emergency services are available 24 hours a day", s: [arts, vac5100] }
         claims:
           - t: 'The [next section](#what-php-is) covers this level in full, because the name misleads people.'
             s: []
+          - t: 'Staff and medical coverage, as that section quotes them:'
+            s: [arts, vac5100]
 
   - id: residential
     name: "Residential"
@@ -92,27 +102,21 @@ bands:
     levels:
       - num: "3.1"
         name: "Clinically managed low-intensity residential"
-        desc: { v: "For people who need structured support.", s: [] }
+        desc: { v: "A residential therapeutic environment for people who need structured support.", s: [] }
         hours: { v: "5+ a week, in addition to other treatment", s: [vac5110, vac1640] }
         setting: { v: "Residential", s: [] }
         staff: { v: "Awake staff onsite around the clock", s: [] }
         medical: { v: "Physician consultation and emergency services at all times", s: [] }
         claims:
-          - t: 'A residential therapeutic environment for people who need structured support.'
-            s: []
           - t: 'Medicaid''s rule sets "at least five hours per week of professionally directed treatment".'
             s: [vac5110]
           - t: 'The licensing rule makes the five hours "in addition to other treatment services offered to individuals, such as partial hospitalization or intensive outpatient treatment".'
             s: [vac1640]
-          - t: 'The rules also require awake staff onsite around the clock, and physician consultation and emergency services available at all times.'
-            s: []
       - num: "3.3"
         name: "Clinically managed population-specific high-intensity residential"
-        desc: { v: "For cognitive, developmental or other functional limitations.", s: [] }
+        desc: { v: "For individuals who need specialized treatment because of cognitive, developmental, or other functional limitations (traumatic brain injuries, intellectual disabilities, etc.).", s: [] }
         setting: { v: "24-hour", s: [] }
         claims:
-          - t: 'This is a 24-hour SUD treatment level designed for individuals who need specialized treatment because of cognitive, developmental, or other functional limitations (traumatic brain injuries, intellectual disabilities, etc.)'
-            s: []
           - t: 'Virginia''s licensing definition describes "a structured recovery environment in combination with high-intensity clinical services".'
             s: [vac20]
       - num: "3.5"
@@ -127,6 +131,8 @@ bands:
       - num: "3.7"
         name: "Medically monitored intensive inpatient"
         setting: { v: "24-hour, under medical supervision", s: [vac20] }
+        # Staff comes from the article's 2.5 vs 3.x comparison table (its Level 3.7 column).
+        staff: { v: "Physician-overseen team plus nursing", s: [vac20, vac5140] }
         medical: { v: "Physician within 24 hours of admission; nurse assessment on admission", s: [vac5140] }
         claims:
           - t: 'Defined as "24-hour care in a facility under the supervision of medical personnel".'
@@ -142,10 +148,12 @@ bands:
     levels:
       - num: "4.0"
         name: "Medically managed intensive inpatient"
+        # Hours comes from the article's "How a 2.5 program differs" paragraph.
+        hours: { v: "Counseling available 16 hours a day", s: [vac5150] }
         setting: { v: "Acute care hospital", s: [vac5150] }
         medical: { v: "Physician management and nursing, 24 hours", s: [vac5150] }
         claims:
-          - t: 'This is the hospital level. "ASAM Level 4 is a hospital level of care".'
+          - t: '"ASAM Level 4 is a hospital level of care".'
             s: [asamfaq]
           - t: 'The Medicaid setting is "acute care hospitals licensed by the Virginia Department of Health", with physician management and primary nursing care "available 24 hours per day".'
             s: [vac5150]
