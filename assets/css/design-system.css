@@ -1300,23 +1300,25 @@ code, pre {
 .article-content h4 { max-width: var(--measure-prose); }
 .article-content p:has(> img) { max-width: none; }
 
-/* Tables come wrapped by layouts/_default/_markup/render-table.html. Each column gets at least
-   9rem, so a 4-column table needs 36rem (576px) and scrolls sideways inside its box on a phone. */
+/* Tables come wrapped by layouts/_default/_markup/render-table.html. Wide screens show the
+   full table; below 768px a table with a header row stacks into one block per row (see the
+   media query below). A table without header labels keeps a sideways scroll box instead. */
+.table-wrap { margin: var(--wp-space-4) 0 var(--wp-space-6); border: 1px solid var(--color-border); }
 .table-scroll {
   overflow-x: auto;
-  margin: var(--wp-space-4) 0 var(--wp-space-6);
-  border: 1px solid var(--color-border);
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
 }
 .table-scroll:focus-visible { outline: 2px solid var(--color-border-active); outline-offset: 2px; }
 .article-content table {
   width: 100%;
-  min-width: calc(var(--table-cols, 2) * 9rem);
   border-collapse: collapse;
   font-size: var(--wp-text-sm);
   line-height: 1.6;
 }
+/* Fallback only: each column keeps at least 9rem, so an unlabelled table scrolls rather than
+   squeezing to a word per line. */
+.table-scroll table { min-width: calc(var(--table-cols, 2) * 9rem); }
 .article-content th,
 .article-content td {
   padding: var(--wp-space-3) var(--wp-space-4);
@@ -1335,6 +1337,48 @@ code, pre {
   color: var(--color-text-primary);
   font-weight: 600;
   background: var(--color-bg-surface);
+}
+
+@media (max-width: 767.98px) {
+  .table-stack { border: 0; }
+  .table-stack table,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack th,
+  .table-stack td { display: block; width: auto; }
+  /* The header row stays in the page for screen readers; each cell repeats it visually. */
+  .table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-stack tr {
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--wp-space-3);
+  }
+  .table-stack tbody th {
+    font-size: var(--wp-text-base);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .table-stack tbody tr:last-child > th { border-bottom: 1px solid var(--color-border); }
+  .table-stack td { border-bottom: 0; padding-top: var(--wp-space-2); padding-bottom: var(--wp-space-2); }
+  .table-stack td:nth-child(2) { padding-top: var(--wp-space-3); }
+  .table-stack td:last-child { padding-bottom: var(--wp-space-3); }
+  .table-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--wp-space-1);
+    font-family: var(--font-code);
+    font-size: var(--wp-text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  .table-stack td { color: var(--color-text-primary); }
 }
 
 .legal-section-card {

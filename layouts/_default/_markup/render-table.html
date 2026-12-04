@@ -1,31 +1,45 @@
-{{- /* Every Markdown table sits in a scroll box, so a wide table scrolls sideways on a
-       phone instead of squeezing its columns to a word per line or widening the page.
-       --table-cols sets the table's minimum width (see .table-scroll in design-system.css). */ -}}
+{{- /* Markdown tables. Wide screens show the full table. Below the 768px breakpoint a table
+       with a header row stacks: each body row becomes a block headed by its first cell, and
+       every other cell shows its column header (data-label) above its value. A two-column
+       table fits a phone as it is, so it stays a table. The explicit
+       roles keep table semantics for screen readers when CSS changes the display.
+       A table whose header row is empty cannot be labelled, so it keeps a sideways scroll
+       box as the fallback (.table-scroll in design-system.css). */ -}}
 {{- $cols := 0 -}}
-{{- with index .THead 0 }}{{ $cols = len . }}{{ end -}}
-<div class="table-scroll" role="region" aria-label="Table, scrolls sideways" tabindex="0">
-<table style="--table-cols: {{ $cols }}"
+{{- $labels := slice -}}
+{{- with index .THead 0 }}{{ $cols = len . }}{{ range . }}{{ $labels = $labels | append (.Text | plainify | htmlUnescape | strings.TrimSpace) }}{{ end }}{{ end -}}
+{{- $labelled := false -}}
+{{- range after 1 $labels }}{{ if . }}{{ $labelled = true }}{{ end }}{{ end -}}
+{{- if and $labelled (ge $cols 3) }}
+<div class="table-wrap table-stack">
+{{- else if $labelled }}
+<div class="table-wrap">
+{{- else }}
+<div class="table-wrap table-scroll" role="region" aria-label="Table, scrolls sideways" tabindex="0">
+{{- end }}
+<table role="table" style="--table-cols: {{ $cols }}"
   {{- range $k, $v := .Attributes }}
     {{- if $v }}{{ printf " %s=%q" $k $v | safeHTMLAttr }}{{ end }}
   {{- end }}>
-  <thead>
+  <thead role="rowgroup">
     {{- range .THead }}
-    <tr>
+    <tr role="row">
       {{- range . }}
-      <th scope="col"{{ with .Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>{{ .Text }}</th>
+      <th role="columnheader" scope="col"{{ with .Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>{{ .Text }}</th>
       {{- end }}
     </tr>
     {{- end }}
   </thead>
-  <tbody>
+  <tbody role="rowgroup">
     {{- range .TBody }}
-    <tr>
+    <tr role="row">
       {{- range $i, $c := . }}
-      {{- $align := "" }}{{ with $c.Alignment }}{{ $align = printf " style=%q" (printf "text-align: %s" .) }}{{ end }}
+      {{- $attrs := "" }}{{ with $c.Alignment }}{{ $attrs = printf " style=%q" (printf "text-align: %s" .) }}{{ end }}
+      {{- with index $labels $i }}{{ $attrs = printf "%s data-label=\"%s\"" $attrs (htmlEscape .) }}{{ end }}
       {{- if eq $i 0 }}
-      <th scope="row"{{ $align | safeHTMLAttr }}>{{ $c.Text }}</th>
+      <th role="rowheader" scope="row"{{ $attrs | safeHTMLAttr }}>{{ $c.Text }}</th>
       {{- else }}
-      <td{{ $align | safeHTMLAttr }}>{{ $c.Text }}</td>
+      <td role="cell"{{ $attrs | safeHTMLAttr }}>{{ $c.Text }}</td>
       {{- end }}
       {{- end }}
     </tr>
