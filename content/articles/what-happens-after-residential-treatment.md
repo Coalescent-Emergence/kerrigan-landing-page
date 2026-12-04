@@ -1,8 +1,9 @@
 ---
 title: "What happens after residential treatment: the three clocks of a handoff"
 description: "What happens after residential treatment: why referrals stall when treatment, housing and billing run on different clocks, and the questions that close the gaps."
-date: 2026-12-02
-lastmod: 2026-12-02
+date: 2026-12-03
+lastmod: 2026-12-03
+last_reviewed: 2026-12-02
 slug: what-happens-after-residential-treatment
 keywords:
   - what happens after residential treatment
@@ -12,7 +13,7 @@ keywords:
   - insurance coverage between levels of care
   - continuity of care substance use
 summary: "Why the step down from residential treatment stalls: the stay ends on the payer's date, the bed opens on its own date, and the next program starts on its own approval. A worked Virginia Medicaid example and a question list to hand to families."
-draft: true
+draft: false
 image: /img/articles/what-happens-after-residential-treatment-16x9.png
 image_alt: "Diagram: treatment, housing and billing lanes meet the discharge line at different points"
 ---
