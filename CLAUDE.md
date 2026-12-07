@@ -43,8 +43,11 @@ secrets, no internal hostnames beyond what is already in the tree.
 ## Where things are
 - Homepage sections and the request-access form (`id="access"`, posts to Formspree): `layouts/index.html`;
   copy and SEO front matter: `content/_index.md`.
-- Analytics: `layouts/_default/baseof.html`. `trackEvent` sends to PostHog (key `params.posthogKey`, set in CI);
-  GA4 (`ga4MeasurementId`) and Clarity (`clarityProjectId`) hooks exist but are empty in `hugo.toml`.
+- Analytics: loaded from `layouts/_default/baseof.html`; `trackEvent` lives in `assets/js/analytics.js` and sends to
+  PostHog (self-hosted `assets/js/vendor/posthog-*.no-external.js`, key `params.posthogKey`, set in CI). GA4
+  (`ga4MeasurementId`) is empty in `hugo.toml`; setting it fails the build until its hosts join the CSP.
+- CSP (tracker 274): `layouts/partials/csp.html`, a `<meta>` on every page. No inline `<script>` anywhere: a new
+  script is a file under `assets/js/` loaded with `integrity`, values on `data-` attributes. `make csp-check`.
   Events come from `data-analytics-event` / `data-analytics-label` attributes (e.g. `cta_click_access`).
 - Finder: `layouts/` finder templates, `assets/css/finder.css`, `assets/js/`, overlays in `deploy/`.
 - Piece plans: `docs/plans/<issue>-<slug>.md`, required for new sections/pages, layout restructures,

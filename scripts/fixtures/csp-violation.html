@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Positive control for scripts/finder-csp-check.mjs (Kerrigan tracker 274, P3). The check serves this
+     page with the CSP of the site under test swapped into the meta below (this default is only used
+     when the live site has no CSP yet), then expects at least one securitypolicyviolation from the
+     inline script. Zero means the listener is broken and every "0 violations" result is void. -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+<title>CSP control</title>
+</head>
+<body>
+<p>CSP positive control: the inline script below must be blocked.</p>
+<script>document.body.setAttribute('data-inline-ran', '1');</script>
+</body>
+</html>

@@ -77,6 +77,13 @@
   var signinMsg = document.getElementById('finder-signin-msg');
   var signedInBox = document.getElementById('finder-signedin');
   var signoutBtn = document.getElementById('finder-signout');
+  // Framed page guard (Kerrigan tracker 274, P3): latentworx.com is GitHub Pages, so it cannot send
+  // frame-ancestors (a <meta> CSP cannot carry it). Inside any frame the sign-in and sign-out
+  // controls are removed before anything wires them, so a framing page cannot overlay or drive them.
+  if ((function () { try { return window.top !== window.self; } catch (e) { return true; } })()) {
+    [signinBox, signedInBox].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    signinBox = signinForm = signinEmail = signedInBox = signoutBtn = null;
+  }
   var listOpen = document.getElementById('finder-shortlist-open');
   var listDialog = document.getElementById('finder-shortlist-dialog');
   var listBody = document.getElementById('finder-shortlist-body');
