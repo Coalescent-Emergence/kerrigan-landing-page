@@ -42,9 +42,12 @@
 //   geckodriver --port 4444 & node scripts/finder-controls-check.mjs http://127.0.0.1:1313/finder/ [--require-stub] [--require-map]
 // Memory: each result line ends with the job cgroup's memory.current and memory.peak (cgroup v2), when readable,
 // so a CI log shows how close the browser gets to the runner's limit.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 const cg = (f) => { try { return Math.round(Number(readFileSync('/sys/fs/cgroup/' + f, 'utf8').trim()) / 1048576); } catch { return null; } };
-const memNote = () => { const c = cg('memory.current'); return c == null ? '' : ` [mem ${c}MiB, peak ${cg('memory.peak') ?? '?'}MiB]`; };
+const stat = () => { try { const s = Object.fromEntries(readFileSync('/sys/fs/cgroup/memory.stat', 'utf8').trim().split('\n').map((l) => l.split(' '))); return ` anon ${Math.round(s.anon / 1048576)} file ${Math.round(s.file / 1048576)} shmem ${Math.round(s.shmem / 1048576)}`; } catch { return ''; } };
+// Resident memory per process name (MiB), largest first: shows which Firefox process holds the memory.
+const procs = () => { const by = {}; for (const p of readdirSync('/proc').filter((d) => /^\d+$/.test(d))) { try { const s = readFileSync(`/proc/${p}/status`, 'utf8'); const n = /^Name:\s+(.*)$/m.exec(s)[1]; const r = /^VmRSS:\s+(\d+)/m.exec(s); if (r) by[n] = (by[n] || 0) + Number(r[1]); } catch {} } return Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, k]) => `${n} ${Math.round(k / 1024)}`).join(', '); };
+const memNote = () => { const c = cg('memory.current'); return c == null ? '' : ` [mem ${c}MiB, peak ${cg('memory.peak') ?? '?'}MiB;${stat()}; rss ${procs()}]`; };
 const log = (s) => console.log(s + (/^RESULT /.test(s) ? '' : memNote()));
 const GECKO = process.env.GECKO || 'http://127.0.0.1:4444';
 const STUB = (process.env.FINDER_STUB_URL || 'http://127.0.0.1:1314').replace(/\/+$/, '');
