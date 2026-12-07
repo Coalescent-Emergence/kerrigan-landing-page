@@ -151,16 +151,19 @@ const SIGNIN_PROBE = `
     placeholder: e.getAttribute('placeholder') || '', contrast: (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05) };
 `;
 
-// One Firefox session per group of checks, not one for the whole run: a single session that loads the
-// finder page ~45 times with a software-GL map grew past the small runner's 1280Mi limit and was OOM-killed
-// (runs 3243, 3252). newSession() ends the current session (Firefox exits and frees everything) and starts a
-// new one. The prefs drop what this check never uses: back-forward cached pages (each one keeps a whole
-// page and its WebGL map alive) and the spare pre-launched content process.
-const FIREFOX = { args: ['-headless'], prefs: { 'browser.sessionhistory.max_total_viewers': 0, 'dom.ipc.processPrelaunch.enabled': false } };
+// One Firefox session per group of checks, and WebGL only where a check needs the map. With one session for
+// the whole run and a software-GL map (llvmpipe, under Xvfb since tracker 274 P3) on every one of ~45 page
+// loads, the job's memory sat at the small runner's 1280Mi limit and was OOM-killed (runs 3243, 3252; per-case
+// memory logged in run 3277). WebGL costs ~230MiB per open page (content plus parent process). Only "Search
+// this map area" needs a live map (CI runs it with --require-map, so it cannot pass as "not applicable").
+// newSession() ends the current session (Firefox exits and frees everything) and starts a new one. The prefs
+// also drop back-forward cached pages and the spare pre-launched content process, which this check never uses.
+const firefox = (webgl) => ({ args: ['-headless'], prefs: { 'webgl.disabled': !webgl, 'browser.sessionhistory.max_total_viewers': 0, 'dom.ipc.processPrelaunch.enabled': false } });
 let sid = null;
-const newSession = async (w, h) => {
+const newSession = async (w, h, { webgl = false } = {}) => {
   if (sid) await wd('DELETE', `/session/${sid}`).catch(() => {});
-  sid = (await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', 'moz:firefoxOptions': FIREFOX } } })).sessionId;
+  sid = null;
+  sid = (await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', 'moz:firefoxOptions': firefox(webgl) } } })).sessionId;
   if (w) await wd('POST', `/session/${sid}/window/rect`, { width: w, height: h });
 };
 await newSession();
@@ -661,6 +664,7 @@ try {
       report('emailed sign-in link survives the old-URL rewrite', bad, `redeem tokens ${show(redeemed.map((o) => o.token))}, hash "${hash}"`);
     }
     { // "Search this map area": the box replaces the town and the distance in the URL and the request.
+      await newSession(1440, 900, { webgl: true });
       await load('town=Richmond&miles=10');
       // maplibre adds its canvas even when WebGL is refused (CI's headless Firefox), and the map then never
       // starts: a map is present only when that canvas holds a WebGL context (getContext returns the one in use).
