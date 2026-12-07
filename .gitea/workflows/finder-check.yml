@@ -76,7 +76,10 @@ jobs:
         run: make care-type-check
 
       - name: Controls check (headless Firefox)
-        run: make controls-check
+        run: |
+          echo "nproc $(nproc), cgroup cpu.max $(cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo unreadable)"
+          echo "cgroup memory.max $(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo unreadable), current $(cat /sys/fs/cgroup/memory.current 2>/dev/null || echo unreadable)"
+          make controls-check CONTROLS_FLAGS=--require-map
 
       - name: Type-of-care check (Any sends all four types, Crisis care sends crisis)
         run: make domain-check

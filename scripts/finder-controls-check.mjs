@@ -40,6 +40,15 @@
 // prints "not applicable: no map", and fails under --require-map.
 // Needs geckodriver on GECKO (default http://127.0.0.1:4444) and the page URL as argv[2]:
 //   geckodriver --port 4444 & node scripts/finder-controls-check.mjs http://127.0.0.1:1313/finder/ [--require-stub] [--require-map]
+// Memory: each result line ends with the job cgroup's memory.current and memory.peak (cgroup v2), when readable,
+// so a CI log shows how close the browser gets to the runner's limit.
+import { readFileSync, readdirSync } from 'node:fs';
+const cg = (f) => { try { return Math.round(Number(readFileSync('/sys/fs/cgroup/' + f, 'utf8').trim()) / 1048576); } catch { return null; } };
+const stat = () => { try { const s = Object.fromEntries(readFileSync('/sys/fs/cgroup/memory.stat', 'utf8').trim().split('\n').map((l) => l.split(' '))); return ` anon ${Math.round(s.anon / 1048576)} file ${Math.round(s.file / 1048576)} shmem ${Math.round(s.shmem / 1048576)}`; } catch { return ''; } };
+// Resident memory per process name (MiB), largest first: shows which Firefox process holds the memory.
+const procs = () => { const by = {}; for (const p of readdirSync('/proc').filter((d) => /^\d+$/.test(d))) { try { const s = readFileSync(`/proc/${p}/status`, 'utf8'); const n = /^Name:\s+(.*)$/m.exec(s)[1]; const r = /^VmRSS:\s+(\d+)/m.exec(s); if (r) by[n] = (by[n] || 0) + Number(r[1]); } catch {} } return Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, k]) => `${n} ${Math.round(k / 1024)}`).join(', '); };
+const memNote = () => { const c = cg('memory.current'); return c == null ? '' : ` [mem ${c}MiB, peak ${cg('memory.peak') ?? '?'}MiB;${stat()}; rss ${procs()}]`; };
+const log = (s) => console.log(s + (/^RESULT /.test(s) ? '' : memNote()));
 const GECKO = process.env.GECKO || 'http://127.0.0.1:4444';
 const STUB = (process.env.FINDER_STUB_URL || 'http://127.0.0.1:1314').replace(/\/+$/, '');
 const url = process.argv[2];
@@ -121,7 +130,7 @@ const cases = [
   { name: 'desktop 1280x600', w: 1280, h: 600, desktop: true, crisis: 'show' },
   { name: 'desktop 1440x900', w: 1440, h: 900, desktop: true, hover: true, clear: true, toggle: true },
   { name: 'desktop 1920x1080', w: 1920, h: 1080, desktop: true },
-  { name: 'tablet 800x1000', w: 800, h: 1000, tablet: true },
+  { name: 'tablet 800x1000', w: 800, h: 1000, tablet: true, session: true },
   { name: 'tablet 900x800', w: 900, h: 800, tablet: true },
   { name: 'tablet 1000x700', w: 1000, h: 700, tablet: true },
   { name: 'phone 390x844', w: 390, h: 844, scroll: true, phone: true, crisis: 'hide' },
@@ -142,11 +151,26 @@ const SIGNIN_PROBE = `
     placeholder: e.getAttribute('placeholder') || '', contrast: (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05) };
 `;
 
-const sess = await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', 'moz:firefoxOptions': { args: ['-headless'] } } } });
-const sid = sess.sessionId;
+// One Firefox session per group of checks, and WebGL only where a check needs the map. With one session for
+// the whole run and a software-GL map (llvmpipe, under Xvfb since tracker 274 P3) on every one of ~45 page
+// loads, the job's memory sat at the small runner's 1280Mi limit and was OOM-killed (runs 3243, 3252; per-case
+// memory logged in run 3277). WebGL costs ~230MiB per open page (content plus parent process). Only "Search
+// this map area" needs a live map (CI runs it with --require-map, so it cannot pass as "not applicable").
+// newSession() ends the current session (Firefox exits and frees everything) and starts a new one. The prefs
+// also drop back-forward cached pages and the spare pre-launched content process, which this check never uses.
+const firefox = (webgl) => ({ args: ['-headless'], prefs: { 'webgl.disabled': !webgl, 'browser.sessionhistory.max_total_viewers': 0, 'dom.ipc.processPrelaunch.enabled': false } });
+let sid = null;
+const newSession = async (w, h, { webgl = false } = {}) => {
+  if (sid) await wd('DELETE', `/session/${sid}`).catch(() => {});
+  sid = null;
+  sid = (await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', 'moz:firefoxOptions': firefox(webgl) } } })).sessionId;
+  if (w) await wd('POST', `/session/${sid}/window/rect`, { width: w, height: h });
+};
+await newSession();
 let failed = false;
 try {
   for (const c of cases) {
+    if (c.session) await newSession();
     await wd('POST', `/session/${sid}/window/rect`, { width: c.w, height: c.h });
     await wd('POST', `/session/${sid}/url`, { url });
     await sleep(4000);
@@ -259,8 +283,9 @@ try {
       c.hoverNote = (c.hoverNote || '') + `, clear buttons ${note.join(' ')}`;
     }
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} ${c.name} (crisis ${res.crisis} ${res.crisisBox ? res.crisisBox.display + '/' + res.crisisBox.h + 'px' : ''}, innerWidth ${res.W}x${res.H}${c.desktop || c.tablet ? `, signup ${res.signup && res.signup.y}..${res.signup && res.signup.b}, max scroll doc ${res.maxScroll.doc} body ${res.maxScroll.body}` : ''}${c.scroll ? ', after scrollIntoView' : ''}${c.hoverNote || ''})${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} ${c.name} (crisis ${res.crisis} ${res.crisisBox ? res.crisisBox.display + '/' + res.crisisBox.h + 'px' : ''}, innerWidth ${res.W}x${res.H}${c.desktop || c.tablet ? `, signup ${res.signup && res.signup.y}..${res.signup && res.signup.b}, max scroll doc ${res.maxScroll.doc} body ${res.maxScroll.body}` : ''}${c.scroll ? ', after scrollIntoView' : ''}${c.hoverNote || ''})${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
+  await newSession();
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     // Filters drawer (tracker 296): with it open, its header (title, live count, close button) lies inside the window and is the
     // topmost element at its centre (the site nav must not cover it), and "Show N results" counts what the page then lists.
@@ -298,11 +323,11 @@ try {
       else if (mm[1] !== m[1]) bad.push(`Show button said ${m[1]} but the page says "${st}"`);
     }
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} filters drawer ${w}x${h} (nav bottom ${hd.navB}px, header y ${hd.out.map((i) => i.y).join('/')}px, button "${show}")${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} filters drawer ${w}x${h} (nav bottom ${hd.navB}px, header y ${hd.out.map((i) => i.y).join('/')}px, button "${show}")${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
   {
     const bad = [];
-    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+    await newSession(1440, 900);
     await wd('POST', `/session/${sid}/url`, { url });
     await sleep(4000);
     const find = async (css) => Object.values(await wd('POST', `/session/${sid}/element`, { using: 'css selector', value: css }))[0];
@@ -327,12 +352,12 @@ try {
     const other = await wd('POST', `/session/${sid}/execute/sync`, { script: NOTE, args: [] });
     if (other === 'shown') bad.push('privacy note still shown for Any type of care');
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} house search "atlantic" (cards ${cards.n}, with operator ${cards.hit}, note ${shown}, note for Any ${other})${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} house search "atlantic" (cards ${cards.n}, with operator ${cards.hit}, note ${shown}, note for Any ${other})${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
   {
     // Live search (tracker 292): results change as the counselor types, with no Enter and no Search button.
     const bad = [];
-    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+    await newSession(1440, 900);
     await wd('POST', `/session/${sid}/url`, { url });
     await sleep(4000);
     const find = async (css) => Object.values(await wd('POST', `/session/${sid}/element`, { using: 'css selector', value: css }))[0];
@@ -377,7 +402,7 @@ try {
     const entered = await until((s) => s.n === 0 && /No programs match/.test(s.status));
     if (entered.n !== 0) bad.push('Enter no longer searches');
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} live search (type of care -> ${housed.atlantic} Atlantic card(s), typed "zzqqxx" -> ${none.n} cards "${none.status}", focus kept ${none.focusQ}, newer "atlantic" -> ${fresh.atlantic}, still ${later.atlantic} after the delayed old answer, ${calls} search calls, Enter -> ${entered.n} cards)${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} live search (type of care -> ${housed.atlantic} Atlantic card(s), typed "zzqqxx" -> ${none.n} cards "${none.status}", focus kept ${none.focusQ}, newer "atlantic" -> ${fresh.atlantic}, still ${later.atlantic} after the delayed old answer, ${calls} search calls, Enter -> ${entered.n} cards)${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
 
   // ── setting and level of care (tracker 300/301) ──────────────────────────────
@@ -421,9 +446,9 @@ try {
         length: len ? !len.hidden : null, any: !!document.querySelector('input[name=domain][value=""]:checked') };`;
     const NOTE2 = `const n = document.getElementById('finder-house-note'); const r = n.getBoundingClientRect();
       return { shown: !n.hidden && r.width > 0 && r.height > 0, text: n.textContent.trim() };`;
-    const report = (name, bad, extra = '') => { if (bad.length) failed = true; console.log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${extra ? ' (' + extra + ')' : ''}${bad.length ? ': ' + bad.join('; ') : ''}`); };
-    const na = (name, why, required) => { if (required) { failed = true; console.log(`FAIL ${name}: ${why} (required)`); } else console.log(`not applicable: ${why} (${name})`); };
-    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+    const report = (name, bad, extra = '') => { if (bad.length) failed = true; log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${extra ? ' (' + extra + ')' : ''}${bad.length ? ': ' + bad.join('; ') : ''}`); };
+    const na = (name, why, required) => { if (required) { failed = true; log(`FAIL ${name}: ${why} (required)`); } else log(`not applicable: ${why} (${name})`); };
+    await newSession(1440, 900);
 
     { // Level labels: name and number, in the Go vocabulary's order; Residential carries the 3.x note.
       const bad = [];
@@ -524,6 +549,7 @@ try {
       }
       report('house note states', bad, `Any ${any.shown ? 'shown' : 'hidden'}, housing ${housing.shown ? 'shown' : 'hidden'}, level=php ${cue.shown ? 'shown' : 'hidden'}, cleared ${off.shown ? 'shown' : 'hidden'}, q=php ${alias.shown ? 'shown' : 'hidden'}`);
     }
+    await newSession(1440, 900);
     if (!stub) na('card tags lead with the matched setting or level', 'no stub', REQUIRE_STUB);
     else { // A card's two tags lead with what was searched for: a program stating four settings shows Residential under setting=residential.
       const bad = [];
@@ -596,6 +622,7 @@ try {
       else if (rows.mi !== rows.n) bad.push(`town=Richmond with Anywhere: ${rows.mi} of ${rows.n} rows show "x mi"`);
       report('town + 10 miles sends near/radius_mi; town alone sends town and shows miles', bad, `${rows.mi}/${rows.n} rows with miles`);
     }
+    await newSession(1440, 900);
     if (!stub) na('old URLs restore as today\'s controls', 'no stub', REQUIRE_STUB);
     else {
       const BOX = '-77.60000,37.40000,-77.30000,37.70000';
@@ -637,6 +664,7 @@ try {
       report('emailed sign-in link survives the old-URL rewrite', bad, `redeem tokens ${show(redeemed.map((o) => o.token))}, hash "${hash}"`);
     }
     { // "Search this map area": the box replaces the town and the distance in the URL and the request.
+      await newSession(1440, 900, { webgl: true });
       await load('town=Richmond&miles=10');
       // maplibre adds its canvas even when WebGL is refused (CI's headless Firefox), and the map then never
       // starts: a map is present only when that canvas holds a WebGL context (getContext returns the one in use).
@@ -661,5 +689,5 @@ try {
 } finally {
   await wd('DELETE', `/session/${sid}`).catch(() => {});
 }
-console.log(failed ? 'RESULT FAIL' : 'RESULT PASS');
+log(failed ? 'RESULT FAIL' : 'RESULT PASS');
 process.exit(failed ? 1 : 0);

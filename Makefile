@@ -51,9 +51,10 @@ nav-check:
 # at 1280x720 (crisis strip hidden and shown), 1440x900, 1920x1080, 900x800 and a phone window, plus the sign-up link and no leftover scroll on desktop,
 # and the setting / level-of-care controls against the stub's request log (tracker 300/301). Runs the finder-params unit tests first.
 # Needs geckodriver (:4444) and finder-stub-preview up (or the CI stub build; FINDER_STUB_URL defaults to http://127.0.0.1:1314).
+# CONTROLS_FLAGS=--require-map (CI) fails the map-area case when the map has no WebGL instead of skipping it.
 controls-check:
 	node --test assets/js/finder-params.test.mjs
-	node scripts/finder-controls-check.mjs $(NAV_URL)/finder/ --require-stub
+	node scripts/finder-controls-check.mjs $(NAV_URL)/finder/ --require-stub $(CONTROLS_FLAGS)
 
 # Fails when the search service supports a type of care the page does not offer (tracker 285). Reads the built
 # page (public/finder/index.html) and scripts/fixtures/finder-service-domains.json; no network.
