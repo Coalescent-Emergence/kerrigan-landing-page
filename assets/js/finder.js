@@ -339,205 +339,28 @@
     try { window.history.replaceState(null, '', url); } catch (e) { /* ignore */ }
   }
 
-  // ── session (tracker 251, 274) ───────────────────────────
-  // The refresh token is an httpOnly cookie the Kerrigan API sets on
-  // /api/auth/web/* (script never sees it). The page holds only the short
-  // access token, in memory, and renews it through POST /api/auth/web/refresh.
-  // localStorage keeps a non-secret hint ("a web session may exist") so a page
-  // with no hint makes no refresh call. Nothing secret is written to storage,
-  // a URL or a request line (the access token goes in the header only).
-  var HINT_KEY = 'kerr.web.hint';
-  var OLD_KEY = 'finder.session'; // pre-274 tokens in sessionStorage, revoked on sight
-  var OLD_TRIES_KEY = 'kerr.web.oldtries';
-  var NOTICE_KEY = 'kerr.web.upgrade_notice';
-  var session = null; // { access } in memory only
-  var epoch = 0; // bumped on sign-out: a response from an older epoch is discarded
-  var renewTimer = 0;
-  var retryTimer = 0;
-  var retryDelay = 0;
+  // ── session (tracker 251) ────────────────────────────────
+  // The Kerrigan tokens live in sessionStorage only: gone when the tab closes,
+  // never written to a URL, a cookie or a request line (header only).
+  var SESSION_KEY = 'finder.session';
+  var session = loadSession();
   var streetCache = {};
-  var sessionBus = null;
-  try { if (typeof window.BroadcastChannel === 'function') sessionBus = new window.BroadcastChannel('kerr-web-session'); } catch (e) { sessionBus = null; }
 
-  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
-  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) { /* storage blocked */ } }
-  function hasHint() { return lsGet(HINT_KEY) === '1'; }
-  function announce(type) { try { if (sessionBus) sessionBus.postMessage({ type: type }); } catch (e) { /* no other tabs told */ } }
-
-  // Lifetime of an access JWT in ms (exp - iat), from its payload decoded as base64url; 0 if unreadable.
-  function accessLifetime(jwt) {
+  function loadSession() {
     try {
-      var p = String(jwt).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-      while (p.length % 4) p += '=';
-      var c = JSON.parse(window.atob(p));
-      var ms = (Number(c.exp) - Number(c.iat)) * 1000;
-      return isFinite(ms) && ms > 0 ? ms : 0;
-    } catch (e) { return 0; }
+      var s = JSON.parse(window.sessionStorage.getItem(SESSION_KEY) || 'null');
+      return s && typeof s.access === 'string' && s.access ? s : null;
+    } catch (e) { return null; }
   }
 
-  function setSession(access) {
-    var was = !!session;
-    session = access ? { access: access } : null;
-    window.clearTimeout(renewTimer);
-    renewTimer = 0;
-    if (session) {
-      // Renew at 60% of the token's lifetime; a 401 on any call renews too.
-      var life = accessLifetime(access);
-      if (life) renewTimer = window.setTimeout(function () { renewTimer = 0; refreshSession(); }, Math.round(life * 0.6));
-    } else {
-      streetCache = {};
-      clearLists();
-    }
+  function saveSession(access, refresh) {
+    session = access ? { access: access, refresh: refresh || '' } : null;
+    try {
+      if (session) window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else window.sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* storage blocked: the session lasts until reload */ }
+    if (!session) { streetCache = {}; clearLists(); }
     updateAuthUI();
-    if (session && !was) { loadLists(); showStreets(); }
-    if (!session && was && state.params) {
-      // Street lines go: redraw the rows and any open panel without them.
-      var open = selectedId;
-      render();
-      if (open !== null && !panel.hidden) {
-        var rec = state.results.filter(function (x) { return String(x.id) === String(open); })[0];
-        if (rec) showPanel(rec);
-      }
-    }
-  }
-
-  // Signed out on this page and in every other tab: the hint goes and late answers are dropped.
-  function endSession(tellOthers) {
-    epoch++;
-    lsDel(HINT_KEY);
-    stopRetry();
-    setSession(null);
-    if (tellOthers) announce('signed-out');
-  }
-
-  function stopRetry() { window.clearTimeout(retryTimer); retryTimer = 0; retryDelay = 0; }
-
-  // Network error, 5xx, 429 or a lock timeout: try again with backoff (2 s, doubling, at most 60 s).
-  // Signed out on screen meanwhile, the counselor sees why and can retry now.
-  function scheduleRetry() {
-    retryDelay = retryDelay ? Math.min(retryDelay * 2, 60000) : 2000;
-    window.clearTimeout(retryTimer);
-    retryTimer = window.setTimeout(function () { retryTimer = 0; refreshSession(); }, retryDelay);
-    if (!session) setSigninRetry('Could not reach Kerrigan to restore your sign-in. Trying again…', function () {
-      window.clearTimeout(retryTimer); retryTimer = 0; refreshSession();
-    });
-  }
-
-  // POST to a web-session route: the only calls that carry the cookie.
-  function kerrWebPost(path, payload) {
-    var opts = {
-      method: 'POST', credentials: 'include',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload || {})
-    };
-    try { if (window.AbortSignal && typeof window.AbortSignal.timeout === 'function') opts.signal = window.AbortSignal.timeout(15000); } catch (e) { /* no timeout */ }
-    return fetch(KERR_API + path, opts).then(function (res) {
-      return res.json().catch(function () { return null; }).then(function (body) {
-        return { status: res.status, body: body };
-      });
-    });
-  }
-
-  // One renewal per browser at a time (Web Locks). Without Web Locks only the
-  // visible, focused tab renews. Resolves true when a new access token is held.
-  var refreshing = null;
-  function refreshSession() {
-    if (!hasHint()) {
-      if (session) setSession(null);
-      return Promise.resolve(false);
-    }
-    if (refreshing) return refreshing;
-    var my = epoch;
-    var locks = navigator.locks && typeof navigator.locks.request === 'function' ? navigator.locks : null;
-    if (!locks && (document.visibilityState !== 'visible' || !document.hasFocus())) return Promise.resolve(false);
-    function attempt() {
-      if (my !== epoch || !hasHint()) return false;
-      return kerrWebPost('/api/auth/web/refresh', {}).then(function (r) {
-        if (my !== epoch) return false; // signed out while this was in flight
-        if (r.status === 200 && r.body && r.body.access_token) {
-          stopRetry();
-          if (!session) setSigninMsg('');
-          setSession(r.body.access_token);
-          return true;
-        }
-        if (r.status === 401) { endSession(false); return false; }
-        scheduleRetry();
-        return false;
-      }, function () {
-        if (my === epoch) scheduleRetry();
-        return false;
-      });
-    }
-    var run;
-    if (locks) {
-      var opts = {};
-      try { if (window.AbortSignal && typeof window.AbortSignal.timeout === 'function') opts.signal = window.AbortSignal.timeout(10000); } catch (e) { /* wait without a limit */ }
-      run = locks.request('kerr-web-refresh', opts, attempt).catch(function () {
-        // Another tab held the lock past 10 s.
-        if (my === epoch) scheduleRetry();
-        return false;
-      });
-    } else {
-      run = Promise.resolve().then(attempt);
-    }
-    refreshing = run.then(function (ok) { refreshing = null; return !!ok; }, function () { refreshing = null; return false; });
-    return refreshing;
-  }
-
-  // Renew when a tab with no token comes back into view or another tab signs in.
-  function wakeSession() { if (!session && hasHint() && !refreshing) refreshSession(); }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') wakeSession(); });
-  window.addEventListener('focus', wakeSession);
-  if (sessionBus) sessionBus.onmessage = function (ev) {
-    var t = ev && ev.data && ev.data.type;
-    if (t === 'signed-in') { stopRetry(); wakeSession(); }
-    else if (t === 'signed-out') endSession(false);
-  };
-
-  // Pre-274 tokens in sessionStorage: end that session on the server, then drop the key.
-  // 204 -> done; 401 -> body refresh, then logout; 401 on both -> done. Anything else or a
-  // network error keeps the key for a later load, at most 5 tries. The counselor is told once.
-  function legacyLogout(access) {
-    return fetch(KERR_API + '/api/auth/logout', {
-      method: 'POST', credentials: 'omit',
-      headers: { Accept: 'application/json', Authorization: 'Bearer ' + access }
-    }).then(function (res) { return res.status; });
-  }
-
-  function revokeOld(old) {
-    return legacyLogout(old.access).then(function (st) {
-      if (st === 204) return true;
-      if (st !== 401) return false;
-      if (!old.refresh) return true;
-      return kerrPost('/api/auth/refresh', { refresh_token: old.refresh }).then(function (r) {
-        if (r.status === 401) return true;
-        if (r.status !== 200 || !r.body || !r.body.access_token) return false;
-        return legacyLogout(r.body.access_token).then(function (st2) { return st2 === 204 || st2 === 401; });
-      });
-    });
-  }
-
-  function upgradeOldSession() {
-    var raw = null;
-    try { raw = window.sessionStorage.getItem(OLD_KEY); } catch (e) { return; }
-    if (!raw) return;
-    function drop() {
-      try { window.sessionStorage.removeItem(OLD_KEY); } catch (e) { /* ignore */ }
-      lsDel(OLD_TRIES_KEY);
-    }
-    if (lsGet(NOTICE_KEY) !== '1') {
-      lsSet(NOTICE_KEY, '1');
-      setSigninMsg('We changed how the finder keeps you signed in. Please sign in once more.');
-    }
-    var old = null;
-    try { old = JSON.parse(raw); } catch (e) { old = null; }
-    if (!old || typeof old.access !== 'string' || !old.access) { drop(); return; }
-    revokeOld(old).catch(function () { return false; }).then(function (done) {
-      if (done) { drop(); return; }
-      var tries = (parseInt(lsGet(OLD_TRIES_KEY), 10) || 0) + 1;
-      if (tries >= 5) drop(); else lsSet(OLD_TRIES_KEY, String(tries));
-    });
   }
 
   function updateAuthUI() {
@@ -641,6 +464,26 @@
         return { status: res.status, body: body };
       });
     });
+  }
+
+  // One refresh at a time. Resolves true when a new access token is held.
+  var refreshing = null;
+  function refreshSession() {
+    if (!session || !session.refresh) { saveSession(null); return Promise.resolve(false); }
+    if (!refreshing) {
+      refreshing = kerrPost('/api/auth/refresh', { refresh_token: session.refresh })
+        .then(function (r) {
+          if (r.status === 200 && r.body && r.body.access_token) {
+            saveSession(r.body.access_token, r.body.refresh_token || session.refresh);
+            return true;
+          }
+          saveSession(null);
+          return false;
+        })
+        .catch(function () { return false; })
+        .then(function (ok) { refreshing = null; return ok; });
+    }
+    return refreshing;
   }
 
   // ── fetch ────────────────────────────────────────────────
@@ -1771,15 +1614,6 @@
   var SIGNIN_SENT = 'If that address can receive email, a sign-in link is on its way. Open it on this device.';
 
   function setSigninMsg(t) { if (signinMsg) { signinMsg.textContent = t; signinMsg.hidden = !t; } }
-  // A message with a Retry button after it.
-  function setSigninRetry(t, onRetry) {
-    if (!signinMsg) return;
-    setSigninMsg(t + ' ');
-    var b = el('button', 'btn btn-secondary finder-signin-retry', 'Retry');
-    b.type = 'button';
-    b.addEventListener('click', onRetry);
-    signinMsg.appendChild(b);
-  }
 
   function requestSignin(email) {
     // Every 202 gets the same text: the page cannot tell a known address from a new one.
@@ -1794,28 +1628,20 @@
   // The link from the email lands on /finder/#t=<one-time token>. The fragment
   // is read, then removed from the address bar before any request is made, so
   // a copied or shared URL carries nothing. The token goes to the redeem call
-  // in a POST body, never in a URL. The answer sets the web-session cookie;
-  // other open finder tabs are told and renew from it. Resolves true when the
-  // URL carried a token.
+  // in a POST body, never in a URL.
   function landing() {
     var m = /^#t=([^&]+)/.exec(window.location.hash || '');
-    if (!m) return Promise.resolve(false);
+    if (!m) return Promise.resolve();
     var tok = m[1];
     try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
-    var my = ++epoch; // an older renewal answering late must not overwrite this sign-in
-    return kerrWebPost('/api/auth/web/redeem', { token: decodeURIComponent(tok) }).then(function (r) {
-      if (my !== epoch) return true;
+    return kerrPost('/api/auth/magic-link/redeem', { token: decodeURIComponent(tok) }).then(function (r) {
       if (r.status === 200 && r.body && r.body.access_token) {
-        lsSet(HINT_KEY, '1');
-        stopRetry();
+        saveSession(r.body.access_token, r.body.refresh_token);
         setSigninMsg('');
-        setSession(r.body.access_token);
-        announce('signed-in');
       } else {
         setSigninMsg('That sign-in link has expired or was already used. Request a new one.');
       }
-      return true;
-    }).catch(function () { setSigninMsg('Sign-in is not available right now. Try again later.'); return true; });
+    }).catch(function () { setSigninMsg('Sign-in is not available right now. Try again later.'); });
   }
 
   if (signinForm) signinForm.addEventListener('submit', function (ev) {
@@ -1824,19 +1650,15 @@
     if (!email) { setSigninMsg('Enter your email address.'); return; }
     requestSignin(email);
   });
-  // Sign-out ends the session on the server first. Only a 204 signs this tab and
-  // every other finder tab out; anything else leaves the counselor signed in and says so.
-  var SIGNOUT_FAILED = 'Sign-out did not reach the server.';
-  function signOut() {
-    if (signoutBtn) signoutBtn.disabled = true;
-    setSigninMsg('');
-    kerrWebPost('/api/auth/web/logout', {}).then(function (r) { return r.status; }, function () { return 0; }).then(function (st) {
-      if (signoutBtn) signoutBtn.disabled = false;
-      if (st === 204) { endSession(true); return; }
-      setSigninRetry(SIGNOUT_FAILED, signOut);
-    });
-  }
-  if (signoutBtn) signoutBtn.addEventListener('click', signOut);
+  if (signoutBtn) signoutBtn.addEventListener('click', function () {
+    var open = selectedId;
+    saveSession(null);
+    render();
+    if (open !== null && !panel.hidden) {
+      var rec = state.results.filter(function (x) { return String(x.id) === String(open); })[0];
+      if (rec) showPanel(rec);
+    }
+  });
 
   // ── crisis strip ─────────────────────────────────────────
   // Centre of a "west,south,east,north" bbox as {lat, lng}, or null if it is not one.
@@ -2401,12 +2223,9 @@
   initMap();
   updateAuthUI();
   updateCount();
-  upgradeOldSession();
-  // A link in the URL signs in; otherwise a hint renews from the cookie. Lists and street
-  // lines load when the session arrives (setSession), so the search does not wait for it.
-  // landing() reads the #t= sign-in link token synchronously, so it runs before the rewrite
-  // below drops the fragment; the other order would never reach redeem (tracker 300).
-  landing().then(function (redeemed) { if (!redeemed) wakeSession(); });
+  var landed = landing();
+  // After landing() has taken the #t= sign-in link token (it reads the fragment synchronously): this
+  // rewrite drops the fragment, so run before it the emailed link would never reach redeem.
   pushLocation(initial);
-  run(initial, false);
+  landed.then(function () { loadLists(); run(initial, false); });
 })();

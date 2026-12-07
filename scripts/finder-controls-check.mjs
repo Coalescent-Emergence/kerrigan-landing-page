@@ -656,7 +656,7 @@ try {
         redeemed = (await (await fetch(STUB + '/finder/__requests')).json()).map(asObj).filter((o) => o.redeem === '1');
         if (!redeemed.length) await sleep(250);
       }
-      if (!redeemed.length) bad.push('no POST /api/auth/web/redeem reached the stub');
+      if (!redeemed.length) bad.push('no POST /api/auth/magic-link/redeem reached the stub');
       else if (!redeemed.some((o) => o.token === 'testtoken')) bad.push(`redeem sent token ${show(redeemed.map((o) => o.token))}, want "testtoken"`);
       await urlIs(bad, { level: 'otp' });
       const hash = await exec('return location.hash;');
