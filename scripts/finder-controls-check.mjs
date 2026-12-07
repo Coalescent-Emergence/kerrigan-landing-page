@@ -40,6 +40,12 @@
 // prints "not applicable: no map", and fails under --require-map.
 // Needs geckodriver on GECKO (default http://127.0.0.1:4444) and the page URL as argv[2]:
 //   geckodriver --port 4444 & node scripts/finder-controls-check.mjs http://127.0.0.1:1313/finder/ [--require-stub] [--require-map]
+// Memory: each result line ends with the job cgroup's memory.current and memory.peak (cgroup v2), when readable,
+// so a CI log shows how close the browser gets to the runner's limit.
+import { readFileSync } from 'node:fs';
+const cg = (f) => { try { return Math.round(Number(readFileSync('/sys/fs/cgroup/' + f, 'utf8').trim()) / 1048576); } catch { return null; } };
+const memNote = () => { const c = cg('memory.current'); return c == null ? '' : ` [mem ${c}MiB, peak ${cg('memory.peak') ?? '?'}MiB]`; };
+const log = (s) => console.log(s + (/^RESULT /.test(s) ? '' : memNote()));
 const GECKO = process.env.GECKO || 'http://127.0.0.1:4444';
 const STUB = (process.env.FINDER_STUB_URL || 'http://127.0.0.1:1314').replace(/\/+$/, '');
 const url = process.argv[2];
@@ -259,7 +265,7 @@ try {
       c.hoverNote = (c.hoverNote || '') + `, clear buttons ${note.join(' ')}`;
     }
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} ${c.name} (crisis ${res.crisis} ${res.crisisBox ? res.crisisBox.display + '/' + res.crisisBox.h + 'px' : ''}, innerWidth ${res.W}x${res.H}${c.desktop || c.tablet ? `, signup ${res.signup && res.signup.y}..${res.signup && res.signup.b}, max scroll doc ${res.maxScroll.doc} body ${res.maxScroll.body}` : ''}${c.scroll ? ', after scrollIntoView' : ''}${c.hoverNote || ''})${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} ${c.name} (crisis ${res.crisis} ${res.crisisBox ? res.crisisBox.display + '/' + res.crisisBox.h + 'px' : ''}, innerWidth ${res.W}x${res.H}${c.desktop || c.tablet ? `, signup ${res.signup && res.signup.y}..${res.signup && res.signup.b}, max scroll doc ${res.maxScroll.doc} body ${res.maxScroll.body}` : ''}${c.scroll ? ', after scrollIntoView' : ''}${c.hoverNote || ''})${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     // Filters drawer (tracker 296): with it open, its header (title, live count, close button) lies inside the window and is the
@@ -298,7 +304,7 @@ try {
       else if (mm[1] !== m[1]) bad.push(`Show button said ${m[1]} but the page says "${st}"`);
     }
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} filters drawer ${w}x${h} (nav bottom ${hd.navB}px, header y ${hd.out.map((i) => i.y).join('/')}px, button "${show}")${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} filters drawer ${w}x${h} (nav bottom ${hd.navB}px, header y ${hd.out.map((i) => i.y).join('/')}px, button "${show}")${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
   {
     const bad = [];
@@ -327,7 +333,7 @@ try {
     const other = await wd('POST', `/session/${sid}/execute/sync`, { script: NOTE, args: [] });
     if (other === 'shown') bad.push('privacy note still shown for Any type of care');
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} house search "atlantic" (cards ${cards.n}, with operator ${cards.hit}, note ${shown}, note for Any ${other})${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} house search "atlantic" (cards ${cards.n}, with operator ${cards.hit}, note ${shown}, note for Any ${other})${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
   {
     // Live search (tracker 292): results change as the counselor types, with no Enter and no Search button.
@@ -377,7 +383,7 @@ try {
     const entered = await until((s) => s.n === 0 && /No programs match/.test(s.status));
     if (entered.n !== 0) bad.push('Enter no longer searches');
     if (bad.length) failed = true;
-    console.log(`${bad.length ? 'FAIL' : 'PASS'} live search (type of care -> ${housed.atlantic} Atlantic card(s), typed "zzqqxx" -> ${none.n} cards "${none.status}", focus kept ${none.focusQ}, newer "atlantic" -> ${fresh.atlantic}, still ${later.atlantic} after the delayed old answer, ${calls} search calls, Enter -> ${entered.n} cards)${bad.length ? ': ' + bad.join('; ') : ''}`);
+    log(`${bad.length ? 'FAIL' : 'PASS'} live search (type of care -> ${housed.atlantic} Atlantic card(s), typed "zzqqxx" -> ${none.n} cards "${none.status}", focus kept ${none.focusQ}, newer "atlantic" -> ${fresh.atlantic}, still ${later.atlantic} after the delayed old answer, ${calls} search calls, Enter -> ${entered.n} cards)${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
 
   // ── setting and level of care (tracker 300/301) ──────────────────────────────
@@ -421,8 +427,8 @@ try {
         length: len ? !len.hidden : null, any: !!document.querySelector('input[name=domain][value=""]:checked') };`;
     const NOTE2 = `const n = document.getElementById('finder-house-note'); const r = n.getBoundingClientRect();
       return { shown: !n.hidden && r.width > 0 && r.height > 0, text: n.textContent.trim() };`;
-    const report = (name, bad, extra = '') => { if (bad.length) failed = true; console.log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${extra ? ' (' + extra + ')' : ''}${bad.length ? ': ' + bad.join('; ') : ''}`); };
-    const na = (name, why, required) => { if (required) { failed = true; console.log(`FAIL ${name}: ${why} (required)`); } else console.log(`not applicable: ${why} (${name})`); };
+    const report = (name, bad, extra = '') => { if (bad.length) failed = true; log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${extra ? ' (' + extra + ')' : ''}${bad.length ? ': ' + bad.join('; ') : ''}`); };
+    const na = (name, why, required) => { if (required) { failed = true; log(`FAIL ${name}: ${why} (required)`); } else log(`not applicable: ${why} (${name})`); };
     await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
 
     { // Level labels: name and number, in the Go vocabulary's order; Residential carries the 3.x note.
@@ -661,5 +667,5 @@ try {
 } finally {
   await wd('DELETE', `/session/${sid}`).catch(() => {});
 }
-console.log(failed ? 'RESULT FAIL' : 'RESULT PASS');
+log(failed ? 'RESULT FAIL' : 'RESULT PASS');
 process.exit(failed ? 1 : 0);
