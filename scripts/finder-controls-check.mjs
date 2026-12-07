@@ -127,7 +127,7 @@ const cases = [
   { name: 'desktop 1280x600', w: 1280, h: 600, desktop: true, crisis: 'show' },
   { name: 'desktop 1440x900', w: 1440, h: 900, desktop: true, hover: true, clear: true, toggle: true },
   { name: 'desktop 1920x1080', w: 1920, h: 1080, desktop: true },
-  { name: 'tablet 800x1000', w: 800, h: 1000, tablet: true },
+  { name: 'tablet 800x1000', w: 800, h: 1000, tablet: true, session: true },
   { name: 'tablet 900x800', w: 900, h: 800, tablet: true },
   { name: 'tablet 1000x700', w: 1000, h: 700, tablet: true },
   { name: 'phone 390x844', w: 390, h: 844, scroll: true, phone: true, crisis: 'hide' },
@@ -148,11 +148,23 @@ const SIGNIN_PROBE = `
     placeholder: e.getAttribute('placeholder') || '', contrast: (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05) };
 `;
 
-const sess = await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', 'moz:firefoxOptions': { args: ['-headless'] } } } });
-const sid = sess.sessionId;
+// One Firefox session per group of checks, not one for the whole run: a single session that loads the
+// finder page ~45 times with a software-GL map grew past the small runner's 1280Mi limit and was OOM-killed
+// (runs 3243, 3252). newSession() ends the current session (Firefox exits and frees everything) and starts a
+// new one. The prefs drop what this check never uses: back-forward cached pages (each one keeps a whole
+// page and its WebGL map alive) and the spare pre-launched content process.
+const FIREFOX = { args: ['-headless'], prefs: { 'browser.sessionhistory.max_total_viewers': 0, 'dom.ipc.processPrelaunch.enabled': false } };
+let sid = null;
+const newSession = async (w, h) => {
+  if (sid) await wd('DELETE', `/session/${sid}`).catch(() => {});
+  sid = (await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'firefox', 'moz:firefoxOptions': FIREFOX } } })).sessionId;
+  if (w) await wd('POST', `/session/${sid}/window/rect`, { width: w, height: h });
+};
+await newSession();
 let failed = false;
 try {
   for (const c of cases) {
+    if (c.session) await newSession();
     await wd('POST', `/session/${sid}/window/rect`, { width: c.w, height: c.h });
     await wd('POST', `/session/${sid}/url`, { url });
     await sleep(4000);
@@ -267,6 +279,7 @@ try {
     if (bad.length) failed = true;
     log(`${bad.length ? 'FAIL' : 'PASS'} ${c.name} (crisis ${res.crisis} ${res.crisisBox ? res.crisisBox.display + '/' + res.crisisBox.h + 'px' : ''}, innerWidth ${res.W}x${res.H}${c.desktop || c.tablet ? `, signup ${res.signup && res.signup.y}..${res.signup && res.signup.b}, max scroll doc ${res.maxScroll.doc} body ${res.maxScroll.body}` : ''}${c.scroll ? ', after scrollIntoView' : ''}${c.hoverNote || ''})${bad.length ? ': ' + bad.join('; ') : ''}`);
   }
+  await newSession();
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     // Filters drawer (tracker 296): with it open, its header (title, live count, close button) lies inside the window and is the
     // topmost element at its centre (the site nav must not cover it), and "Show N results" counts what the page then lists.
@@ -308,7 +321,7 @@ try {
   }
   {
     const bad = [];
-    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+    await newSession(1440, 900);
     await wd('POST', `/session/${sid}/url`, { url });
     await sleep(4000);
     const find = async (css) => Object.values(await wd('POST', `/session/${sid}/element`, { using: 'css selector', value: css }))[0];
@@ -338,7 +351,7 @@ try {
   {
     // Live search (tracker 292): results change as the counselor types, with no Enter and no Search button.
     const bad = [];
-    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+    await newSession(1440, 900);
     await wd('POST', `/session/${sid}/url`, { url });
     await sleep(4000);
     const find = async (css) => Object.values(await wd('POST', `/session/${sid}/element`, { using: 'css selector', value: css }))[0];
@@ -429,7 +442,7 @@ try {
       return { shown: !n.hidden && r.width > 0 && r.height > 0, text: n.textContent.trim() };`;
     const report = (name, bad, extra = '') => { if (bad.length) failed = true; log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${extra ? ' (' + extra + ')' : ''}${bad.length ? ': ' + bad.join('; ') : ''}`); };
     const na = (name, why, required) => { if (required) { failed = true; log(`FAIL ${name}: ${why} (required)`); } else log(`not applicable: ${why} (${name})`); };
-    await wd('POST', `/session/${sid}/window/rect`, { width: 1440, height: 900 });
+    await newSession(1440, 900);
 
     { // Level labels: name and number, in the Go vocabulary's order; Residential carries the 3.x note.
       const bad = [];
@@ -530,6 +543,7 @@ try {
       }
       report('house note states', bad, `Any ${any.shown ? 'shown' : 'hidden'}, housing ${housing.shown ? 'shown' : 'hidden'}, level=php ${cue.shown ? 'shown' : 'hidden'}, cleared ${off.shown ? 'shown' : 'hidden'}, q=php ${alias.shown ? 'shown' : 'hidden'}`);
     }
+    await newSession(1440, 900);
     if (!stub) na('card tags lead with the matched setting or level', 'no stub', REQUIRE_STUB);
     else { // A card's two tags lead with what was searched for: a program stating four settings shows Residential under setting=residential.
       const bad = [];
@@ -602,6 +616,7 @@ try {
       else if (rows.mi !== rows.n) bad.push(`town=Richmond with Anywhere: ${rows.mi} of ${rows.n} rows show "x mi"`);
       report('town + 10 miles sends near/radius_mi; town alone sends town and shows miles', bad, `${rows.mi}/${rows.n} rows with miles`);
     }
+    await newSession(1440, 900);
     if (!stub) na('old URLs restore as today\'s controls', 'no stub', REQUIRE_STUB);
     else {
       const BOX = '-77.60000,37.40000,-77.30000,37.70000';
