@@ -1,6 +1,6 @@
 ---
-title: "DAP note example and template for substance use treatment"
-description: "A DAP note example for substance use treatment: what Data, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank DAP template to copy."
+title: "DAP note example substance abuse counselors can copy, with a blank template"
+description: "How a DAP note splits a session into Data, Assessment and Plan, shown in a full note for a made-up client with alcohol use disorder in intensive outpatient care, plus a blank DAP template."
 date: 2026-12-07
 lastmod: 2026-12-07
 slug: dap-note-example-substance-use
@@ -13,6 +13,8 @@ keywords:
 summary: "What a DAP note holds, a full worked example for a fictional outpatient alcohol use disorder client, what makes it strong, and a blank template to copy."
 weight: 1
 note_kind: dap
+image: /img/articles/dap-note-example-substance-use-16x9.png
+image_alt: "Diagram of the three parts of a DAP note: Data, Assessment and Plan"
 cta: "Kerrigan drafts this DAP note from your session. Nothing changes your note without you approving the diff."
 ---
 
@@ -24,7 +26,9 @@ You have a session in front of you and a blank note. This page shows what a DAP 
 - The worked example below is for a fictional adult in intensive outpatient treatment for alcohol use disorder.
 - A blank DAP template that you can copy follows the example.
 
-The client below is fictional. The name, dates and details are invented for teaching. No real person or record is behind them. It is an example of structure, not clinical, billing or legal advice. Your program, payer and state set the required fields.
+![Diagram of the three parts of a DAP note: Data, Assessment and Plan](/img/articles/dap-note-example-substance-use-16x9.png)
+
+The client below is fictional. The name, dates and details are invented for teaching. No real person or record is behind them. It is an example of structure, not clinical, billing or legal advice. Your program, payer and state set the required fields; Virginia's Medicaid list is in [12VAC30-60-185](https://law.lis.virginia.gov/admincode/title12/agency30/chapter60/section185/).
 
 ## What a DAP note is
 
@@ -46,10 +50,10 @@ Many payers require a few fields in every note whatever the format. Virginia's M
 **Service:** Individual counseling
 **Date:** 2026-11-10
 **Setting:** Outpatient clinic office
-**Duration:** 50 minutes (2:00 to 2:50 PM)
+**Duration:** 50 minutes (2:00 to 2:50 p.m.)
 **Treatment plan goal addressed:** Goal 2, "Identify triggers for drinking and use two coping skills when they occur."
 
-**D (Data):** Client arrived on time. He reported one drinking episode since the last session, on Saturday, after an argument with his brother. He said he "had three beers before I realized what I was doing" and called his sponsor the next morning. He reported poor sleep (about four hours a night for three nights) and cravings that he rated 7 out of 10 on Saturday and 3 out of 10 today. Client was alert, oriented, and made good eye contact. Affect was tired and mildly anxious; speech was normal. He did not appear intoxicated. Session used a chain analysis of Saturday's episode. Client identified family conflict as the trigger, and named the point where he could have left the house. Counselor reviewed the urge-surfing skill taught last week; client said he had not tried it on Saturday. They rehearsed it in session for about five minutes, and he rated his craving 2 out of 10 afterward.
+**D (Data):** Client arrived on time. He reported one drinking episode since the last session, on Saturday, after an argument with his brother. He said he "had three beers before I realized what I was doing" and called his sponsor the next morning. He reported poor sleep (about four hours a night for three nights) and cravings that he rated 7 out of 10 on Saturday and 3 out of 10 at the start of the session. Client was alert, oriented, and made good eye contact. Affect was tired and mildly anxious; speech was normal. He did not appear intoxicated. Session used a chain analysis of Saturday's episode. Client identified family conflict as the trigger, and named the point where he could have left the house. Counselor reviewed the urge-surfing skill taught last week; client said he had not tried it on Saturday. They rehearsed it in session for about five minutes, and he rated his craving 2 out of 10 afterward.
 
 **A (Assessment):** Client had a brief return to use that he reported himself and responded to by calling his sponsor, which is a use of a coping skill from his plan. Family conflict is a clear trigger and sleep loss is a likely contributing factor. Insight is good and engagement is strong. Risk of continued use in the coming week is moderate because of the unresolved conflict with his brother. No suicidal or homicidal ideation reported. Progress on Goal 2 is partial: he identified triggers, and skills are not yet used at the moment of need.
 
@@ -95,6 +99,6 @@ Signed: [counselor name, credentials], [date]
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP notes:
 
-Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
+Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback. The six dimensions are those described in The ASAM Criteria ([ASAM, About The ASAM Criteria](https://www.asam.org/asam-criteria/about-the-asam-criteria)).
 
 [Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

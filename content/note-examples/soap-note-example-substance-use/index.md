@@ -1,5 +1,5 @@
 ---
-title: "SOAP note example and template for substance abuse counseling"
+title: "SOAP notes for substance abuse counseling: an example and a blank template"
 description: "A SOAP note example for substance abuse counseling: what Subjective, Objective, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank SOAP template to copy."
 date: 2026-12-07
 lastmod: 2026-12-07
@@ -13,6 +13,8 @@ keywords:
 summary: "What a SOAP note holds, a full worked example for a fictional outpatient opioid use disorder client, what makes it strong, and a blank template to copy."
 weight: 2
 note_kind: soap
+image: /img/articles/soap-note-example-substance-use-16x9.png
+image_alt: "Diagram of the four parts of a SOAP note: Subjective, Objective, Assessment and Plan"
 cta: "Kerrigan drafts DAP and narrative notes from your session. Nothing changes your note without you approving the diff."
 ---
 
@@ -24,14 +26,16 @@ You need to write a SOAP (Subjective, Objective, Assessment, Plan) note for a cl
 - The worked example below is for a fictional adult in outpatient treatment for opioid use disorder.
 - A blank SOAP template that you can copy follows the example.
 
-The client below is fictional. The name, dates and details are invented for teaching, and no real person or record is behind them. It shows structure, not clinical, billing or legal advice. Your program, payer and state set the required fields.
+![Diagram of the four parts of a SOAP note: Subjective, Objective, Assessment and Plan](/img/articles/soap-note-example-substance-use-16x9.png)
+
+The client below is fictional. The name, dates and details are invented for teaching, and no real person or record is behind them. It shows structure, not clinical, billing or legal advice. Your program, payer and state set the required fields; Virginia's Medicaid list is in [12VAC30-60-185](https://law.lis.virginia.gov/admincode/title12/agency30/chapter60/section185/).
 
 ## What a SOAP note is
 
-SOAP stands for Subjective, Objective, Assessment, Plan. Lawrence Weed developed the structure almost 50 years ago; it is one of the most widely used documentation methods for clinicians ([Podder, Lew and Ghassemzadeh, "SOAP Notes," StatPearls, 2023](https://www.ncbi.nlm.nih.gov/books/NBK482263/), abstract read through Europe PMC).
+SOAP stands for Subjective, Objective, Assessment, Plan. Lawrence Weed developed the structure almost 50 years ago; it is one of the most widely used documentation methods for clinicians ([Podder, Lew and Ghassemzadeh, "SOAP Notes," StatPearls, 2023](https://www.ncbi.nlm.nih.gov/books/NBK482263/), abstract read through Europe PMC (Europe PubMed Central)).
 
 - **Subjective**: what the client reports, in their words. Symptoms, cravings, use since the last session, mood, and concerns.
-- **Objective**: what you observe or measure. Appearance, behavior, screening scores, drug screen results, and vital signs if your role takes them.
+- **Objective**: what you observe or measure. Appearance, behavior, screening scores such as the Patient Health Questionnaire (PHQ), drug screen results, and vital signs if your role takes them.
 - **Assessment**: your clinical reading of S and O together. Diagnosis in play, progress, risk.
 - **Plan**: what happens next. Interventions, referrals, coordination with other providers, and the next appointment.
 
@@ -45,11 +49,11 @@ Add the fields your payer wants in every note. Virginia's Medicaid progress note
 **Service:** Individual counseling
 **Date:** 2026-11-12
 **Setting:** Outpatient clinic office
-**Duration:** 45 minutes (10:00 to 10:45 AM)
+**Duration:** 45 minutes (10:00 to 10:45 a.m.)
 
 **S (Subjective):** Client reports no opioid use since the last session 7 days ago. She says cravings come "mostly in the evening, when I'm alone," and rates them 4 out of 10 on a typical day. She reports taking her medication as prescribed and says she missed no doses. She says her mood has been "okay, a little flat" and that she has not been going to her weekly mutual-help meeting because of a change in her work schedule. She says she is worried about telling her employer about her treatment.
 
-**O (Objective):** Client arrived 5 minutes early. Alert and oriented, groomed, calm, cooperative. Speech and thought process were normal. No signs of intoxication or withdrawal observed. PHQ-9 administered today: 11, which is up from 8 at intake. The clinic's point-of-care urine screen collected before the session: negative for opioids other than buprenorphine, as expected. Counselor reviewed the client's treatment plan, which lists medication adherence, evening coping, and meeting attendance as goals.
+**O (Objective):** Client arrived 5 minutes early. Alert and oriented, groomed, calm, cooperative. Speech and thought process were normal. No signs of intoxication or withdrawal observed. PHQ-9 administered in this session: 11, which is up from 8 at intake. The clinic's point-of-care urine screen collected before the session: negative for opioids other than buprenorphine, as expected. Counselor reviewed the client's treatment plan, which lists medication adherence, evening coping, and meeting attendance as goals.
 
 **A (Assessment):** Client continues to do well on the plan's central goal of opioid abstinence, supported by self-report and the screen. Evening craving and the slight rise in PHQ-9 suggest a mild increase in depressive symptoms and a change in routine that dropped a protective factor, meeting attendance. No suicidal ideation reported on the PHQ-9 item or on direct inquiry. Risk of return to use is low to moderate. Employer concern is an environmental stressor to address.
 
@@ -97,6 +101,6 @@ Signed: [counselor name, credentials], [date]
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
 
-Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
+Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback. The six dimensions are those described in The ASAM Criteria ([ASAM, About The ASAM Criteria](https://www.asam.org/asam-criteria/about-the-asam-criteria)).
 
 [Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

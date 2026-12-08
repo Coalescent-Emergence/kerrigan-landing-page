@@ -1,5 +1,5 @@
 ---
-title: "Progress note example and template for a substance abuse counselor"
+title: "Progress note for substance abuse counselors: an example and a blank template"
 description: "A progress note example for a substance abuse counselor: the fields a progress note needs, one complete worked note for a fictional outpatient client, and a blank template to copy."
 date: 2026-12-07
 lastmod: 2026-12-07
@@ -13,6 +13,8 @@ keywords:
 summary: "The fields a substance use progress note needs, a full worked example for a fictional outpatient client, what makes it strong, and a blank template to copy."
 weight: 3
 note_kind: progress
+image: /img/articles/progress-note-example-substance-use-16x9.png
+image_alt: "Diagram of five parts of a progress note: goal, intervention, response, progress and plan"
 cta: "Kerrigan drafts your progress notes as DAP or narrative notes from the session. Nothing changes your note without you approving the diff."
 ---
 
@@ -24,6 +26,8 @@ Progress notes are the notes you write most often, and the ones a payer or audit
 - The worked example below is for a fictional adult in outpatient treatment for stimulant use disorder.
 - A blank progress note template that you can copy follows the example.
 
+![Diagram of five parts of a progress note: goal, intervention, response, progress and plan](/img/articles/progress-note-example-substance-use-16x9.png)
+
 The client below is fictional. The name, dates and details are invented for teaching, and no real person or record is behind them. It shows structure, not clinical, billing or legal advice. Rules differ by state and payer, so check yours.
 
 ## What a progress note is
@@ -32,7 +36,7 @@ A progress note records one service and how the client responded to it. A progre
 
 The minimum content in the Virginia rule is the name of the service, the date, the signature and credentials of the person who rendered it, the setting, and the time or units delivered ([Virginia Administrative Code, 12VAC30-60-185](https://law.lis.virginia.gov/admincode/title12/agency30/chapter60/section185/)).
 
-One fact to keep in mind: HIPAA's definition of psychotherapy notes, which can be kept apart from the record, excludes session start and stop times, modalities and frequencies, results of clinical tests, and summaries of diagnosis, functional status, treatment plan, symptoms, prognosis and progress to date ([45 CFR 164.501](https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&section=164.501)). Those items belong in your progress note.
+One fact to keep in mind: the Health Insurance Portability and Accountability Act (HIPAA) definition of psychotherapy notes, which can be kept apart from the record, excludes session start and stop times, modalities and frequencies, results of clinical tests, and summaries of diagnosis, functional status, treatment plan, symptoms, prognosis and progress to date ([Code of Federal Regulations (CFR), 45 CFR 164.501](https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&section=164.501)). Those items belong in your progress note.
 
 ## Fields to include
 
@@ -50,7 +54,7 @@ One fact to keep in mind: HIPAA's definition of psychotherapy notes, which can b
 **Service:** Individual counseling
 **Date:** 2026-11-11
 **Setting:** Outpatient clinic office
-**Duration:** 50 minutes (4:00 to 4:50 PM)
+**Duration:** 50 minutes (4:00 to 4:50 p.m.)
 **Treatment plan goal addressed:** Goal 1, "Reduce use to zero days per week as measured by self-report and weekly screens."
 
 **Intervention:** Counselor used motivational interviewing to review the client's week and explore his mixed feelings about stopping. Counselor and client completed a relapse prevention worksheet that lists his three highest-risk situations (payday, time alone at home, contact with a former using friend).
@@ -104,6 +108,6 @@ Signed: [counselor name, credentials], [date]
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
 
-Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
+Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback. The six dimensions are those described in The ASAM Criteria ([ASAM, About The ASAM Criteria](https://www.asam.org/asam-criteria/about-the-asam-criteria)).
 
 [Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
