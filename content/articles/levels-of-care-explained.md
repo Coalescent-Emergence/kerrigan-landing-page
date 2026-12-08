@@ -3,6 +3,7 @@ title: "ASAM Levels of Care Chart: 0.5 to 4.0, 3rd vs 4th Edition"
 description: "ASAM levels of care explained: what each level means, what PHP is, how 2.5 differs from 3.x, what the 4th edition changed, and which edition Virginia uses."
 date: 2026-11-21
 lastmod: 2026-12-08
+last_reviewed: 2026-12-08
 slug: levels-of-care-explained
 keywords:
   - ASAM levels of care explained

@@ -185,8 +185,10 @@ None of the three clocks will move for you, so line them up on paper before disc
 
 To line up the step-down program and the house before discharge, search the free [Virginia facility finder](/finder/) for programs, recovery residences with their certification status, and the crisis lines for each area. You do not need an account to search it.
 
-If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should look at before adopting one](/articles/ai-scribes-42-cfr-part-2/). LatentWorx also makes [Kerrigan](/), a paid AI note tool for counselors.
+If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should look at before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 
 {{< article-cta variant="band" >}}
+
+LatentWorx also makes [Kerrigan](/), a paid AI note tool for counselors.
 
 *This article is not legal, clinical or billing advice. Statements of fact link to their source, and our own readings are marked as such. The example client is invented.*
