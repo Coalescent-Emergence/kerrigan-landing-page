@@ -551,3 +551,8 @@ body.finder-drawer-open { overflow: hidden; }
 
 /* ── hidden wins over every display rule above (keep this block last) ── */
 .finder [hidden] { display: none; }
+
+/* Article guide links inside the filters (lane L5): one line, under the choice it explains. */
+.finder-form .f-guide { margin: var(--wp-space-2) 0 0; font-size: var(--wp-text-sm); line-height: 1.4; }
+.finder-form .f-guide a { color: var(--color-accent-secondary); text-decoration: underline; }
+.finder-form .f-guide a:hover, .finder-form .f-guide a:focus-visible { color: var(--color-text-primary); }

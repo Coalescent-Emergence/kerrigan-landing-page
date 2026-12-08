@@ -202,6 +202,7 @@
         <label><input type="radio" name="domain" value="crisis"><span>Crisis care</span></label>
         <label><input type="radio" name="domain" value="recovery_housing"><span>Recovery housing</span></label>
       </div></div>
+      <p class="f-guide" data-showif="domain=recovery_housing" hidden><a href="{{ relref . "/articles/how-recovery-housing-works" }}">How recovery housing works, and what certification means</a></p>
       <fieldset class="f-group" data-care-group="setting"><legend class="f-label">Setting</legend>
         <div class="chips">
           <label><input type="checkbox" name="setting" value="outpatient"><span>Outpatient</span></label>
@@ -214,6 +215,7 @@
             <label><input type="checkbox" name="length" value="long_term"><span>Long-term</span></label>
           </div>
         </div>
+        <p class="f-guide" data-showif="setting=residential;level=residential" hidden><a href="{{ relref . "/articles/what-happens-after-residential-treatment" }}">Planning the step down after residential treatment</a></p>
       </fieldset>
       <fieldset class="f-group" data-care-group="level"><legend class="f-label">Level of care</legend>
         <div class="chips">
@@ -226,6 +228,7 @@
           <label><input type="checkbox" name="level" value="crisis"><span>23-hour crisis stabilization</span></label>
           <label><input type="checkbox" name="level" value="act"><span>Assertive community treatment</span></label>
         </div>
+        <p class="f-guide"><a href="{{ relref . "/articles/levels-of-care-explained" }}">What each ASAM level of care means</a></p>
       </fieldset>
         </div></section>
       <section class="f-sec"><div class="f-sec-head"><h3>Services</h3><p>Switch on what the client needs</p></div>

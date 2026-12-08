@@ -13,6 +13,7 @@ keywords:
   - F10.20 F11.20 meaning
   - substance use disorder in remission ICD-10
 summary: "How the F10 to F19 substance codes are built, how DSM-5 severity maps onto them, and the coding rules worth knowing, from the FY 2027 code set."
+cta_text: "Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. The diagnosis and its codes stay your call."
 draft: false
 ---
 
@@ -167,8 +168,6 @@ We left out Part 2 confidentiality, which sits under different rules: Title 42 o
 
 We build Kerrigan for substance use disorder (SUD) counselors.
 
-**Request access through the form on the [LatentWorx home page](https://latentworx.com/).**
-
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+See how it works on [our home page](https://latentworx.com/).
 
 *This article explains classification. It is not clinical or billing advice. Diagnosis is the clinician's judgment. Verify code selection with your coder or billing lead, who also decides which codes a payer accepts and in what order.*

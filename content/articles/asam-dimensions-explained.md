@@ -13,6 +13,7 @@ keywords:
   - ASAM multidimensional assessment
   - Virginia ARTS ASAM
 summary: "The six ASAM dimensions in the 3rd and 4th editions, what changed between them, and which edition Virginia's Medicaid rules cite today."
+cta_text: "Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff."
 draft: false
 image: /img/articles/asam-dimensions-explained-16x9.png
 image_alt: "Grid of the six numbered assessment dimensions used to describe patient needs"
@@ -143,8 +144,6 @@ If your program is weighing an automated note-taking tool, read [what clinical d
 
 We build Kerrigan for substance use disorder (SUD) counselors. Kerrigan generates ASAM six-dimension, DAP (Data, Assessment, Plan) and narrative notes, with a built-in check-and-revise loop.
 
-**Request access through the form on the [LatentWorx home page](https://latentworx.com/).**
-
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+See how it works on [our home page](https://latentworx.com/).
 
 *This article is not clinical, billing or legal advice.*

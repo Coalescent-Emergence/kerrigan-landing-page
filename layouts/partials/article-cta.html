@@ -1,0 +1,20 @@
+{{- /*
+  One trial ask for an article (tracker Beck 27, lane L5). Rendered twice by
+  layouts/articles/single.html: after the "In brief" section ("top") and at the end ("end").
+  The text comes from the article's front-matter `cta_text`; each one must match a SAY row of
+  content-engine knowledge/claims.md. The note line is the claims.md Trial row verbatim:
+  articlecheck Q6 fails any sentence with "trial" that differs from it.
+  The click fires cta_click_trial; the label names the place only. analytics.js adds page_path,
+  so no article text, name or email rides on the event.
+  Nothing renders while signups are off (hugo.toml signupsEnabled / signupUrl).
+*/ -}}
+{{- $p := .page -}}
+{{- $where := .where -}}
+{{- if and site.Params.signupsEnabled site.Params.signupUrl -}}
+{{- $text := $p.Params.cta_text | default "Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff." -}}
+<aside class="article-cta article-cta--{{ $where }}" aria-label="Try Kerrigan">
+  <p class="article-cta__text">{{ $text }}</p>
+  <p class="article-cta__action"><a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_trial" data-analytics-label="article_{{ $where }}">Create an account</a></p>
+  <p class="article-cta__note">New accounts get a 14-day free trial, no card required.</p>
+</aside>
+{{- end -}}

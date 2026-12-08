@@ -13,6 +13,7 @@ keywords:
   - ASAM 4th edition changes
   - Virginia ARTS ASAM level of care
 summary: "Each ASAM level of care from 0.5 to 4.0 in plain terms, what PHP is, how Level 2.5 differs from the residential 3.x levels, what the 4th edition changed, and which edition Virginia rules use today."
+cta_text: "The six dimensions drive the level of care, and they drive the note. Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop."
 draft: false
 image: /img/articles/levels-of-care-explained-16x9.png
 image_alt: "Ladder of ASAM levels from 0.5 early intervention up to 4.0 inpatient hospital care"
@@ -117,12 +118,12 @@ Rules change. Check the current text of the sections linked above, and take any 
 
 For how these levels connect to the assessment that places a person in one, see [ASAM dimensions explained](/articles/asam-dimensions-explained/).
 
+To find a Virginia program at a given level of care, search the free [Virginia facility finder](/finder/). You do not need an account to search it.
+
 If your program is weighing an automated note-taking tool, read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 
 We build Kerrigan for substance use disorder (SUD) counselors. Kerrigan generates ASAM six-dimension, DAP (Data, Assessment, Plan) and narrative notes, with a built-in check-and-revise loop.
 
-**Request access through the form on the [LatentWorx home page](https://latentworx.com/).**
-
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+See how it works on [our home page](https://latentworx.com/).
 
 *This article is not clinical or billing advice. It describes what the sources say.*
