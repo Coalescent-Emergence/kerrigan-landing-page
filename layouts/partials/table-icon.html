@@ -15,6 +15,13 @@
   "check"  `<path d="M20 6 9 17l-5-5"/>`
   "tick"   `<path d="M20 6 9 17l-5-5"/>`
   "none"   `<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>`
+  "home"   `<path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10M10 21v-6h4v6"/>`
+  "users"  `<circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a7 7 0 0 1 4 6.5"/>`
+  "plus"   `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>`
+  "calendar" `<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>`
+  "scale"  `<path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>`
+  "link"   `<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>`
+  "search" `<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>`
 -}}
 {{- with index $p . -}}
 <svg class="tbl-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ . | safeHTML }}</svg>
