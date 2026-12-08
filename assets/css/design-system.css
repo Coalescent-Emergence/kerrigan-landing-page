@@ -2029,7 +2029,7 @@ tr:nth-child(even) .danger-container::after,
   font-family: var(--font-code); font-weight: 700; font-size: inherit; color: var(--color-text-primary);
 }
 .tbl-none { color: var(--wp-color-charcoal-400); }
-.article-content p.table-note { margin: calc(-1 * var(--wp-space-4)) 0 0; font-size: var(--wp-text-xs); color: var(--wp-color-charcoal-400); }
+.article-content p.table-note { margin: calc(-1 * var(--wp-space-4)) 0 var(--wp-space-5); font-size: var(--wp-text-xs); color: var(--wp-color-charcoal-400); }
 .article-content ol.table-sources {
   margin: var(--wp-space-3) 0 var(--wp-space-6) var(--wp-space-5);
   max-width: none; columns: 2 18rem; column-gap: var(--wp-space-8);
@@ -2120,7 +2120,7 @@ tr:nth-child(even) .danger-container::after,
 
 /* Product feature cards (shortcodes features/feature). */
 .article-content ul.feature-cards {
-  list-style: none; margin: var(--wp-space-4) 0 0; padding: 0; max-width: none;
+  list-style: none; margin: var(--wp-space-4) 0 var(--wp-space-5); padding: 0; max-width: none;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--wp-space-3);
 }
 .article-content .feature-card {
