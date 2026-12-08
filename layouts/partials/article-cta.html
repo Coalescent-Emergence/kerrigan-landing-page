@@ -13,7 +13,7 @@
 {{- $where := .where -}}
 {{- if and site.Params.signupsEnabled site.Params.signupUrl -}}
 {{- $text := $p.Params.cta_text | default "Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff." -}}
-<aside class="article-cta article-cta--{{ $where }}" aria-label="Try Kerrigan">
+<aside class="article-cta article-cta--{{ $where }}{{ with .variant }} article-cta--{{ . }}{{ end }}" aria-label="Try Kerrigan">
   <p class="article-cta__text">{{ $text }}</p>
   <p class="article-cta__action"><a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-label="article_{{ $where }}">Create an account</a></p>
   <p class="article-cta__note">New accounts get a 14-day free trial, no card required.</p>

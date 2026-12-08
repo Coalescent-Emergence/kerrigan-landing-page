@@ -2076,6 +2076,82 @@ tr:nth-child(even) .danger-container::after,
 .tbl-chip--none { color: var(--wp-color-charcoal-400); background: transparent; border-color: var(--wp-color-charcoal-600); border-style: dashed; font-weight: 400; }
 .tbl-rest { color: var(--color-text-secondary); }
 .tbl-num { font-family: var(--font-code); font-weight: 700; color: var(--color-accent-primary); white-space: nowrap; }
+/* Price table: one plan per line, plan detail in a muted small face, the free period's lead
+   figure one size up. */
+.article-content table.table-prices td { line-height: 1.75; }
+.table-compare small { font-size: var(--wp-text-xs); color: var(--wp-color-charcoal-400); margin-left: 2px; }
+.table-prices td[data-label="Free period"] .tbl-num { font-size: var(--wp-text-base); }
+.legal-content a.btn.tbl-cta, .article-content a.btn.tbl-cta {
+  color: var(--btn-text-primary);
+  margin-top: var(--wp-space-2); padding: 6px 10px; min-height: 0;
+  font-size: var(--wp-text-xs); line-height: 1.4; white-space: nowrap; text-decoration: none;
+}
+/* Fit table: a status matrix. The chip leads on its own line, a short summary follows, and
+   the vendor's own wording sits under it as a muted quote. */
+.table-matrix td br { display: none; }
+.table-matrix .tbl-chip { display: flex; width: fit-content; margin: 0 0 var(--wp-space-2); }
+.table-matrix .tbl-rest { color: var(--color-text-primary); }
+.table-matrix small {
+  display: block; margin: var(--wp-space-2) 0 0; padding-left: var(--wp-space-2);
+  border-left: 2px solid var(--wp-color-charcoal-600); font-style: italic; line-height: 1.5;
+}
+
+/* "In brief" as figure tiles ({.brief-tiles} on the list): the bold lead is the figure. */
+.article-content ol.brief-tiles {
+  list-style: none; margin: var(--wp-space-4) 0 var(--wp-space-6); padding: 0; max-width: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--wp-space-3);
+}
+.article-content ol.brief-tiles li {
+  margin: 0; padding: var(--wp-space-4); background: var(--color-bg-container);
+  border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent-primary);
+  font-size: var(--wp-text-sm); line-height: 1.5; color: var(--color-text-secondary);
+}
+.article-content ol.brief-tiles li strong {
+  display: block; margin-bottom: var(--wp-space-2);
+  font-family: var(--font-code); font-size: 1.35rem; line-height: 1.15; white-space: nowrap; color: var(--color-accent-primary);
+}
+
+/* Disclosure line ({.disclosure}): an info callout, set apart from the article text. */
+.article-content p.disclosure {
+  padding: var(--wp-space-3) var(--wp-space-4); border-left: 3px solid var(--color-accent-secondary);
+  background: var(--color-status-info-bg); font-size: var(--wp-text-sm); color: var(--color-text-secondary);
+}
+.article-content p.disclosure strong { color: var(--color-text-primary); }
+
+/* Product feature cards (shortcodes features/feature). */
+.article-content ul.feature-cards {
+  list-style: none; margin: var(--wp-space-4) 0 0; padding: 0; max-width: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--wp-space-3);
+}
+.article-content .feature-card {
+  margin: 0; padding: var(--wp-space-4); background: var(--color-bg-container); border: 1px solid var(--color-border);
+}
+.feature-card__icon {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: var(--wp-space-3);
+  color: var(--color-text-inverse); background: var(--color-accent-primary); box-shadow: 3px 3px 0 var(--color-accent-secondary);
+}
+.feature-card__icon .tbl-icon { width: 18px; height: 18px; vertical-align: 0; }
+.article-content p.feature-card__title { margin: 0 0 var(--wp-space-2); font-weight: 700; font-size: var(--wp-text-sm); line-height: 1.4; color: var(--color-text-primary); }
+.article-content p.feature-card__text { margin: 0; font-size: var(--wp-text-sm); line-height: 1.55; color: var(--color-text-secondary); }
+
+/* End ask as a band joined to the feature cards ({{< article-cta variant="band" >}}): full
+   width, text on the left, button on the right; stacks on phones. */
+.article-cta--band {
+  max-width: none; margin: var(--wp-space-3) 0 var(--wp-space-8);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--wp-space-6); align-items: center;
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.10), var(--color-bg-container) 70%);
+  border: 1px solid var(--color-accent-primary); border-left-width: 3px;
+}
+.article-cta--band .article-cta__text { grid-column: 1; font-weight: 600; }
+.article-cta--band .article-cta__note { grid-column: 1; }
+.article-content .article-cta--band p.article-cta__action { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+@media (max-width: 767.98px) {
+  .article-cta--band { grid-template-columns: 1fr; }
+  .article-content .article-cta--band p.article-cta__action { grid-column: 1; grid-row: auto; margin-top: var(--wp-space-4); }
+}
+
+/* Dated snapshot image at the foot of the page ({.snapshot}). */
+.article-content p.snapshot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--color-border); }
 @media (max-width: 767.98px) {
   .table-stack table.table-compare tr.is-ours { border-color: var(--color-accent-primary); }
   .table-stack table.table-compare tr.is-ours > th { box-shadow: none; border-bottom-color: var(--color-accent-primary); }
