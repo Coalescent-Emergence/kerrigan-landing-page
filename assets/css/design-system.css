@@ -2087,3 +2087,9 @@ tr:nth-child(even) .danger-container::after,
   margin: 0;
   color: var(--color-text-secondary);
 }
+
+/* Trial button inside an article (shortcode trial-cta, tracker Beck 96). */
+.article-content p.article-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp-space-3); margin: var(--wp-space-6) 0; }
+.article-content p.article-cta a.btn-primary,
+.article-content p.article-cta a.btn-primary:hover { color: var(--btn-text-primary); text-decoration: none; }
+.article-content .article-cta-note { font-size: var(--wp-text-sm); color: var(--wp-color-charcoal-400); }

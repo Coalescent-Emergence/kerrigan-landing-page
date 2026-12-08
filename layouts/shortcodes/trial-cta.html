@@ -1,0 +1,14 @@
+{{- /* Trial button for article pages (tracker Beck 96). Reads the signup gate from hugo.toml:
+       with signups on, it links to params.signupUrl, so attribution.js carries any stored post tag;
+       with signups off, it links to the request-access form. The click event carries only the
+       label below (analytics.js adds page path and referrer); never a name, email or note text.
+       Usage: {{< trial-cta label="compare_sud_scribes" >}} */ -}}
+{{- $label := .Get "label" | default (printf "article_%s" .Page.File.ContentBaseName) -}}
+<p class="article-cta">
+{{- if and site.Params.signupsEnabled site.Params.signupUrl }}
+  <a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Create an account &rarr;</a>
+  <span class="article-cta-note">New accounts get a 14-day free trial, no card required.</span>
+{{- else }}
+  <a href="/#access" class="btn btn-primary" data-analytics-event="cta_click_access" data-analytics-label="{{ $label }}">Request access &rarr;</a>
+{{- end }}
+</p>
