@@ -7,7 +7,7 @@ slug: ai-scribes-for-sud-counselors-compared
 keywords: ["best AI scribe for therapists", "AI scribe for substance use counselors", "AI scribes compared", "Twofold alternatives", "Freed alternatives", "Upheal alternatives", "Mentalyc alternatives", "Blueprint alternatives", "AI scribe 42 CFR Part 2", "AI scribe BAA"]
 summary: "Six AI scribes compared on facts each vendor publishes: price, trial, card, SUD and ASAM note formats, Part 2 statements and BAA. Every cell links to its source."
 image: /img/articles/ai-scribes-for-sud-counselors-compared-16x9.png
-cta_text: "Check our row against your own needs. With Kerrigan, your client's voice is transcribed on our own GPUs and never reaches a third-party transcription API."
+cta_text: "Check our row against your own needs. With Kerrigan, your client's audio is transcribed by our own speech model on dedicated servers and is never sent to a transcription vendor."
 image_alt: "Table of six AI scribes with published price, free period and card columns, read December 7, 2026"
 draft: false
 ---
@@ -84,8 +84,8 @@ All pages read December 7, 2026 (Pacific time) with a plain web fetch; every one
 
 What our scribe does, in the words we hold ourselves to:
 
-- **Speech to text on our own graphics processing units (GPUs), not a third-party transcription application programming interface (API).** Your client's voice is transcribed on our own GPUs and never reaches a third-party transcription API.
-- **Note drafting on Amazon Web Services (AWS).** Note generation runs on AWS Bedrock inside our own AWS account. AWS states it does not use Bedrock inputs or outputs to train models.
+- **Speech to text on dedicated graphics processing unit (GPU) servers we run ourselves, under our AWS business associate agreement, not a transcription service's application programming interface (API).** Your client's audio is transcribed by our own speech model and is never sent to a transcription vendor.
+- **Note drafting through Amazon Bedrock.** The transcript text is sent to Amazon Bedrock under our AWS business associate agreement. AWS states it does not use Bedrock inputs or outputs to train models.
 - **SUD note formats.** ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop.
 - **You approve every change.** Nothing changes your note without you approving the diff. Versioned, with rollback.
 - **Capture you can count on.** Checkpointed live sessions, reconnect and replay, and a downloadable audio file if a session ever fails terminally.

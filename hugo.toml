@@ -7,7 +7,7 @@ pluralizelisttitles = false
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "An AI scribe for behavioral health and substance use treatment. Live in-session transcription in about two seconds, note drafts in seconds, and transcription that runs on our own GPUs."
+  description = "An AI scribe for behavioral health and substance use treatment. Live in-session transcription in about two seconds, note drafts in seconds, and self-hosted transcription."
   tagline = "AI Clinical Notes for Behavioral Health & Substance Use Treatment"
   formspreeID = "mwvreeno"
   # Transit times on the live finder (tracker 250). The page code ships with PR 43; the production
