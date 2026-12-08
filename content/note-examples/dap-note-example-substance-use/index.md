@@ -99,6 +99,6 @@ Signed: [counselor name, credentials], [date]
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP notes:
 
-Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback. The six dimensions are those described in The ASAM Criteria ([ASAM, About The ASAM Criteria](https://www.asam.org/asam-criteria/about-the-asam-criteria)).
+[Kerrigan](/), from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback. The six dimensions are those described in The ASAM Criteria ([ASAM, About The ASAM Criteria](https://www.asam.org/asam-criteria/about-the-asam-criteria)).
 
 [Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
