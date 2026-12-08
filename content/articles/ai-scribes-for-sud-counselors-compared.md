@@ -28,14 +28,15 @@ You are choosing an artificial intelligence (AI) scribe for counseling work that
 
 ## Price and free period
 
-| Scribe | Published price, one clinician | Free period | Card needed to start |
+| Scribe | Published price, one clinician | Free period | Starts without a card |
 |---|---|---|---|
-| Kerrigan | Founder $69.99/mo for the first 10 clinicians; Solo $99.99/mo; no note cap [[3]](https://latentworx.com/#pricing) | 14 days [[3]](https://latentworx.com/#pricing) | No [[3]](https://latentworx.com/#pricing) |
-| Twofold | $19 the first month, then $69/mo; $49/mo billed annually [[4]](https://www.trytwofold.com/pricing) | 7 days [[4]](https://www.trytwofold.com/pricing) | No [[4]](https://www.trytwofold.com/pricing) |
-| Freed | Starter $39/mo (40 notes); Core $79/mo (unlimited); Premier $119/mo, or $104/mo billed annually [[7]](https://www.getfreed.ai/pricing) | 7 days [[7]](https://www.getfreed.ai/pricing) | No [[7]](https://www.getfreed.ai/pricing) |
-| Upheal | Free plan $0 (text, dictation and uploads only); AI Notes $39/mo (unlimited sessions); electronic health record (EHR) $1 per session; EHR Pro $99/mo [[9]](https://www.upheal.io/pricing) | Yes; length not published [[9]](https://www.upheal.io/pricing) | No [[9]](https://www.upheal.io/pricing) |
-| Mentalyc | Mini $19.99/mo (40 notes) up to Super $119.99/mo (330 notes); less on annual billing [[11]](https://www.mentalyc.com/pricing) | 14 days, 15 notes [[11]](https://www.mentalyc.com/pricing) | No [[11]](https://www.mentalyc.com/pricing) |
-| Blueprint | $69 per seat/mo alongside your EHR; $129 per seat/mo as an all-in-one EHR [[14]](https://www.blueprint.ai/pricing) | 5 free sessions (with your EHR); 30 days (all-in-one EHR) [[14]](https://www.blueprint.ai/pricing) | No [[14]](https://www.blueprint.ai/pricing) |
+| Kerrigan | Founder $69.99/mo for the first 10 clinicians; Solo $99.99/mo; no note cap <sup>[3](https://latentworx.com/#pricing)</sup> | 14 days <sup>[3](https://latentworx.com/#pricing)</sup> | Yes <sup>[3](https://latentworx.com/#pricing)</sup> |
+| Twofold | $19 the first month, then $69/mo; $49/mo billed annually <sup>[4](https://www.trytwofold.com/pricing)</sup> | 7 days <sup>[4](https://www.trytwofold.com/pricing)</sup> | Yes <sup>[4](https://www.trytwofold.com/pricing)</sup> |
+| Freed | Starter $39/mo (40 notes); Core $79/mo (unlimited); Premier $119/mo, or $104/mo billed annually <sup>[7](https://www.getfreed.ai/pricing)</sup> | 7 days <sup>[7](https://www.getfreed.ai/pricing)</sup> | Yes <sup>[7](https://www.getfreed.ai/pricing)</sup> |
+| Upheal | Free plan $0 (text, dictation and uploads only); AI Notes $39/mo (unlimited sessions); electronic health record (EHR) $1 per session; EHR Pro $99/mo <sup>[9](https://www.upheal.io/pricing)</sup> | Yes; length not published <sup>[9](https://www.upheal.io/pricing)</sup> | Yes <sup>[9](https://www.upheal.io/pricing)</sup> |
+| Mentalyc | Mini $19.99/mo (40 notes) up to Super $119.99/mo (330 notes); less on annual billing <sup>[11](https://www.mentalyc.com/pricing)</sup> | 14 days, 15 notes <sup>[11](https://www.mentalyc.com/pricing)</sup> | Yes <sup>[11](https://www.mentalyc.com/pricing)</sup> |
+| Blueprint | $69 per seat/mo alongside your EHR; $129 per seat/mo as an all-in-one EHR <sup>[14](https://www.blueprint.ai/pricing)</sup> | 5 free sessions (with your EHR); 30 days (all-in-one EHR) <sup>[14](https://www.blueprint.ai/pricing)</sup> | Yes <sup>[14](https://www.blueprint.ai/pricing)</sup> |
+{.table-compare data-ours="Kerrigan" data-icons=",tag,clock,card"}
 
 Prices are in dollars per clinician per month, as each pricing page showed them on December 7, 2026.
 {.table-note}
@@ -44,12 +45,13 @@ Prices are in dollars per clinician per month, as each pricing page showed them 
 
 | Scribe | SUD or ASAM note format named | Part 2 statement | BAA |
 |---|---|---|---|
-| Kerrigan | ASAM 6-dimension, data assessment plan (DAP) and narrative notes [[1]](https://latentworx.com/) | "Built for 42 CFR Part 2 workflows" [[1]](https://latentworx.com/) | Yes; accepted electronically through the service, full text published [[2]](https://latentworx.com/legal/baa/) |
-| Twofold | "Substance Abuse ASAM Progress Note" template [[5]](https://www.trytwofold.com/specialties/behavioral-health) | "42 CFR Part 2 compatible handling for substance-use treatment" [[5]](https://www.trytwofold.com/specialties/behavioral-health) | Yes; "Signed BAA on every plan at no extra cost" [[5]](https://www.trytwofold.com/specialties/behavioral-health) [[6]](https://www.trytwofold.com/security) |
-| Freed | Not published; the pricing page lists "specialty-specific templates" [[7]](https://www.getfreed.ai/pricing) | Not published | Yes; "We also sign Business Associate Agreements (BAAs) with healthcare organizations" [[8]](https://www.getfreed.ai/security) |
-| Upheal | Not published | Not published | Yes; "All Covered Entities who use our platform agree to the terms of the BAA upon signing up" [[10]](https://www.upheal.io/privacy-and-compliance) |
-| Mentalyc | Not published; the Mini plan lists subjective-objective-assessment-plan (SOAP), DAP and intake notes [[11]](https://www.mentalyc.com/pricing) | The provider is "responsible for obtaining any Part 2-required patient consent/authorization before using Mentalyc"; a Part 2 consent form template is offered [[12]](https://www.mentalyc.com/client-consent) | Yes; "Every account is covered by our BAA, created at signup" [[13]](https://www.mentalyc.com/security) |
-| Blueprint | Not published | Its BAA says it will handle Part 2 records "in compliance with applicable provisions of 42 CFR Part 2" [[15]](https://www.blueprint.ai/baa) | Yes; "A BAA is automatically included as part of our Terms of Service" [[16]](https://www.blueprint.ai/privacy-security) |
+| Kerrigan | Published; ASAM 6-dimension, data assessment plan (DAP) and narrative notes <sup>[1](https://latentworx.com/)</sup> | Published; "Built for 42 CFR Part 2 workflows" <sup>[1](https://latentworx.com/)</sup> | Yes; accepted electronically through the service, full text published <sup>[2](https://latentworx.com/legal/baa/)</sup> |
+| Twofold | Published; "Substance Abuse ASAM Progress Note" template <sup>[5](https://www.trytwofold.com/specialties/behavioral-health)</sup> | Published; "42 CFR Part 2 compatible handling for substance-use treatment" <sup>[5](https://www.trytwofold.com/specialties/behavioral-health)</sup> | Yes; "Signed BAA on every plan at no extra cost" <sup>[5](https://www.trytwofold.com/specialties/behavioral-health)</sup> <sup>[6](https://www.trytwofold.com/security)</sup> |
+| Freed | Not published; the pricing page lists "specialty-specific templates" <sup>[7](https://www.getfreed.ai/pricing)</sup> | Not published | Yes; "We also sign Business Associate Agreements (BAAs) with healthcare organizations" <sup>[8](https://www.getfreed.ai/security)</sup> |
+| Upheal | Not published | Not published | Yes; "All Covered Entities who use our platform agree to the terms of the BAA upon signing up" <sup>[10](https://www.upheal.io/privacy-and-compliance)</sup> |
+| Mentalyc | Not published; the Mini plan lists subjective-objective-assessment-plan (SOAP), DAP and intake notes <sup>[11](https://www.mentalyc.com/pricing)</sup> | Published; the provider is "responsible for obtaining any Part 2-required patient consent/authorization before using Mentalyc"; a Part 2 consent form template is offered <sup>[12](https://www.mentalyc.com/client-consent)</sup> | Yes; "Every account is covered by our BAA, created at signup" <sup>[13](https://www.mentalyc.com/security)</sup> |
+| Blueprint | Not published | Published; its BAA says it will handle Part 2 records "in compliance with applicable provisions of 42 CFR Part 2" <sup>[15](https://www.blueprint.ai/baa)</sup> | Yes; "A BAA is automatically included as part of our Terms of Service" <sup>[16](https://www.blueprint.ai/privacy-security)</sup> |
+{.table-compare data-ours="Kerrigan" data-icons=",file,shield,sign"}
 
 Quoted text is the vendor's own wording. A Part 2 statement on a website is marketing, not a legal finding; ask each vendor for the document behind it.
 {.table-note}

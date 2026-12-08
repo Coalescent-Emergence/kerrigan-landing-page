@@ -2037,6 +2037,50 @@ tr:nth-child(even) .danger-container::after,
 }
 .article-content ol.table-sources li { margin-bottom: var(--wp-space-1); break-inside: avoid; }
 
+/* Comparison tables (render-table.html, {.table-compare}): icon column heads on an accent
+   rule, a letter tile per row, a tinted "Ours" row for our own product, status chips that
+   lead a cell (green = the vendor publishes it, grey = not published; never red, because the
+   page rates no one), and prices and day counts in the accent mono face. */
+.article-content table.table-compare thead th {
+  font-family: var(--font-code); font-size: var(--wp-text-xs); font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary);
+  background: var(--color-bg-container); border-bottom: 2px solid var(--color-accent-primary);
+}
+.tbl-head { display: inline-flex; align-items: flex-start; gap: var(--wp-space-2); }
+.tbl-head .tbl-icon { margin-top: 1px; }
+.tbl-head .tbl-icon { flex: none; color: var(--color-accent-primary); }
+.tbl-icon { display: inline-block; vertical-align: -3px; }
+.tbl-name { display: inline-flex; align-items: flex-start; gap: var(--wp-space-2); white-space: nowrap; }
+.tbl-name-text { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--wp-space-1); line-height: 26px; }
+.tbl-mark {
+  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px;
+  font-family: var(--font-heading); font-size: var(--wp-text-sm); font-weight: 700; line-height: 1;
+  color: var(--color-text-primary); background: var(--color-bg-container);
+  border: 1px solid var(--color-border); box-shadow: 2px 2px 0 var(--wp-color-charcoal-600);
+}
+.tbl-ours {
+  padding: 0 6px; font-family: var(--font-code); font-size: 10px; font-weight: 700; line-height: 16px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-text-inverse); background: var(--color-accent-primary);
+}
+.article-content table.table-compare tr.is-ours > * { background: rgba(0, 229, 255, 0.06); }
+.article-content table.table-compare tr.is-ours > th { box-shadow: inset 3px 0 0 var(--color-accent-primary); }
+.is-ours .tbl-mark { color: var(--color-text-inverse); background: var(--color-accent-primary); border-color: var(--color-accent-primary); box-shadow: 2px 2px 0 var(--color-accent-secondary); }
+.tbl-chip {
+  display: inline-flex; align-items: center; gap: 4px; margin-right: var(--wp-space-2);
+  padding: 1px 8px 1px 5px; border: 1px solid; border-radius: var(--wp-radius-full);
+  font-family: var(--font-code); font-size: var(--wp-text-xs); font-weight: 700; line-height: 20px; white-space: nowrap;
+}
+.tbl-chip .tbl-icon { width: 14px; height: 14px; vertical-align: 0; }
+.tbl-chip--check { color: var(--color-status-success-text); background: var(--color-status-success-bg); border-color: var(--color-status-success-border); }
+.tbl-chip--none { color: var(--wp-color-charcoal-400); background: transparent; border-color: var(--wp-color-charcoal-600); border-style: dashed; font-weight: 400; }
+.tbl-rest { color: var(--color-text-secondary); }
+.tbl-num { font-family: var(--font-code); font-weight: 700; color: var(--color-accent-primary); white-space: nowrap; }
+@media (max-width: 767.98px) {
+  .table-stack table.table-compare tr.is-ours { border-color: var(--color-accent-primary); }
+  .table-stack table.table-compare tr.is-ours > th { box-shadow: none; border-bottom-color: var(--color-accent-primary); }
+}
+
 /* ==========================================================================
    * NOTE EXAMPLES (tracker Beck 75): blank template block and trial CTA
    * ========================================================================== */
