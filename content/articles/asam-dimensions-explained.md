@@ -1,6 +1,6 @@
 ---
-title: "ASAM dimensions explained: the six dimensions, two editions, and which one Virginia uses"
-description: "ASAM dimensions explained: the six dimensions of the ASAM Criteria, how the 3rd and 4th editions differ, and which edition Virginia Medicaid ARTS uses."
+title: "The 6 ASAM Dimensions Explained (1-6): 3rd vs 4th Edition"
+description: "The six ASAM dimensions, numbered 1 to 6, explained: what each covers in the 3rd and 4th editions of the ASAM Criteria, what changed, and which edition Virginia Medicaid ARTS uses."
 date: 2026-11-21
 lastmod: 2026-11-21
 last_reviewed: 2026-11-20
@@ -24,6 +24,7 @@ This article lists the six ASAM dimensions in each edition, shows where the two 
 
 ## In brief
 
+- ASAM stands for the American Society of Addiction Medicine, the group that publishes the ASAM Criteria.
 - Both editions have six dimensions, but the names of dimensions 4, 5 and 6 changed.
 - Readiness to change was its own dimension in the 3rd edition. In the 4th it is folded into the others, and Dimension 6 is now Person-Centered Considerations.
 - Only the 4th edition builds risk ratings into its admission criteria.

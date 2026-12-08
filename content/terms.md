@@ -20,7 +20,7 @@ You are responsible for the accuracy of the information on your account and for 
 {{< legalcard title="3. The trial, and what happens when it ends" >}}
 New accounts start with a 14-day free trial. We do not ask for a card to start the trial, and nothing is charged unless a card is added.
 
-If the trial ends and no card is on file, your account loses access to the Service. Your notes and other records are not deleted on that account: you can still read, export and delete them, on request, for as long as we hold them. See our [Refunds, Renewals and Cancellation](/refunds) page for how trials turn into paid subscriptions.
+If the trial ends and no card is on file, your account loses access to the Service. Your notes and other records are not deleted on that account: you can still read, export and delete them, on request, for as long as we hold them. See our [Refunds, Renewals and Cancellation](/refunds/) page for how trials turn into paid subscriptions.
 {{< /legalcard >}}
 
 {{< legalcard title="4. Plans and prices" >}}
@@ -30,7 +30,7 @@ Current plans and prices are posted on the [pricing section](/#pricing) of this 
 {{< legalcard title="5. Billing conduct" >}}
 Nothing is charged until you add a card, and adding a card is how you agree to a paid subscription that renews automatically each month. A trial with no card ends on its own and is never charged. Before your first charge after a trial, and before each monthly renewal, our payment provider (Stripe) emails a reminder to your account email address.
 
-Billing is monthly. If you ask for a refund within 7 days of a charge, you get a full refund; after 7 days, a refund is prorated for the unused part of that billing period. You cancel from the billing page in the app, which opens our payment provider's customer portal, or by emailing [support@latentworx.com](mailto:support@latentworx.com) and we will cancel it for you. Cancelling stops future charges. Full detail on renewals, cancellation and refunds is on the [Refunds, Renewals and Cancellation](/refunds) page, which forms part of these Terms.
+Billing is monthly. If you ask for a refund within 7 days of a charge, you get a full refund; after 7 days, a refund is prorated for the unused part of that billing period. You cancel from the billing page in the app, which opens our payment provider's customer portal, or by emailing [support@latentworx.com](mailto:support@latentworx.com) and we will cancel it for you. Cancelling stops future charges. Full detail on renewals, cancellation and refunds is on the [Refunds, Renewals and Cancellation](/refunds/) page, which forms part of these Terms.
 {{< /legalcard >}}
 
 {{< legalcard title="6. Acceptable use" >}}
@@ -52,7 +52,7 @@ To the extent the law allows, neither party's total liability arising out of the
 {{< /legalcard >}}
 
 {{< legalcard title="10. Termination" >}}
-You may stop using the Service and cancel your subscription at any time, as described in Section 5 and on the [Refunds, Renewals and Cancellation](/refunds) page. We may suspend or terminate your account if you materially breach these Terms, the BAA or the QSOA and do not fix the breach within a reasonable time after we tell you about it, or immediately if continued access would create a legal or security risk. On termination, your right to use the Service ends, but your rights to your data under Section 3 and the BAA continue.
+You may stop using the Service and cancel your subscription at any time, as described in Section 5 and on the [Refunds, Renewals and Cancellation](/refunds/) page. We may suspend or terminate your account if you materially breach these Terms, the BAA or the QSOA and do not fix the breach within a reasonable time after we tell you about it, or immediately if continued access would create a legal or security risk. On termination, your right to use the Service ends, but your rights to your data under Section 3 and the BAA continue.
 {{< /legalcard >}}
 
 {{< legalcard title="11. Changes to these Terms" >}}

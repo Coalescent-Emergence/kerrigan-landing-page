@@ -1,5 +1,5 @@
 ---
-title: "Kerrigan — AI Scribe and Progress Notes for Therapists"
+title: "Kerrigan AI by LatentWorx: AI Scribe for SUD and Behavioral Health Counselors"
 # Hero copy: swap the wording here, nowhere else.
 heroTitle: "The AI scribe for therapists and counselors."
 heroSub: "Kerrigan listens to the session and drafts your progress notes. Built for 42 CFR Part 2 workflows."

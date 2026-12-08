@@ -12,6 +12,7 @@
   "logo" $logo
   "description" .Site.Params.description
 }}
+{{ with .Site.Params.sameAs }}{{ $org = merge $org (dict "sameAs" .) }}{{ end }}
 <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
 {{ end }}
 
