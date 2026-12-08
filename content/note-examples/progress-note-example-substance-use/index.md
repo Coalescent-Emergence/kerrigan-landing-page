@@ -106,4 +106,4 @@ For programs that use the ASAM (American Society of Addiction Medicine) criteria
 
 Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
 
-[Start a 14-day free trial](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+[Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

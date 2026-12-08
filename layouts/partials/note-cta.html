@@ -10,7 +10,7 @@
 {{- $signups := and site.Params.signupsEnabled (ne site.Params.signupUrl "") -}}
 {{- if eq .place "top" }}
 <p class="note-cta-top">{{ $line }}
-  {{- if $signups }} <a href="{{ site.Params.signupUrl }}" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Start a 14-day free trial</a>.
+  {{- if $signups }} <a href="{{ site.Params.signupUrl }}" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Create an account</a>. New accounts get a 14-day free trial, no card required.
   {{- else }} <a href="/#access" data-analytics-event="cta_click_access" data-analytics-label="{{ $label }}">Request access</a>.{{ end }}</p>
 {{- else }}
 <aside class="note-cta sacred-card" aria-label="Try Kerrigan">
@@ -19,7 +19,7 @@
   {{- if not $p.IsPage }}
   <p class="note-cta-sub">New accounts get a 14-day free trial, no card required.</p>
   {{- end }}
-  <a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Start 14-day trial</a>
+  <a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Create an account</a>
   {{- else }}
   <a href="/#access" class="btn btn-primary" data-analytics-event="cta_click_access" data-analytics-label="{{ $label }}">Request access</a>
   {{- end }}
