@@ -92,7 +92,7 @@ Signed: [counselor name, credentials], [date]
 ## What makes this note strong
 
 - **Subjective and Objective are kept apart.** Her words sit in S and your observations and numbers sit in O, so the Assessment can be traced to each.
-- **It uses a measure.** A repeated score such as the PHQ-9 gives you a number to compare across sessions.
+- **It uses a measure.** The PHQ-9 may be useful for monitoring the outcomes of depression treatment ([Kroenke, Spitzer and Williams, "The PHQ-9: validity of a brief depression severity measure," Journal of General Internal Medicine, 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/)).
 - **The Assessment explains a change.** It says why the score moved and what it means for risk.
 - **The Plan is concrete.** Each step has an owner and a date.
 - **Privacy is respected.** The note states that consent is on file before coordination with another provider, and does not copy more than the record needs.
