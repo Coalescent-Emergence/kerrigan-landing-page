@@ -1,5 +1,5 @@
 ---
-title: "AI documentation tools and 42 CFR Part 2: what clinical directors need to verify"
+title: "42 CFR Part 2 AI Scribe Guide: What to Verify Before You Adopt One"
 description: "42 CFR Part 2 AI scribe guide: what the rule says about records, QSOs and vendors, and what to verify with your compliance officer."
 date: 2026-10-08
 lastmod: 2026-11-04
