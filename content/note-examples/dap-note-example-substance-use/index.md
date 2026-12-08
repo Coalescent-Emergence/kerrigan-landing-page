@@ -1,19 +1,28 @@
 ---
-title: "DAP note example for substance use treatment: a complete worked note"
-description: "A DAP note example for substance use treatment: what Data, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and what makes it strong."
-date: 2026-11-16
-lastmod: 2026-11-16
+title: "DAP note example and template for substance use treatment"
+description: "A DAP note example for substance use treatment: what Data, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank DAP template to copy."
+date: 2026-12-07
+lastmod: 2026-12-07
 slug: dap-note-example-substance-use
 keywords:
+  - dap note template substance abuse
   - dap note example substance abuse
   - DAP note substance use
   - DAP note for addiction counselor
   - DAP progress note example
-summary: "What a DAP note holds, a full worked example for a fictional outpatient alcohol use disorder client, and what makes it strong."
-draft: true
+summary: "What a DAP note holds, a full worked example for a fictional outpatient alcohol use disorder client, what makes it strong, and a blank template to copy."
+weight: 1
+note_kind: dap
+cta: "Kerrigan drafts this DAP note from your session. Nothing changes your note without you approving the diff."
 ---
 
-You have a session in front of you and a blank note. This page shows what a DAP note holds and gives one complete example for a made-up outpatient client, so you can compare it with your own.
+You have a session in front of you and a blank note. This page shows what a DAP (Data, Assessment, Plan) note holds and gives one complete example for a made-up outpatient client, so you can compare it with your own.
+
+## In brief
+
+- A DAP (Data, Assessment, Plan) note has three parts: what happened in the session, what it means, and what happens next.
+- The worked example below is for a fictional adult in intensive outpatient treatment for alcohol use disorder.
+- A blank DAP template that you can copy follows the example.
 
 The client below is fictional. The name, dates and details are invented for teaching. No real person or record is behind them. It is an example of structure, not clinical, billing or legal advice. Your program, payer and state set the required fields.
 
@@ -25,7 +34,7 @@ DAP stands for Data, Assessment, Plan.
 - **Assessment**: what you make of the data. Progress or lack of it against the treatment plan goals, risk, and how the client is responding.
 - **Plan**: what happens next. Homework, the next session, referrals, and any change to the plan.
 
-DAP is the SOAP note with the subjective and objective parts merged into one section. That is the usual description of the format; we did not find a primary source that defines it, so treat this as common convention.
+DAP is the SOAP (Subjective, Objective, Assessment, Plan) note with the subjective and objective parts merged into one section. That is the usual description of the format; we did not find a primary source that defines it, so treat this as common convention.
 
 ## Header fields to include
 
@@ -48,6 +57,32 @@ Many payers require a few fields in every note whatever the format. Virginia's M
 
 *Signed: \[Counselor name, credentials\], 2026-11-10*
 
+## Blank DAP note template
+
+Copy this template into your own notes. Replace each line in brackets. Your program, payer and state can ask for more fields.
+
+{{< note-template kind="dap" >}}
+DAP NOTE
+
+Client: [name or record number]
+Service: [for example, individual counseling]
+Date: [date of service]
+Setting: [for example, outpatient office or telehealth]
+Duration: [start and stop time, or units]
+Treatment plan goal addressed: [goal number and its words]
+
+D (Data):
+[What the client said and did, what you observed, and what you did in the session. Use the client's words, ratings and times.]
+
+A (Assessment):
+[What the data means: progress on the goal, risk, and how the client responds to treatment.]
+
+P (Plan):
+[What happens next: tasks for the client, your tasks, referrals, and the date of the next session.]
+
+Signed: [counselor name, credentials], [date]
+{{< /note-template >}}
+
 ## What makes this note strong
 
 - **It is specific.** Quotes, ratings and times separate this client from every other client on the caseload. Virginia's Medicaid manual asks that each note "demonstrate unique differences particular to individuals' circumstances, treatment and progress" ([DMAS ARTS Provider Manual, Chapter IV](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf)).
@@ -58,4 +93,8 @@ Many payers require a few fields in every note whatever the format. Virginia's M
 
 ## Where Kerrigan fits
 
-Kerrigan, from LatentWorx, generates ASAM 6-dimension, DAP and narrative notes. Nothing changes your note without you approving the diff, and notes are versioned with rollback.
+For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP notes:
+
+Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
+
+[Start a 14-day free trial](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

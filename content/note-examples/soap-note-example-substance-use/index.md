@@ -1,19 +1,28 @@
 ---
-title: "SOAP note example for substance abuse counseling: a complete worked note"
-description: "A SOAP note example for substance abuse counseling: what Subjective, Objective, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and what makes it strong."
-date: 2026-11-16
-lastmod: 2026-11-16
+title: "SOAP note example and template for substance abuse counseling"
+description: "A SOAP note example for substance abuse counseling: what Subjective, Objective, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank SOAP template to copy."
+date: 2026-12-07
+lastmod: 2026-12-07
 slug: soap-note-example-substance-use
 keywords:
+  - soap note template substance abuse
   - soap notes for substance abuse counseling
   - soap note for substance abuse
   - SOAP note example substance use
   - SOAP note addiction counselor
-summary: "What a SOAP note holds, a full worked example for a fictional outpatient opioid use disorder client, and what makes it strong."
-draft: true
+summary: "What a SOAP note holds, a full worked example for a fictional outpatient opioid use disorder client, what makes it strong, and a blank template to copy."
+weight: 2
+note_kind: soap
+cta: "Kerrigan drafts DAP and narrative notes from your session. Nothing changes your note without you approving the diff."
 ---
 
-You need to write a SOAP note for a client in substance use treatment and want to see the finished thing. This page explains the four parts and gives one complete example for a made-up client.
+You need to write a SOAP (Subjective, Objective, Assessment, Plan) note for a client in substance use treatment and want to see the finished thing. This page explains the four parts and gives one complete example for a made-up client.
+
+## In brief
+
+- A SOAP (Subjective, Objective, Assessment, Plan) note keeps what the client reports apart from what you observe.
+- The worked example below is for a fictional adult in outpatient treatment for opioid use disorder.
+- A blank SOAP template that you can copy follows the example.
 
 The client below is fictional. The name, dates and details are invented for teaching, and no real person or record is behind them. It shows structure, not clinical, billing or legal advice. Your program, payer and state set the required fields.
 
@@ -48,6 +57,34 @@ Add the fields your payer wants in every note. Virginia's Medicaid progress note
 
 *Signed: \[Counselor name, credentials\], 2026-11-12*
 
+## Blank SOAP note template
+
+Copy this template into your own notes. Replace each line in brackets. Your program, payer and state can ask for more fields.
+
+{{< note-template kind="soap" >}}
+SOAP NOTE
+
+Client: [name or record number]
+Service: [for example, individual counseling]
+Date: [date of service]
+Setting: [for example, outpatient office or telehealth]
+Duration: [start and stop time, or units]
+
+S (Subjective):
+[What the client reports, in their words: use since the last session, cravings, mood, concerns.]
+
+O (Objective):
+[What you observe or measure: appearance, behavior, screening scores, drug screen results.]
+
+A (Assessment):
+[Your clinical reading of S and O together: progress, risk, and what changed.]
+
+P (Plan):
+[What happens next: interventions, referrals, coordination with consent on file, and the next appointment.]
+
+Signed: [counselor name, credentials], [date]
+{{< /note-template >}}
+
 ## What makes this note strong
 
 - **Subjective and Objective are kept apart.** Her words sit in S and your observations and numbers sit in O, so the Assessment can be traced to each.
@@ -58,4 +95,8 @@ Add the fields your payer wants in every note. Virginia's Medicaid progress note
 
 ## About Kerrigan
 
-Kerrigan, from LatentWorx: nothing changes your note without you approving the diff, and notes are versioned with rollback.
+For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
+
+Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
+
+[Start a 14-day free trial](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

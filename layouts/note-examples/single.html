@@ -1,0 +1,31 @@
+{{ define "main" }}
+
+{{ partial "site-nav.html" (dict "articles" true) }}
+
+<article class="legal-shell">
+  <div class="section-container article-shell">
+    <a href="/note-examples/" class="article-back">&larr; All note examples</a>
+    <h1 class="section-title" style="margin:var(--wp-space-4) 0 var(--wp-space-3);">{{ .Title }}</h1>
+    <p class="article-meta" style="margin-bottom:var(--wp-space-6);">
+      By <a href="/">LatentWorx</a> &middot;
+      Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+      &middot; Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time>
+      {{ end }}
+    </p>
+    {{ partial "note-cta.html" (dict "page" . "place" "top") }}
+    <div class="legal-card sacred-card">
+      <div class="legal-content article-content">
+      {{ .Content }}
+      </div>
+    </div>
+    {{ partial "note-cta.html" (dict "page" . "place" "end") }}
+    <p style="margin-top:var(--wp-space-8);">
+      <a href="/note-examples/" class="btn btn-secondary">&larr; All note examples</a>
+    </p>
+  </div>
+</article>
+
+{{ partial "site-footer.html" . }}
+
+{{ end }}

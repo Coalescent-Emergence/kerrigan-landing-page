@@ -1,19 +1,28 @@
 ---
-title: "Progress note example for a substance abuse counselor: a complete worked note"
-description: "A progress note example for a substance abuse counselor: the fields a progress note needs, one complete worked note for a fictional outpatient client, and what makes it strong."
-date: 2026-11-16
-lastmod: 2026-11-16
+title: "Progress note example and template for a substance abuse counselor"
+description: "A progress note example for a substance abuse counselor: the fields a progress note needs, one complete worked note for a fictional outpatient client, and a blank template to copy."
+date: 2026-12-07
+lastmod: 2026-12-07
 slug: progress-note-example-substance-use
 keywords:
+  - progress note template for addiction counselors
   - progress note for substance abuse counselor
   - progress note example substance abuse
   - substance abuse progress note template
   - addiction counselor progress note
-summary: "The fields a substance use progress note needs, a full worked example for a fictional outpatient client, and what makes it strong."
-draft: true
+summary: "The fields a substance use progress note needs, a full worked example for a fictional outpatient client, what makes it strong, and a blank template to copy."
+weight: 3
+note_kind: progress
+cta: "Kerrigan drafts your progress notes as DAP or narrative notes from the session. Nothing changes your note without you approving the diff."
 ---
 
 Progress notes are the notes you write most often, and the ones a payer or auditor reads first. This page lists what they need and shows one complete example for a made-up client.
+
+## In brief
+
+- A progress note records one service and how the client responded to it.
+- The worked example below is for a fictional adult in outpatient treatment for stimulant use disorder.
+- A blank progress note template that you can copy follows the example.
 
 The client below is fictional. The name, dates and details are invented for teaching, and no real person or record is behind them. It shows structure, not clinical, billing or legal advice. Rules differ by state and payer, so check yours.
 
@@ -54,6 +63,35 @@ One fact to keep in mind: HIPAA's definition of psychotherapy notes, which can b
 
 *Signed: \[Counselor name, credentials\], 2026-11-11*
 
+## Blank progress note template
+
+Copy this template into your own notes. Replace each line in brackets. Your program, payer and state can ask for more fields.
+
+{{< note-template kind="progress" >}}
+PROGRESS NOTE
+
+Client: [name or record number]
+Service: [for example, individual counseling]
+Date: [date of service]
+Setting: [for example, outpatient office or telehealth]
+Duration: [start and stop time, or units]
+Treatment plan goal addressed: [goal number and its words]
+
+Intervention:
+[What you did in the session, for example the method or worksheet you used.]
+
+Client response:
+[How the client responded: what they said, did and agreed to do.]
+
+Progress toward goal:
+[Met, partial or not met, with the evidence, and any risk.]
+
+Plan:
+[Next steps for the client and for you, and the date of the next session.]
+
+Signed: [counselor name, credentials], [date]
+{{< /note-template >}}
+
 ## What makes this note strong
 
 - **It links the session to a plan goal.** The first line names Goal 1 and reads against it.
@@ -64,4 +102,8 @@ One fact to keep in mind: HIPAA's definition of psychotherapy notes, which can b
 
 ## About Kerrigan
 
-Kerrigan, from LatentWorx, generates ASAM 6-dimension, DAP and narrative notes with a judge/revise loop. Nothing changes your note without you approving the diff, and notes are versioned with rollback.
+For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
+
+Kerrigan, from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback.
+
+[Start a 14-day free trial](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

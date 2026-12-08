@@ -141,6 +141,8 @@ For the level numbers themselves, see [ASAM levels of care explained](/articles/
 
 If your program is weighing an automated note-taking tool, read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 
+For worked notes, see our [DAP, SOAP and progress note examples, each with a blank template](/note-examples/).
+
 We build Kerrigan for substance use disorder (SUD) counselors. Kerrigan generates ASAM six-dimension, DAP (Data, Assessment, Plan) and narrative notes, with a built-in check-and-revise loop.
 
 **Request access through the form on the [LatentWorx home page](https://latentworx.com/).**

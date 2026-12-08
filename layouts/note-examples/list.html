@@ -1,0 +1,28 @@
+{{ define "main" }}
+
+{{ partial "site-nav.html" (dict "articles" true) }}
+
+<section class="legal-shell">
+  <div class="section-container" style="max-width:860px;margin:0 auto;">
+    <h1 class="section-title" style="margin-bottom:var(--wp-space-3);">{{ .Title }}</h1>
+    {{ with .Description }}<p class="section-sub" style="margin:0 0 var(--wp-space-6);">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="article-content" style="margin-bottom:var(--wp-space-6);">{{ . }}</div>{{ end }}
+
+    <ol class="article-list">
+      {{ range .Pages.ByWeight }}
+      <li class="sacred-card article-list-item">
+        <h2 class="card-title article-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Params.summary }}<p class="article-list-desc">{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+    {{ partial "note-cta.html" (dict "page" . "place" "end") }}
+    <p style="margin-top:var(--wp-space-8);">
+      <a href="/articles/" class="btn btn-secondary">Read our articles &rarr;</a>
+    </p>
+  </div>
+</section>
+
+{{ partial "site-footer.html" . }}
+
+{{ end }}
