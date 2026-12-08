@@ -6,7 +6,7 @@ lastmod: 2026-11-04
 slug: questions-to-ask-an-ai-scribe-vendor
 keywords: ["questions to ask an AI scribe vendor", "does my AI scribe train on patient data", "AI vendor security checklist behavioral health", "behavioral health AI vendor questions", "42 CFR Part 2 AI scribe", "qualified service organization agreement", "AI scribe BAA"]
 summary: "Ten questions a substance use or behavioral health program should put to any AI scribe vendor, with how to verify each answer yourself."
-cta_text: "Put these questions to us too. With Kerrigan, your client's voice is transcribed on our own GPUs and never reaches a third-party transcription API."
+cta_text: "Put these questions to us too. With Kerrigan, your client's audio is transcribed by our own speech model on dedicated servers and is never sent to a transcription vendor."
 draft: false
 ---
 

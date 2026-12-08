@@ -7,7 +7,7 @@ slug: ai-scribes-for-sud-counselors-compared
 keywords: ["best AI scribe for therapists", "AI scribe for substance use counselors", "AI scribes compared", "Twofold alternatives", "Freed alternatives", "Upheal alternatives", "Mentalyc alternatives", "Blueprint alternatives", "AI scribe 42 CFR Part 2", "AI scribe BAA"]
 summary: "Six AI scribes compared on facts each vendor publishes: price, trial, card, SUD and ASAM note formats, Part 2 statements and BAA. Every cell links to its source."
 image: /img/articles/ai-scribes-for-sud-counselors-compared-16x9.png
-cta_text: "Check our row against your own needs. With Kerrigan, your client's voice is transcribed on our own GPUs and never reaches a third-party transcription API."
+cta_text: "Check our row against your own needs. With Kerrigan, your client's audio is transcribed by our own speech model on dedicated servers and is never sent to a transcription vendor."
 image_alt: "Table of six AI scribes with published price, free period and card columns, read December 7, 2026"
 draft: false
 cta_top: compare-row
@@ -66,9 +66,9 @@ Part 2 applies to federally assisted programs that diagnose, treat or refer for 
 What our scribe does, in the words we hold ourselves to:
 
 {{< features >}}
-{{< feature icon="chip" title="Speech to text on our own graphics processing units (GPUs), not a third-party transcription application programming interface (API)" >}}Your client's voice is transcribed on our own GPUs and never reaches a third-party transcription API.{{< /feature >}}
-{{< feature icon="cloud" title="Note drafting on Amazon Web Services (AWS)" >}}Note generation runs on AWS Bedrock inside our own AWS account. AWS states it does not use Bedrock inputs or outputs to train models.{{< /feature >}}
-{{< feature icon="file" title="SUD note formats" >}}ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop.{{< /feature >}}
+{{< feature icon="chip" title="Speech to text on dedicated graphics processing unit (GPU) servers we run ourselves, under our Amazon Web Services (AWS) business associate agreement, not a transcription service's application programming interface (API)" >}}Your client's audio is transcribed by our own speech model and is never sent to a transcription vendor.{{< /feature >}}
+{{< feature icon="cloud" title="Note drafting through Amazon Bedrock" >}}The transcript text is sent to Amazon Bedrock under our AWS business associate agreement. AWS states it does not use Bedrock inputs or outputs to train models.{{< /feature >}}
+{{< feature icon="file" title="Any note format, SUD formats included" >}}ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. For any other note type, build your own template, from scratch or from a built-in type, with instructions for each section, so the draft comes out in the fields your EHR asks for.{{< /feature >}}
 {{< feature icon="check" title="You approve every change" >}}Nothing changes your note without you approving the diff. Versioned, with rollback.{{< /feature >}}
 {{< feature icon="shield" title="Capture you can count on" >}}Checkpointed live sessions, reconnect and replay, and a downloadable audio file if a session ever fails terminally.{{< /feature >}}
 {{< feature icon="video" title="Zoom" >}}Works with your Zoom sessions today — live capture plus transcript import with speaker-attribution review.{{< /feature >}}
