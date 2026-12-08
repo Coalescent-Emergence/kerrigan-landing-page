@@ -36,7 +36,7 @@ You are choosing an artificial intelligence (AI) scribe for counseling work that
 | Upheal | Free plan $0 (text, dictation and uploads only); AI Notes $39/mo (unlimited sessions); electronic health record (EHR) $1 per session; EHR Pro $99/mo <sup>[9](https://www.upheal.io/pricing)</sup> | Yes; length not published <sup>[9](https://www.upheal.io/pricing)</sup> | Yes <sup>[9](https://www.upheal.io/pricing)</sup> |
 | Mentalyc | Mini $19.99/mo (40 notes) up to Super $119.99/mo (330 notes); less on annual billing <sup>[11](https://www.mentalyc.com/pricing)</sup> | 14 days, 15 notes <sup>[11](https://www.mentalyc.com/pricing)</sup> | Yes <sup>[11](https://www.mentalyc.com/pricing)</sup> |
 | Blueprint | $69 per seat/mo alongside your EHR; $129 per seat/mo as an all-in-one EHR <sup>[14](https://www.blueprint.ai/pricing)</sup> | 5 free sessions (with your EHR); 30 days (all-in-one EHR) <sup>[14](https://www.blueprint.ai/pricing)</sup> | Yes <sup>[14](https://www.blueprint.ai/pricing)</sup> |
-{.table-compare data-ours="Kerrigan" data-icons=",tag,clock,card"}
+{.table-compare data-ours="Kerrigan" data-icons="org,tag,clock,card"}
 
 Prices are in dollars per clinician per month, as each pricing page showed them on December 7, 2026.
 {.table-note}
@@ -51,7 +51,7 @@ Prices are in dollars per clinician per month, as each pricing page showed them 
 | Upheal | Not published | Not published | Yes; "All Covered Entities who use our platform agree to the terms of the BAA upon signing up" <sup>[10](https://www.upheal.io/privacy-and-compliance)</sup> |
 | Mentalyc | Not published; the Mini plan lists subjective-objective-assessment-plan (SOAP), DAP and intake notes <sup>[11](https://www.mentalyc.com/pricing)</sup> | Published; the provider is "responsible for obtaining any Part 2-required patient consent/authorization before using Mentalyc"; a Part 2 consent form template is offered <sup>[12](https://www.mentalyc.com/client-consent)</sup> | Yes; "Every account is covered by our BAA, created at signup" <sup>[13](https://www.mentalyc.com/security)</sup> |
 | Blueprint | Not published | Published; its BAA says it will handle Part 2 records "in compliance with applicable provisions of 42 CFR Part 2" <sup>[15](https://www.blueprint.ai/baa)</sup> | Yes; "A BAA is automatically included as part of our Terms of Service" <sup>[16](https://www.blueprint.ai/privacy-security)</sup> |
-{.table-compare data-ours="Kerrigan" data-icons=",file,shield,sign"}
+{.table-compare data-ours="Kerrigan" data-icons="org,file,shield,sign"}
 
 Quoted text is the vendor's own wording. A Part 2 statement on a website is marketing, not a legal finding; ask each vendor for the document behind it.
 {.table-note}
