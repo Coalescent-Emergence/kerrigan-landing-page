@@ -72,7 +72,7 @@
   var SIGNUP_URL = (document.currentScript && document.currentScript.dataset.signupUrl) || '';
   var SL = window.LwxSignupLink;
   if (SIGNUP_URL && SL) {
-    if (!attribution.referring_domain) {
+    if (typeof attribution.referring_domain !== 'string') {
       attribution.referring_domain = SL.referringDomain(attribution.referrer, window.location.hostname);
       writeStored(attribution);
     }

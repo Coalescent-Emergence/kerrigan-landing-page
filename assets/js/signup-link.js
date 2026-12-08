@@ -5,7 +5,8 @@
 //   utm_source, utm_medium, utm_campaign, utm_content  first tags of the browser session
 //   ph_id             PostHog distinct id of this visitor, to join site events to the trial
 //   landing_page      first page path of the browser session, e.g. /articles/asam-dimensions-explained/
-//   referring_domain  host of the first external referrer, e.g. google.com; "direct" when none
+//   referring_domain  host of the first external referrer, e.g. google.com; left out when there
+//                     is none (no value on the trial means a direct visit)
 // Each value is forwarded only when it matches its pattern below; a bad value is dropped,
 // never escaped. Only ids, a path and a domain leave the site: no names, emails or typed text.
 (function (root) {
@@ -14,17 +15,19 @@
   var PATH_RE = /^\/[a-z0-9\/_.-]{0,127}$/;
   var DOMAIN_RE = /^[a-z0-9.-]{1,128}$/;
   var UTM_CARRY = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-  var DIRECT = 'direct';
+  // Sessions stored before this value was dropped may still hold it; it is never sent.
+  var LEGACY_DIRECT = 'direct';
 
   function hostOf(url) {
     try { return new URL(url).hostname.toLowerCase(); } catch (e) { return ''; }
   }
 
-  // The first external referrer's host with a leading "www." removed; "direct" when there is
-  // none or the referrer is this site itself.
+  // The first external referrer's host with a leading "www." removed; '' when there is none
+  // or the referrer is this site itself. The signup side accepts only a dotted host, so a
+  // direct visit sends no referring_domain at all.
   function referringDomain(referrer, selfHost) {
     var h = hostOf(referrer || '');
-    if (!h || h === String(selfHost || '').toLowerCase()) return DIRECT;
+    if (!h || h === String(selfHost || '').toLowerCase()) return '';
     return h.replace(/^www\./, '');
   }
 
@@ -42,7 +45,7 @@
     var path = String(a.landing_page || '').toLowerCase();
     if (PATH_RE.test(path)) out.push(['landing_page', path]);
     var dom = String(a.referring_domain || '').toLowerCase();
-    if (DOMAIN_RE.test(dom)) out.push(['referring_domain', dom]);
+    if (dom !== LEGACY_DIRECT && DOMAIN_RE.test(dom)) out.push(['referring_domain', dom]);
     return out;
   }
 
@@ -92,7 +95,6 @@
     buildHref: buildHref,
     linkId: linkId,
     planOf: planOf,
-    DIRECT: DIRECT,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.LwxSignupLink = api;
