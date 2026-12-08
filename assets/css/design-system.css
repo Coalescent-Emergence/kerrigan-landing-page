@@ -1300,6 +1300,27 @@ code, pre {
 .article-content h4 { max-width: var(--measure-prose); }
 .article-content p:has(> img) { max-width: none; }
 
+/* Article trial ask (layouts/partials/article-cta.html, lane L5). Square card on the dark
+   canvas, cyan rule on the left; the button keeps its own colours inside .legal-content. */
+.article-cta {
+  max-width: var(--measure-prose);
+  margin: var(--wp-space-6) 0;
+  padding: var(--wp-space-5) var(--wp-space-6);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent-primary);
+}
+.article-cta--end { margin-top: var(--wp-space-8); }
+.article-content .article-cta p { margin: 0; }
+.article-cta__text { color: var(--color-text-primary); }
+.article-content .article-cta p.article-cta__action { margin-top: var(--wp-space-4); }
+.article-content .article-cta p.article-cta__note { margin-top: var(--wp-space-3); font-size: var(--wp-text-sm); color: var(--color-text-secondary); }
+.legal-content .article-cta a.btn { color: var(--btn-text-primary); text-decoration: none; }
+@media (max-width: 767.98px) {
+  .article-cta { padding: var(--wp-space-4); }
+  .article-cta a.btn { width: 100%; }
+}
+
 /* Tables come wrapped by layouts/_default/_markup/render-table.html. Wide screens show the
    full table; below 768px a table with a header row stacks into one block per row (see the
    media query below). A table without header labels keeps a sideways scroll box instead. */
@@ -2015,3 +2036,81 @@ tr:nth-child(even) .danger-container::after,
   font-family: var(--font-code); font-size: var(--wp-text-xs); color: var(--wp-color-charcoal-400);
 }
 .article-content ol.table-sources li { margin-bottom: var(--wp-space-1); break-inside: avoid; }
+
+/* ==========================================================================
+   * NOTE EXAMPLES (tracker Beck 75): blank template block and trial CTA
+   * ========================================================================== */
+.note-template {
+  margin: var(--wp-space-4) 0 var(--wp-space-6);
+}
+
+.note-template pre {
+  margin: 0;
+  padding: var(--wp-space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-container);
+  color: var(--color-text-primary);
+  font-family: var(--font-code);
+  font-size: var(--wp-text-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-template pre code {
+  font: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  display: block;
+  white-space: inherit;
+}
+
+.note-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp-space-3);
+  margin: var(--wp-space-3) 0 0;
+}
+
+.note-template-status {
+  font-size: var(--wp-text-sm);
+  color: var(--color-text-secondary);
+}
+
+.note-cta-top {
+  margin: 0 0 var(--wp-space-6);
+  padding: var(--wp-space-3) var(--wp-space-4);
+  border-left: 3px solid var(--color-accent-tertiary);
+  background: var(--color-bg-container);
+  color: var(--color-text-secondary);
+}
+
+.note-cta-top a { color: var(--color-accent-secondary); font-weight: 600; }
+
+.note-cta {
+  margin-top: var(--wp-space-8);
+  padding: var(--wp-space-6);
+  display: grid;
+  gap: var(--wp-space-3);
+  justify-items: start;
+}
+
+.note-cta-line {
+  margin: 0;
+  font-size: var(--wp-text-lg);
+  color: var(--color-text-primary);
+}
+
+.note-cta-sub {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Trial button inside an article (shortcode trial-cta, tracker Beck 96). */
+.article-content p.article-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp-space-3); margin: var(--wp-space-6) 0; }
+.article-content p.article-cta a.btn-primary,
+.article-content p.article-cta a.btn-primary:hover { color: var(--btn-text-primary); text-decoration: none; }
+.article-content .article-cta-note { font-size: var(--wp-text-sm); color: var(--wp-color-charcoal-400); }

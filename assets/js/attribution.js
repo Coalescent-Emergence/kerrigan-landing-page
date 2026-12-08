@@ -63,31 +63,50 @@
     if (el && attribution[key]) el.value = attribution[key];
   });
 
-  // Carry the stored post tag to the signup page so the trial records which post sent
-  // the visitor. Runs after the capture above, so a tag on this very URL counts.
-  // Only well-formed values are forwarded; nothing is added when no tag is stored.
+  // Carry the session's first-touch data to the signup page so the trial records where its
+  // visitor came from (tags, first page, referring domain) and which PostHog visitor it was.
+  // Untagged visits carry landing_page, referring_domain and ph_id too. Helpers and the query
+  // names are in signup-link.js (concatenated before this file). ph_id is read when the link is
+  // used: PostHog loads deferred, after this script first runs, so links are rebuilt from their
+  // original href once the document has parsed, and again on click.
   var SIGNUP_URL = (document.currentScript && document.currentScript.dataset.signupUrl) || '';
-  var CARRY_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-  var TAG_RE = /^[a-z0-9_-]{1,64}$/;
-  if (SIGNUP_URL) {
-    var carry = [];
-    CARRY_KEYS.forEach(function (key) {
-      var v = String(attribution[key] || '').toLowerCase();
-      if (TAG_RE.test(v)) carry.push([key, v]);
-    });
-    if (carry.length) {
-      document.querySelectorAll('a[href]').forEach(function (a) {
-        var href = a.getAttribute('href');
-        if (href.indexOf(SIGNUP_URL) !== 0) return;
-        var rest = href.slice(SIGNUP_URL.length);
-        if (rest !== '' && !/^[?#]/.test(rest)) return;
-        var hash = '';
-        var h = rest.indexOf('#');
-        if (h >= 0) { hash = rest.slice(h); rest = rest.slice(0, h); }
-        var q = new URLSearchParams(rest.replace(/^\?/, ''));
-        carry.forEach(function (kv) { if (!q.has(kv[0])) q.set(kv[0], kv[1]); });
-        a.setAttribute('href', SIGNUP_URL + '?' + q.toString() + hash);
-      });
+  var SL = window.LwxSignupLink;
+  if (SIGNUP_URL && SL) {
+    if (typeof attribution.referring_domain !== 'string') {
+      attribution.referring_domain = SL.referringDomain(attribution.referrer, window.location.hostname);
+      writeStored(attribution);
     }
+
+    var phId = function () {
+      try {
+        if (window.posthog && typeof window.posthog.get_distinct_id === 'function') return window.posthog.get_distinct_id();
+      } catch (e) {}
+      return '';
+    };
+
+    var rewrite = function (a) {
+      var base = a.getAttribute('data-signup-base');
+      if (base === null) {
+        base = a.getAttribute('href') || '';
+        if (!SL.isSignupHref(base, SIGNUP_URL)) return;
+        a.setAttribute('data-signup-base', base);
+      }
+      a.setAttribute('href', SL.buildHref(base, SIGNUP_URL, SL.carryPairs(attribution, phId())));
+    };
+
+    var rewriteAll = function () {
+      document.querySelectorAll('a[href]').forEach(rewrite);
+    };
+
+    rewriteAll();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rewriteAll);
+    window.addEventListener('load', rewriteAll);
+    // Capture phase, so the href is current before the browser follows it.
+    ['click', 'auxclick', 'contextmenu'].forEach(function (type) {
+      document.addEventListener(type, function (ev) {
+        var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+        if (a) rewrite(a);
+      }, true);
+    });
   }
 })();

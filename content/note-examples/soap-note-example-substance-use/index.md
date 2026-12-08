@@ -1,0 +1,106 @@
+---
+title: "SOAP notes for substance abuse counseling: an example and a blank template"
+description: "A SOAP note example for substance abuse counseling: what Subjective, Objective, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank SOAP template to copy."
+date: 2026-12-07
+lastmod: 2026-12-07
+slug: soap-note-example-substance-use
+keywords:
+  - soap note template substance abuse
+  - soap notes for substance abuse counseling
+  - soap note for substance abuse
+  - SOAP note example substance use
+  - SOAP note addiction counselor
+summary: "What a SOAP note holds, a full worked example for a fictional outpatient opioid use disorder client, what makes it strong, and a blank template to copy."
+weight: 2
+note_kind: soap
+image: /img/articles/soap-note-example-substance-use-16x9.png
+image_alt: "Diagram of the four parts of a SOAP note: Subjective, Objective, Assessment and Plan"
+cta: "Kerrigan drafts DAP and narrative notes from your session. Nothing changes your note without you approving the diff."
+---
+
+You need to write a SOAP (Subjective, Objective, Assessment, Plan) note for a client in substance use treatment and want to see the finished thing. This page explains the four parts and gives one complete example for a made-up client.
+
+## In brief
+
+- A SOAP (Subjective, Objective, Assessment, Plan) note keeps what the client reports apart from what you observe.
+- The worked example below is for a fictional adult in outpatient treatment for opioid use disorder.
+- A blank SOAP template that you can copy follows the example.
+
+![Diagram of the four parts of a SOAP note: Subjective, Objective, Assessment and Plan](/img/articles/soap-note-example-substance-use-16x9.png)
+
+The client below is fictional. The name, dates and details are invented for teaching, and no real person or record is behind them. It shows structure, not clinical, billing or legal advice. Your program, payer and state set the required fields; Virginia's Medicaid list is in [12VAC30-60-185](https://law.lis.virginia.gov/admincode/title12/agency30/chapter60/section185/).
+
+## What a SOAP note is
+
+SOAP stands for Subjective, Objective, Assessment, Plan. Lawrence Weed developed the structure almost 50 years ago; it is one of the most widely used documentation methods for clinicians ([Podder, Lew and Ghassemzadeh, "SOAP Notes," StatPearls, 2023](https://www.ncbi.nlm.nih.gov/books/NBK482263/), abstract read through Europe PMC (Europe PubMed Central)).
+
+- **Subjective**: what the client reports, in their words. Symptoms, cravings, use since the last session, mood, and concerns.
+- **Objective**: what you observe or measure. Appearance, behavior, screening scores such as the Patient Health Questionnaire (PHQ), drug screen results, and vital signs if your role takes them.
+- **Assessment**: your clinical reading of S and O together. Diagnosis in play, progress, risk.
+- **Plan**: what happens next. Interventions, referrals, coordination with other providers, and the next appointment.
+
+## Header fields to include
+
+Add the fields your payer wants in every note. Virginia's Medicaid progress note rule, 12VAC30-60-185, lists the service name, the date, the signature and credentials of the provider, the setting and the time or units delivered ([Virginia Administrative Code, 12VAC30-60-185](https://law.lis.virginia.gov/admincode/title12/agency30/chapter60/section185/)). Check your own state. The example carries all of them.
+
+## Worked example: SOAP note, fictional client
+
+**Client:** "Priya S." (fictional), adult, opioid use disorder, in outpatient treatment; takes buprenorphine prescribed by an outside prescriber
+**Service:** Individual counseling
+**Date:** 2026-11-12
+**Setting:** Outpatient clinic office
+**Duration:** 45 minutes (10:00 to 10:45 a.m.)
+
+**S (Subjective):** Client reports no opioid use since the last session 7 days ago. She says cravings come "mostly in the evening, when I'm alone," and rates them 4 out of 10 on a typical day. She reports taking her medication as prescribed and says she missed no doses. She says her mood has been "okay, a little flat" and that she has not been going to her weekly mutual-help meeting because of a change in her work schedule. She says she is worried about telling her employer about her treatment.
+
+**O (Objective):** Client arrived 5 minutes early. Alert and oriented, groomed, calm, cooperative. Speech and thought process were normal. No signs of intoxication or withdrawal observed. PHQ-9 administered in this session: 11, which is up from 8 at intake. The clinic's point-of-care urine screen collected before the session: negative for opioids other than buprenorphine, as expected. Counselor reviewed the client's treatment plan, which lists medication adherence, evening coping, and meeting attendance as goals.
+
+**A (Assessment):** Client continues to do well on the plan's central goal of opioid abstinence, supported by self-report and the screen. Evening craving and the slight rise in PHQ-9 suggest a mild increase in depressive symptoms and a change in routine that dropped a protective factor, meeting attendance. No suicidal ideation reported on the PHQ-9 item or on direct inquiry. Risk of return to use is low to moderate. Employer concern is an environmental stressor to address.
+
+**P (Plan):** Client will identify two alternative meeting times and bring them next session. Counselor and client built an evening schedule with two scheduled activities, to be tried this week. Counselor will repeat the PHQ-9 in two weeks and discuss with the prescriber if the score rises again, with client consent on file. Counselor will go over what a release of information to the employer would and would not allow, so the client can decide. Next individual session: 2026-11-19.
+
+*Signed: \[Counselor name, credentials\], 2026-11-12*
+
+## Blank SOAP note template
+
+Copy this template into your own notes. Replace each line in brackets. Your program, payer and state can ask for more fields.
+
+{{< note-template kind="soap" >}}
+SOAP NOTE
+
+Client: [name or record number]
+Service: [for example, individual counseling]
+Date: [date of service]
+Setting: [for example, outpatient office or telehealth]
+Duration: [start and stop time, or units]
+
+S (Subjective):
+[What the client reports, in their words: use since the last session, cravings, mood, concerns.]
+
+O (Objective):
+[What you observe or measure: appearance, behavior, screening scores, drug screen results.]
+
+A (Assessment):
+[Your clinical reading of S and O together: progress, risk, and what changed.]
+
+P (Plan):
+[What happens next: interventions, referrals, coordination with consent on file, and the next appointment.]
+
+Signed: [counselor name, credentials], [date]
+{{< /note-template >}}
+
+## What makes this note strong
+
+- **Subjective and Objective are kept apart.** Her words sit in S and your observations and numbers sit in O, so the Assessment can be traced to each.
+- **It uses a measure.** The PHQ-9 may be useful for monitoring the outcomes of depression treatment ([Kroenke, Spitzer and Williams, "The PHQ-9: validity of a brief depression severity measure," Journal of General Internal Medicine, 2001](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/)).
+- **The Assessment explains a change.** It says why the score moved and what it means for risk.
+- **The Plan is concrete.** Each step has an owner and a date.
+- **Privacy is respected.** The note states that consent is on file before coordination with another provider, and does not copy more than the record needs.
+
+## About Kerrigan
+
+For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
+
+[Kerrigan](/), from LatentWorx: ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. Nothing changes your note without you approving the diff. Versioned, with rollback. The six dimensions are those described in The ASAM Criteria ([ASAM, About The ASAM Criteria](https://www.asam.org/asam-criteria/about-the-asam-criteria)).
+
+[Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

@@ -1,5 +1,5 @@
 ---
-title: "AI documentation tools and 42 CFR Part 2: what clinical directors need to verify"
+title: "42 CFR Part 2 AI Scribe Guide: What to Verify Before You Adopt One"
 description: "42 CFR Part 2 AI scribe guide: what the rule says about records, QSOs and vendors, and what to verify with your compliance officer."
 date: 2026-10-08
 lastmod: 2026-11-04
@@ -13,6 +13,7 @@ keywords:
   - SUD counseling notes
   - substance use disorder treatment documentation
 summary: "What the Part 2 rule text says about AI scribes, and the questions a clinical director should settle with a compliance officer before signing."
+cta_text: "Kerrigan is built for 42 CFR Part 2 workflows — attested revisions, versioned notes, an immutable admin audit log, and ID-tagged deletion with a recorded reason."
 draft: false
 ---
 
@@ -122,4 +123,3 @@ We cover most of these, with what good and bad answers sound like, in [the quest
 
 To see Kerrigan, visit [our home page](https://latentworx.com/).
 
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

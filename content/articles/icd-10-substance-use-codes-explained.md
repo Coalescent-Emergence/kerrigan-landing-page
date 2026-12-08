@@ -13,6 +13,7 @@ keywords:
   - F10.20 F11.20 meaning
   - substance use disorder in remission ICD-10
 summary: "How the F10 to F19 substance codes are built, how DSM-5 severity maps onto them, and the coding rules worth knowing, from the FY 2027 code set."
+cta_text: "Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. The diagnosis and its codes stay your call."
 draft: false
 ---
 
@@ -114,9 +115,13 @@ Source for every row: [Tabular List, F10.10 and F10.20](https://ftp.cdc.gov/pub/
 
 What follows from that table:
 
-- **Moderate and severe collapse into one code.** The code cannot tell them apart. Severity lives in the clinician's documentation.
+- **Moderate and severe collapse into one code.** The code cannot tell them apart. Severity lives in the clinician's documentation. For how a note records it, see our [DAP, SOAP and progress note examples](/note-examples/).
 - **"Dependence" in a code description is a classification label, not a second diagnosis (our reading).** The APA fact sheet says of the older DSM-IV diagnosis that dependence caused much confusion and can be a normal body response to a substance. The Tabular List lists "Opioid use disorder, moderate" and "severe" under F11.20, "Opioid dependence, uncomplicated," so the use disorder terms beside the title show what the code stands for.
 - **Remission follows the same split.** Mild substance use disorders in early or sustained remission go to the substance abuse in remission codes. Moderate or severe ones go to the substance dependence in remission codes ([Section I.C.5.b.1](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf)). In the Tabular List, F10.21 covers moderate and severe, early and sustained, so early and sustained remission share one code.
+
+## ICD-10 code for alcohol use disorder: F10.10 or F10.20
+
+Alcohol use disorder, mild, is coded F10.10. Alcohol use disorder, moderate or severe, is coded F10.20; remission, intoxication, withdrawal or an induced disorder moves it to another F10.1- or F10.2- code, as the examples below show ([Tabular List, F10.10 and F10.20](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-tabular-2027.pdf)).
 
 ## Worked examples
 
@@ -167,8 +172,6 @@ We left out Part 2 confidentiality, which sits under different rules: Title 42 o
 
 We build Kerrigan for substance use disorder (SUD) counselors.
 
-**Request access through the form on the [LatentWorx home page](https://latentworx.com/).**
-
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+See how it works on [our home page](https://latentworx.com/).
 
 *This article explains classification. It is not clinical or billing advice. Diagnosis is the clinician's judgment. Verify code selection with your coder or billing lead, who also decides which codes a payer accepts and in what order.*

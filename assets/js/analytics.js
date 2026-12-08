@@ -54,6 +54,41 @@
     trackEvent(name, { ...baseProps, label });
   });
 
+  // cta_click_trial: one event for EVERY link to the signup page, labelled or not (nav, hero,
+  // pricing, finder, and the plain links at the end of each article). Ids, a path and a domain
+  // only. sendBeacon, because the browser leaves the page at once and a fetch can be dropped.
+  // cta_click_subscribe above still fires for the labelled buttons.
+  const SIGNUP_URL = (document.currentScript && document.currentScript.dataset.signupUrl) || '';
+  const SL = window.LwxSignupLink;
+  function trialClick(event) {
+    if (!SIGNUP_URL || !SL) return;
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const a = event.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('data-signup-base') || a.getAttribute('href') || '';
+    if (!SL.isSignupHref(href, SIGNUP_URL)) return;
+    const all = Array.prototype.filter.call(document.querySelectorAll('a[href]'), function (el) {
+      return SL.isSignupHref(el.getAttribute('data-signup-base') || el.getAttribute('href') || '', SIGNUP_URL);
+    });
+    let stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('kerrigan_attribution') || '{}'); } catch (e) {}
+    const props = {
+      page_path: window.location.pathname,
+      link_id: SL.linkId(a.getAttribute('data-analytics-label'), a.id, all.indexOf(a) + 1),
+    };
+    const plan = SL.planOf(href);
+    if (plan) props.plan = plan;
+    SL.carryPairs(stored, '').forEach(function (kv) { props[kv[0]] = kv[1]; });
+    if (window.posthog && typeof window.posthog.capture === 'function') {
+      window.posthog.capture('cta_click_trial', props, { transport: 'sendBeacon' });
+    }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'cta_click_trial', { ...props, transport_type: 'beacon' });
+    }
+  }
+  document.addEventListener('click', trialClick);
+  document.addEventListener('auxclick', trialClick);
+
   // The form is looked up once the document has parsed: wired while the
   // <head> was parsing it found nothing and neither listener was attached.
   // Loaded with defer, so this usually runs at once (readyState interactive).

@@ -13,6 +13,7 @@ keywords:
   - insurance coverage between levels of care
   - continuity of care substance use
 summary: "Why the step down from residential treatment stalls: the stay ends on the payer's date, the bed opens on its own date, and the next program starts on its own approval. A worked Virginia Medicaid example and a question list to hand to families."
+cta_text: "Discharge planning starts on day one, and so do the notes. In Kerrigan, nothing changes your note without you approving the diff. Versioned, with rollback."
 draft: false
 image: /img/articles/what-happens-after-residential-treatment-16x9.png
 image_alt: "Diagram: treatment, housing and billing lanes meet the discharge line at different points"
@@ -149,12 +150,12 @@ Give the family this list before the discharge meeting.
 
 None of the three clocks will move for you, so line them up on paper before discharge: the extension date, the step-down approval, the first appointment and the move-in night, in one plan with one named owner. Take any question about your own program's authorizations, consent forms or confidentiality rules to your compliance officer, and get the health plan's rules from the plan itself.
 
+To line up the step-down program and the house before discharge, search the free [Virginia facility finder](/finder/) for programs, recovery residences with their certification status, and the crisis lines for each area. You do not need an account to search it.
+
 If your program is weighing an automated note-taking tool, read [what clinical directors should look at before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 
 In Kerrigan, nothing changes your note without you approving the diff. Versioned, with rollback.
 
-**Request access through the form on the [LatentWorx home page](https://latentworx.com/).**
-
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+See how it works on [our home page](https://latentworx.com/).
 
 *This article is not legal, clinical or billing advice. Statements of fact link to their source, and our own readings are marked as such. The example client is invented.*

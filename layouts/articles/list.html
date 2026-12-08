@@ -7,6 +7,10 @@
     <h1 class="section-title" style="margin-bottom:var(--wp-space-3);">{{ .Title }}</h1>
     {{ with .Description }}<p class="section-sub" style="margin:0 0 var(--wp-space-8);">{{ . }}</p>{{ end }}
 
+    {{ with site.GetPage "/note-examples" }}
+    <p class="note-cta-top"><a href="{{ .RelPermalink }}" data-analytics-event="nav_click" data-analytics-label="articles_note_examples">SUD note examples and templates</a>: DAP, SOAP and progress notes for fictional clients, each with a blank template to copy.</p>
+    {{ end }}
+
     {{ $pages := .Pages.ByDate.Reverse }}
     {{ if $pages }}
     <ol class="article-list">

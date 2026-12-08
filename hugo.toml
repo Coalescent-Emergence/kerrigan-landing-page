@@ -41,6 +41,8 @@ disableKinds = ["taxonomy", "term"]
   kerrApiBase = "https://api.latentworx.com"
   twitterHandle = "@LatentWorx"
   ogImage = "/img/og-kerrigan.png"
+  # Organization JSON-LD sameAs on the home page (tracker Beck 97): profiles that are the company.
+  sameAs = ["https://www.linkedin.com/company/latentworx"]
 
   # Analytics (opt-in; disabled by default until keys are set)
   analyticsEnabled = false
