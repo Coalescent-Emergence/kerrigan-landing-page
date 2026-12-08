@@ -38,7 +38,7 @@
       <div class="hero-cta-row">
         {{- if $signups }}
         <a href="{{ .Site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_subscribe" data-analytics-label="hero_start_trial">
-          Start 14-day trial →
+          Start free trial →
         </a>
         {{- else }}
         <a href="#access" class="btn btn-primary" data-analytics-event="cta_click_access" data-analytics-label="hero_request_access">
@@ -49,6 +49,9 @@
           See how it works ↓
         </a>
       </div>
+      {{- if $signups }}
+      <p class="hero-cta-note">New accounts get a 14-day free trial, no card required.</p>
+      {{- end }}
 
       <div class="hero-badges">
         <span class="badge badge-amber">⚖ Built for 42 CFR Part 2 work</span>
@@ -552,7 +555,7 @@
         </p>
         {{- if $signups }}
         <a href="{{ .Site.Params.signupUrl }}?plan=founder" class="btn btn-primary" style="width:100%;"
-           data-analytics-event="cta_click_subscribe" data-analytics-label="pricing_founder">Start 14-day trial</a>
+           data-analytics-event="cta_click_subscribe" data-analytics-label="pricing_founder">Start free trial</a>
         {{- else }}
         <a href="#access" class="btn btn-primary" style="width:100%;"
            data-analytics-event="cta_click_access" data-analytics-label="pricing_founder">Request access &rarr;</a>
@@ -569,7 +572,7 @@
         </p>
         {{- if $signups }}
         <a href="{{ .Site.Params.signupUrl }}?plan=solo" class="btn btn-primary" style="width:100%;"
-           data-analytics-event="cta_click_subscribe" data-analytics-label="pricing_solo">Start 14-day trial</a>
+           data-analytics-event="cta_click_subscribe" data-analytics-label="pricing_solo">Start free trial</a>
         {{- else }}
         <a href="#access" class="btn btn-primary" style="width:100%;"
            data-analytics-event="cta_click_access" data-analytics-label="pricing_solo">Request access &rarr;</a>
@@ -580,7 +583,7 @@
 
     <p class="section-sub" style="text-align:center;margin-top:var(--wp-space-6);">
       {{- if $signups }}
-      14 days, no card required.
+      New accounts get a 14-day free trial, no card required.
       {{- else }}
       Self-serve signup is not open yet. Accounts are provisioned by hand, and the
       trial is 14 days with no card either way.

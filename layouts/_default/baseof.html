@@ -65,7 +65,7 @@
            (registry integrity sha512-KsjBOy0At8HFm8aYIb3zZ+0oYdOeAMCDkGcvM4po/N08K+nyvFNJgqHL2DzyVXkN0FiB6lvdWzjbZk7QQbxJCQ==;
            file sha256 f470ba2259264ac1327765f56543ee8ffc2a4ba9f4c8484419378050f4a98e8c). Not
            re-minified. The no-external build never loads script from PostHog's CDN: no remote
-           config, surveys, session recording or toolbar; the site uses init, capture, identify. */}}
+           config, surveys, session recording or toolbar; the site uses init, capture, register; never identify. */}}
       {{ $ph := resources.Get "js/vendor/posthog-1.450.0.no-external.js" | fingerprint }}
       {{ $phInit := slice (resources.Get "js/internal-traffic.js") (resources.Get "js/ph-scrub.js") (resources.Get "js/posthog-init.js") | resources.Concat "js/posthog-init.bundle.js" | minify | fingerprint }}
       <script src="{{ $ph.RelPermalink }}" integrity="{{ $ph.Data.Integrity }}" defer></script>
