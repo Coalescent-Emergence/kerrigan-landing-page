@@ -67,7 +67,7 @@
            re-minified. The no-external build never loads script from PostHog's CDN: no remote
            config, surveys, session recording or toolbar; the site uses init, capture, identify. */}}
       {{ $ph := resources.Get "js/vendor/posthog-1.450.0.no-external.js" | fingerprint }}
-      {{ $phInit := slice (resources.Get "js/internal-traffic.js") (resources.Get "js/posthog-init.js") | resources.Concat "js/posthog-init.bundle.js" | minify | fingerprint }}
+      {{ $phInit := slice (resources.Get "js/internal-traffic.js") (resources.Get "js/ph-scrub.js") (resources.Get "js/posthog-init.js") | resources.Concat "js/posthog-init.bundle.js" | minify | fingerprint }}
       <script src="{{ $ph.RelPermalink }}" integrity="{{ $ph.Data.Integrity }}" defer></script>
       <script src="{{ $phInit.RelPermalink }}" integrity="{{ $phInit.Data.Integrity }}" data-posthog-key="{{ . }}" data-posthog-host="{{ $.Site.Params.posthogHost }}" defer></script>
     {{ end }}
@@ -78,8 +78,8 @@
       <script src="{{ $ga4.RelPermalink }}" integrity="{{ $ga4.Data.Integrity }}" data-ga4-id="{{ . }}" defer></script>
     {{ end }}
 
-    {{ $analytics := resources.Get "js/analytics.js" | minify | fingerprint }}
-    <script src="{{ $analytics.RelPermalink }}" integrity="{{ $analytics.Data.Integrity }}" defer></script>
+    {{ $analytics := slice (resources.Get "js/signup-link.js") (resources.Get "js/analytics.js") | resources.Concat "js/analytics.bundle.js" | minify | fingerprint }}
+    <script src="{{ $analytics.RelPermalink }}" integrity="{{ $analytics.Data.Integrity }}" data-signup-url="{{ .Site.Params.signupUrl | default "" }}" defer></script>
   {{ end }}
 </head>
 <body>
@@ -87,7 +87,7 @@
 
   {{/* First-touch attribution capture: runs regardless of analyticsEnabled so
        every Formspree lead carries real source data instead of showing $direct. */}}
-  {{ $attribution := resources.Get "js/attribution.js" | minify | fingerprint }}
+  {{ $attribution := slice (resources.Get "js/signup-link.js") (resources.Get "js/attribution.js") | resources.Concat "js/attribution.bundle.js" | minify | fingerprint }}
   <script src="{{ $attribution.RelPermalink }}" integrity="{{ $attribution.Data.Integrity }}" data-signup-url="{{ .Site.Params.signupUrl | default "" }}"></script>
 </body>
 </html>

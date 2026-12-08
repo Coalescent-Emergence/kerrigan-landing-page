@@ -19,7 +19,8 @@
     // https://posthog.com/docs/libraries/js/security
     disable_external_dependency_loading: true,
     // Runs on every event, including the first pageview, so the property is never missing.
-    before_send: function (ev) { if (lwxInternal && ev && ev.properties) ev.properties.is_internal = true; return ev; },
+    // Also strips typed finder text (q, town) from every URL property: see ph-scrub.js.
+    before_send: function (ev) { if (lwxInternal && ev && ev.properties) ev.properties.is_internal = true; try { LwxPhScrub.scrubEvent(ev); } catch (e) {} return ev; },
   });
   if (lwxInternal) ph.register({ is_internal: true });
 })();
