@@ -14,6 +14,7 @@ keywords:
   - sober living and outpatient treatment
   - how to vet a recovery residence
 summary: "What a recovery residence is and is not, how NARR levels and Oxford Houses differ, what Virginia certification requires, and what a counselor should check before referring."
+cta_text: "A housing referral starts in a session, and every session needs a note. Kerrigan offers ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop."
 draft: false
 image: /img/articles/how-recovery-housing-works-16x9.png
 image_alt: "Diagram: recovery housing sits beside clinical treatment, linked by a written agreement"
@@ -161,10 +162,10 @@ Recovery housing sits next to treatment and works alongside it. Virginia certifi
 - Whether the state now inspects residences. The latest report we read says it does not, and the August 25, 2026 DBHDS draft is not adopted.
 - Whether a Level IV program is a licensed provider rather than a certified residence, and whether certification is a clinical license. Both are our reading of the statute's definition.
 
+To find a Virginia recovery residence and see its certification status, search the free [Virginia facility finder](/finder/). You do not need an account to search it.
+
 If your program is weighing an automated note-taking tool, read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 
-We build Kerrigan for substance use disorder (SUD) counselors. **Request access through the form on the [LatentWorx home page](https://latentworx.com/).**
-
-Or [create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.
+We build Kerrigan for substance use disorder (SUD) counselors. See how it works on [our home page](https://latentworx.com/).
 
 *This is not legal advice. Statements of fact link to their source, and our own readings are marked as such. Virginia law changes, so verify the current text with the state office before you rely on it.*

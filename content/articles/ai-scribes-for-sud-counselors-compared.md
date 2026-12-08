@@ -7,6 +7,7 @@ slug: ai-scribes-for-sud-counselors-compared
 keywords: ["best AI scribe for therapists", "AI scribe for substance use counselors", "AI scribes compared", "Twofold alternatives", "Freed alternatives", "Upheal alternatives", "Mentalyc alternatives", "Blueprint alternatives", "AI scribe 42 CFR Part 2", "AI scribe BAA"]
 summary: "Six AI scribes compared on facts each vendor publishes: price, trial, card, SUD and ASAM note formats, Part 2 statements and BAA. Every cell links to its source."
 image: /img/articles/ai-scribes-for-sud-counselors-compared-16x9.png
+cta_text: "Check our row against your own needs. With Kerrigan, your client's voice is transcribed on our own GPUs and never reaches a third-party transcription API."
 image_alt: "Table of six AI scribes with published price, free period and card columns, read December 7, 2026"
 draft: false
 ---
@@ -53,8 +54,6 @@ Prices are in dollars per clinician per month, as each pricing page showed them 
 Quoted text is the vendor's own wording. A Part 2 statement on a website is marketing, not a legal finding; ask each vendor for the document behind it.
 {.table-note}
 
-{{< trial-cta label="compare_sud_scribes_table" >}}
-
 ## How to read the Part 2 column
 
 Part 2 applies to federally assisted programs that diagnose, treat or refer for SUD, not to every clinician who sees a client who uses substances ([42 CFR 2.11 and 2.12](https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2)). If Part 2 applies to your program, the questions that matter are which company holds the audio, the transcript and the note, and what agreement binds each one. Our list of [questions to ask an AI scribe vendor](/articles/questions-to-ask-an-ai-scribe-vendor/) and our article on [AI scribes and Part 2](/articles/ai-scribes-42-cfr-part-2/) go through them one at a time. This page is not legal advice; your compliance officer knows your program.
@@ -91,5 +90,3 @@ What our scribe does, in the words we hold ourselves to:
 - **You approve every change.** Nothing changes your note without you approving the diff. Versioned, with rollback.
 - **Capture you can count on.** Checkpointed live sessions, reconnect and replay, and a downloadable audio file if a session ever fails terminally.
 - **Zoom.** Works with your Zoom sessions today — live capture plus transcript import with speaker-attribution review.
-
-[Create an account](https://ui.latentworx.com/signup). New accounts get a 14-day free trial, no card required.

@@ -18,7 +18,15 @@
     {{ end }}
     <div class="legal-card sacred-card">
       <div class="legal-content article-content">
-      {{ .Content }}
+      {{- /* The trial ask goes after the "In brief" section (before the next h2) and again at the
+             end (lane L5, tracker Beck 27). An article with no "In brief" gets the end ask only. */ -}}
+      {{- $top := partial "article-cta.html" (dict "page" . "where" "top") -}}
+      {{- $content := string .Content -}}
+      {{- if and $top (findRE `<h2[^>]*id="in-brief"` $content 1) -}}
+        {{- $content = replaceRE `(?s)(<h2[^>]*id="in-brief".*?)(<h2[ >])` (printf "${1}%s${2}" $top) $content 1 -}}
+      {{- end }}
+      {{ $content | safeHTML }}
+      {{ partial "article-cta.html" (dict "page" . "where" "end") }}
       </div>
     </div>
     <p style="margin-top:var(--wp-space-8);">

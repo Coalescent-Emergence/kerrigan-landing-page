@@ -1300,6 +1300,27 @@ code, pre {
 .article-content h4 { max-width: var(--measure-prose); }
 .article-content p:has(> img) { max-width: none; }
 
+/* Article trial ask (layouts/partials/article-cta.html, lane L5). Square card on the dark
+   canvas, cyan rule on the left; the button keeps its own colours inside .legal-content. */
+.article-cta {
+  max-width: var(--measure-prose);
+  margin: var(--wp-space-6) 0;
+  padding: var(--wp-space-5) var(--wp-space-6);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent-primary);
+}
+.article-cta--end { margin-top: var(--wp-space-8); }
+.article-content .article-cta p { margin: 0; }
+.article-cta__text { color: var(--color-text-primary); }
+.article-content .article-cta p.article-cta__action { margin-top: var(--wp-space-4); }
+.article-content .article-cta p.article-cta__note { margin-top: var(--wp-space-3); font-size: var(--wp-text-sm); color: var(--color-text-secondary); }
+.legal-content .article-cta a.btn { color: var(--btn-text-primary); text-decoration: none; }
+@media (max-width: 767.98px) {
+  .article-cta { padding: var(--wp-space-4); }
+  .article-cta a.btn { width: 100%; }
+}
+
 /* Tables come wrapped by layouts/_default/_markup/render-table.html. Wide screens show the
    full table; below 768px a table with a header row stacks into one block per row (see the
    media query below). A table without header labels keeps a sideways scroll box instead. */
