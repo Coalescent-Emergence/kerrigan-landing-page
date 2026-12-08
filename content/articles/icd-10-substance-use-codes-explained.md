@@ -1,5 +1,5 @@
 ---
-title: "ICD-10 codes for substance use disorder, explained character by character"
+title: "ICD-10 Substance Use Disorder Codes, Explained Character by Character"
 description: "ICD-10-CM codes for substance use disorder: how F10 to F19 are built, how they map to DSM-5 mild, moderate and severe, with worked examples from FY 2027."
 date: 2026-11-21
 lastmod: 2026-11-21
