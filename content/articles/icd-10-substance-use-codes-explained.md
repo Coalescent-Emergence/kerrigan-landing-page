@@ -114,7 +114,7 @@ Source for every row: [Tabular List, F10.10 and F10.20](https://ftp.cdc.gov/pub/
 
 What follows from that table:
 
-- **Moderate and severe collapse into one code.** The code cannot tell them apart. Severity lives in the clinician's documentation.
+- **Moderate and severe collapse into one code.** The code cannot tell them apart. Severity lives in the clinician's documentation. For how a note records it, see our [DAP, SOAP and progress note examples](/note-examples/).
 - **"Dependence" in a code description is a classification label, not a second diagnosis (our reading).** The APA fact sheet says of the older DSM-IV diagnosis that dependence caused much confusion and can be a normal body response to a substance. The Tabular List lists "Opioid use disorder, moderate" and "severe" under F11.20, "Opioid dependence, uncomplicated," so the use disorder terms beside the title show what the code stands for.
 - **Remission follows the same split.** Mild substance use disorders in early or sustained remission go to the substance abuse in remission codes. Moderate or severe ones go to the substance dependence in remission codes ([Section I.C.5.b.1](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf)). In the Tabular List, F10.21 covers moderate and severe, early and sustained, so early and sustained remission share one code.
 

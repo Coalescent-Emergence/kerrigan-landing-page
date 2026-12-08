@@ -1,0 +1,27 @@
+{{- /* Trial call to action for the note-examples section (tracker Beck 75). Context: a dict with
+       "page" (the page), "place" ("top" or "end"). The line comes from the page's front matter
+       `cta` (or the section's); the button is the tracked signup link when signups are on,
+       else the access form. Event props are the label only (analytics.js adds page path and
+       referrer): no names, emails or note text. */ -}}
+{{- $p := .page -}}
+{{- $line := $p.Params.cta | default "Kerrigan drafts DAP and narrative notes from your session. Nothing changes your note without you approving the diff." -}}
+{{- $kind := $p.Params.note_kind | default "hub" -}}
+{{- $label := printf "note_example_%s_%s" $kind .place -}}
+{{- $signups := and site.Params.signupsEnabled (ne site.Params.signupUrl "") -}}
+{{- if eq .place "top" }}
+<p class="note-cta-top">{{ $line }}
+  {{- if $signups }} <a href="{{ site.Params.signupUrl }}" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Start a 14-day free trial</a>.
+  {{- else }} <a href="/#access" data-analytics-event="cta_click_access" data-analytics-label="{{ $label }}">Request access</a>.{{ end }}</p>
+{{- else }}
+<aside class="note-cta sacred-card" aria-label="Try Kerrigan">
+  <p class="note-cta-line">{{ $line }}</p>
+  {{- if $signups }}
+  {{- if not $p.IsPage }}
+  <p class="note-cta-sub">New accounts get a 14-day free trial, no card required.</p>
+  {{- end }}
+  <a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_subscribe" data-analytics-label="{{ $label }}">Start 14-day trial</a>
+  {{- else }}
+  <a href="/#access" class="btn btn-primary" data-analytics-event="cta_click_access" data-analytics-label="{{ $label }}">Request access</a>
+  {{- end }}
+</aside>
+{{- end }}
