@@ -66,12 +66,30 @@ Part 2 applies to federally assisted programs that diagnose, treat or refer for 
 What our scribe does, in the words we hold ourselves to:
 
 {{< features >}}
-{{< feature icon="chip" title="Speech to text on dedicated graphics processing unit (GPU) servers we run ourselves, under our Amazon Web Services (AWS) business associate agreement, not a transcription service's application programming interface (API)" >}}Your client's audio is transcribed by our own speech model and is never sent to a transcription vendor.{{< /feature >}}
-{{< feature icon="cloud" title="Note drafting through Amazon Bedrock" >}}The transcript text is sent to Amazon Bedrock under our AWS business associate agreement. AWS states it does not use Bedrock inputs or outputs to train models.{{< /feature >}}
-{{< feature icon="file" title="Any note format, SUD formats included" >}}ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. For any other note type, build your own template, from scratch or from a built-in type, with instructions for each section, so the draft comes out in the fields your EHR asks for.{{< /feature >}}
-{{< feature icon="check" title="You approve every change" >}}Nothing changes your note without you approving the diff. Versioned, with rollback.{{< /feature >}}
-{{< feature icon="shield" title="Capture you can count on" >}}Checkpointed live sessions, reconnect and replay, and a downloadable audio file if a session ever fails terminally.{{< /feature >}}
-{{< feature icon="video" title="Zoom" >}}Works with your Zoom sessions today — live capture plus transcript import with speaker-attribution review.{{< /feature >}}
+{{< feature icon="chip" title="Speech to text on dedicated graphics processing unit (GPU) servers we run ourselves, under our Amazon Web Services (AWS) business associate agreement, not a transcription service's application programming interface (API)" >}}
+Your client's audio is transcribed by our own speech model and is never sent to a transcription vendor.
+{{< /feature >}}
+
+{{< feature icon="cloud" title="Note drafting through Amazon Bedrock" >}}
+The transcript text is sent to Amazon Bedrock under our AWS business associate agreement. AWS states it does not use Bedrock inputs or outputs to train models.
+{{< /feature >}}
+
+{{< feature icon="file" title="Any note format, SUD formats included" >}}
+ASAM 6-dimension, DAP and narrative note generation with a judge/revise loop. For any other note type, build your own template, from scratch or from a built-in type, with instructions for each section, so the draft comes out in the fields your EHR asks for.
+{{< /feature >}}
+
+{{< feature icon="tick" title="You approve every change" >}}
+Nothing changes your note without you approving the diff. Versioned, with rollback.
+{{< /feature >}}
+
+{{< feature icon="shield" title="Capture you can count on" >}}
+Checkpointed live sessions, reconnect and replay, and a downloadable audio file if a session ever fails terminally.
+{{< /feature >}}
+
+{{< feature icon="video" title="Zoom" >}}
+Works with your Zoom sessions today — live capture plus transcript import with speaker-attribution review.
+{{< /feature >}}
+
 {{< /features >}}
 
 {{< article-cta variant="band" >}}
