@@ -1,0 +1,4 @@
+{{- /* Places the article's end trial ask (partials/article-cta.html, where "end") at this point
+       in the body instead of after the last section; layouts/articles/single.html then skips its
+       own end ask. Usage: {{< article-cta variant="band" >}} */ -}}
+{{ partial "article-cta.html" (dict "page" .Page "where" "end" "variant" (.Get "variant")) }}

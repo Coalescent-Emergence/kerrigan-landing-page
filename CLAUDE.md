@@ -19,7 +19,7 @@ secrets, no internal hostnames beyond what is already in the tree.
   and `deploy/Dockerfile`. The local nixpkgs hugo is newer (0.168.0 on 2026-11-18); treat a local-only
   warning as drift, not a bug. No npm: no `package.json`, `package-lock.json` is an empty stub.
 - `hugo server` (live reload at :1313) · `hugo --gc --minify` (production-like build into `public/`)
-- `node --test assets/js/*.test.mjs scripts/*.test.mjs` (50 pass) · `go test scripts/indexnow*.go`
+- `node --test assets/js/*.test.mjs scripts/*.test.mjs` (83 pass on 2026-12-08) · `go test scripts/indexnow*.go`
 - `make finder-style-lint` (no site needed).
 - `make care-type-check` reads the built `public/finder/index.html`. **Known issue:** it fails on the plain
   `hugo --gc --minify` build (the finder page has no `name="domain"` inputs there) and passes only on the CI
@@ -43,6 +43,12 @@ secrets, no internal hostnames beyond what is already in the tree.
 ## Where things are
 - Homepage sections and the request-access form (`id="access"`, posts to Formspree): `layouts/index.html`;
   copy and SEO front matter: `content/_index.md`.
+- Article layout (owner-approved pattern: `content/articles/ai-scribes-for-sud-counselors-compared.md`, tracker Beck 95/96):
+  comparison tables `{.table-compare data-icons=... data-ours=... data-cta=...}` (header comment in
+  `layouts/_default/_markup/render-table.html`, icons in `layouts/partials/table-icon.html`), In brief as `{.brief-tiles}`,
+  `{.disclosure}` callouts, `{.table-note}` / `{.table-sources}`, cards `{{< features >}}{{< feature icon= title= >}}`, and one
+  `{{< article-cta variant="band" >}}` placed where the story leads to the product with front matter `cta_top: compare-row`
+  (no automatic top box). owner: "I don't like the way the "create an account" box is just haphazardly thrown in there" (2026-12-08).
 - Analytics: loaded from `layouts/_default/baseof.html`; `trackEvent` lives in `assets/js/analytics.js` and sends to
   PostHog (self-hosted `assets/js/vendor/posthog-*.no-external.js`, key `params.posthogKey`, set in CI). GA4
   (`ga4MeasurementId`) is empty in `hugo.toml`; setting it fails the build until its hosts join the CSP.

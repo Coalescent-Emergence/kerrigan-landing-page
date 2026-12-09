@@ -35,10 +35,10 @@
 
   <!-- hero line: claims table, self-hosted transcription row -->
   <text font-family="Space Grotesk" font-weight="700" font-size="66" fill="#ffffff" letter-spacing="-1.5">
-    <tspan x="80" y="318">Your client's voice is transcribed</tspan>
-    <tspan x="80" y="396">on our own GPUs.</tspan>
+    <tspan x="80" y="318">Your client's audio is transcribed</tspan>
+    <tspan x="80" y="396">by our own speech model.</tspan>
   </text>
-  <text x="80" y="456" font-family="Space Grotesk" font-weight="400" font-size="32" fill="#d4d4d8">It never reaches a third-party transcription API.</text>
+  <text x="80" y="456" font-family="Space Grotesk" font-weight="400" font-size="32" fill="#d4d4d8">It is never sent to a transcription vendor.</text>
 
   <!-- footer -->
   <line x1="80" y1="514" x2="1120" y2="514" stroke="#27272a" stroke-width="2"/>

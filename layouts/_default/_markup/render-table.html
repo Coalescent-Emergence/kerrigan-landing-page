@@ -8,7 +8,18 @@
        Source numbers written as <sup>[n](url)</sup> in a header cell move to the end of its data-label
        ("Housing · source 6"), since phones hide the header row. An empty body
        cell shows a dash, with "Not stated" for screen readers; say what the dash means in a
-       {.table-note} line under the table. */ -}}
+       {.table-note} line under the table.
+       Comparison tables opt in with {.table-compare data-ours="<row name>" data-icons="<per column>"}:
+       a cell that starts "Yes", "Published" or "Not published" leads with a status chip (green check, grey
+       dash), dollar amounts and day counts show in the accent mono face, each row name gets a
+       letter tile, the data-ours row is tinted and tagged "Ours" (our own product, disclosed), and
+       data-icons names a table-icon.html icon per column (comma list, first entry for the name
+       column, empty for none). data-cta="<label>" puts the article's trial button (signup link, click
+       label <label>) under the "Ours" tag; it renders only while signups are on, like article-cta.html. */ -}}
+{{- $compare := in (string (index .Attributes "class")) "table-compare" -}}
+{{- $ours := string (index .Attributes "data-ours") -}}
+{{- $icons := split (string (index .Attributes "data-icons")) "," -}}
+{{- $cta := and site.Params.signupsEnabled site.Params.signupUrl (string (index .Attributes "data-cta")) -}}
 {{- $cols := 0 -}}
 {{- $labels := slice -}}
 {{- with index .THead 0 }}{{ $cols = len . }}{{ range . }}
@@ -29,25 +40,45 @@
 {{- end }}
 <table role="table" style="--table-cols: {{ $cols }}"
   {{- range $k, $v := .Attributes }}
-    {{- if $v }}{{ printf " %s=%q" $k $v | safeHTMLAttr }}{{ end }}
+    {{- if and $v (not (in (slice "data-ours" "data-icons" "data-cta") $k)) }}{{ printf " %s=%q" $k $v | safeHTMLAttr }}{{ end }}
   {{- end }}>
   <thead role="rowgroup">
     {{- range .THead }}
     <tr role="row">
-      {{- range . }}
-      <th role="columnheader" scope="col"{{ with .Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>{{ .Text }}</th>
+      {{- range $i, $h := . }}
+      {{- $icon := "" }}{{ if and $compare (lt $i (len $icons)) }}{{ $icon = strings.TrimSpace (index $icons $i) }}{{ end }}
+      <th role="columnheader" scope="col"{{ with $h.Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>
+        {{- with $icon }}<span class="tbl-head">{{ partial "table-icon.html" . }}<span>{{ $h.Text }}</span></span>{{ else }}{{ $h.Text }}{{ end -}}
+      </th>
       {{- end }}
     </tr>
     {{- end }}
   </thead>
   <tbody role="rowgroup">
     {{- range .TBody }}
-    <tr role="row">
+    {{- $name := (index . 0).Text | string | replaceRE `<sup>.*?</sup>` "" | plainify | htmlUnescape | strings.TrimSpace }}
+    {{- $isOurs := and $compare $ours (eq $name $ours) }}
+    <tr role="row"{{ if $isOurs }} class="is-ours"{{ end }}>
       {{- range $i, $c := . }}
       {{- $attrs := "" }}{{ with $c.Alignment }}{{ $attrs = printf " style=%q" (printf "text-align: %s" .) }}{{ end }}
       {{- with index $labels $i }}{{ $attrs = printf "%s data-label=\"%s\"" $attrs (htmlEscape .) }}{{ end }}
+      {{- $t := string $c.Text }}
       {{- if eq $i 0 }}
-      <th role="rowheader" scope="row"{{ $attrs | safeHTMLAttr }}>{{ $c.Text }}</th>
+      <th role="rowheader" scope="row"{{ $attrs | safeHTMLAttr }}>
+        {{- if $compare }}<span class="tbl-name"><span class="tbl-mark" aria-hidden="true">{{ substr $name 0 1 }}</span><span class="tbl-name-text">{{ $t | safeHTML }}{{ if $isOurs }}<span class="tbl-ours">Ours</span>{{ with $cta }}<a href="{{ site.Params.signupUrl }}" class="btn btn-primary tbl-cta" data-analytics-label="{{ . }}">Create an account</a>{{ end }}{{ end }}</span></span>{{ else }}{{ $c.Text }}{{ end -}}
+      </th>
+      {{- else if and $compare $t }}
+      {{- $chip := "" }}{{ $word := "" }}
+      {{- if hasPrefix $t "Not published" }}{{ $chip = "none" }}{{ $word = "Not published" }}
+      {{- else if hasPrefix $t "Yes" }}{{ $chip = "check" }}{{ $word = "Yes" }}
+      {{- else if hasPrefix $t "Published" }}{{ $chip = "check" }}{{ $word = "Published" }}{{ end }}
+      {{- $rest := $t }}
+      {{- with $word }}{{ $rest = strings.TrimPrefix . $t | replaceRE `^[;,]?\s*` "" }}{{ end }}
+      {{- $rest = $rest | replaceRE `\$\d[\d,]*(?:\.\d+)?` `<span class="tbl-num">${0}</span>` | replaceRE `(^|[^\w>])(\d+ (?:days|free sessions))` `${1}<span class="tbl-num">${2}</span>` }}
+      <td role="cell"{{ $attrs | safeHTMLAttr }}>
+        {{- with $chip }}<span class="tbl-chip tbl-chip--{{ . }}">{{ partial "table-icon.html" . }}{{ $word }}</span>{{ end -}}
+        {{- with $rest }}{{ if $chip }}<span class="tbl-rest">{{ . | safeHTML }}</span>{{ else }}{{ . | safeHTML }}{{ end }}{{ end -}}
+      </td>
       {{- else }}
       <td role="cell"{{ $attrs | safeHTMLAttr }}>{{ with $c.Text }}{{ . }}{{ else }}<span class="tbl-none"><span aria-hidden="true">&mdash;</span><span class="lv-sr">Not stated</span></span>{{ end }}</td>
       {{- end }}
