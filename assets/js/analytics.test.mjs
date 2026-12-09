@@ -1,14 +1,19 @@
 // Run: node --test assets/js/analytics.test.mjs
-// Loads analytics.js in a small fake browser, fills the access form with a name and an email,
-// submits it, and checks that nothing sent to PostHog or gtag carries either value.
+// Loads analytics.js in a small fake browser, fills every access-form field, submits it, and
+// checks what reaches PostHog and gtag: the lead is identified by email (owner 2026-12-08,
+// Beck tracker 99 box 4) and no other form field, free text above all, is sent.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const SRC = readFileSync(new URL('./analytics.js', import.meta.url), 'utf8');
-const EMAIL = 'Pat.Counselor@Example.org';
+const INDEX = readFileSync(new URL('../../layouts/index.html', import.meta.url), 'utf8');
+const EMAIL = ' Pat.Counselor@Example.org ';
+const EMAIL_ID = 'pat.counselor@example.org';
 const NAME = 'Pat Counselor';
+const PRACTICE = 'Riverbend Recovery Practice';
+const CONTEXT = 'Group notes for twelve clinicians, intake heavy';
 
 function fakeTarget() {
   const handlers = {};
@@ -21,7 +26,12 @@ function fakeTarget() {
 function load() {
   const sent = [];
   const form = fakeTarget();
-  const inputs = { 'input[name="email"]': { value: EMAIL }, 'input[name="name"]': { value: NAME } };
+  const inputs = {
+    'input[name="email"]': { value: EMAIL },
+    'input[name="name"]': { value: NAME },
+    'input[name="practice"]': { value: PRACTICE },
+    'textarea[name="context"]': { value: CONTEXT },
+  };
   form.querySelector = (sel) => inputs[sel] || null;
   const doc = fakeTarget();
   Object.assign(doc, {
@@ -42,23 +52,45 @@ function load() {
   return { form, sent };
 }
 
-test('submitting the access form sends access_form_submit with page_path only', () => {
+// vm realm objects: compare plain copies.
+const plain = (v) => JSON.parse(JSON.stringify(v));
+
+test('submit identifies the lead once: email as distinct id, email and name as person properties', () => {
+  const { form, sent } = load();
+  form.fire('input');
+  form.fire('submit');
+  const ids = sent.filter((s) => s[0] === 'identify');
+  assert.equal(ids.length, 1);
+  assert.equal(ids[0][1], EMAIL_ID);
+  assert.deepEqual(plain(ids[0][2]), { email: EMAIL_ID, name: NAME });
+});
+
+test('submit sends access_form_submit with page_path', () => {
   const { form, sent } = load();
   sent.length = 0;
-  form.fire('input');
   form.fire('submit');
   const submits = sent.filter((s) => s[0] === 'capture' && s[1] === 'access_form_submit');
   assert.equal(submits.length, 1);
-  assert.deepEqual(JSON.parse(JSON.stringify(submits[0][2])), { page_path: '/' }); // vm realm: compare a plain copy
+  assert.equal(submits[0][2].page_path, '/');
 });
 
-test('submitting the access form sends no email or name and never identifies', () => {
+test('no other form field reaches analytics: practice and context text stay on the page', () => {
   const { form, sent } = load();
   form.fire('input');
   form.fire('submit');
-  assert.equal(sent.filter((s) => s[0] === 'identify').length, 0);
   const all = JSON.stringify(sent).toLowerCase();
-  assert.ok(!all.includes(EMAIL.toLowerCase()), 'email left the page');
-  assert.ok(!all.includes(NAME.toLowerCase()), 'name left the page');
-  assert.ok(!all.includes('"email"') && !all.includes('"name"'), 'an email or name key left the page');
+  assert.ok(!all.includes(PRACTICE.toLowerCase()), 'practice text left the page');
+  assert.ok(!all.includes(CONTEXT.toLowerCase()), 'context text left the page');
+  assert.ok(!/"(practice|context)"/.test(all), 'a practice or context key left the page');
+  // The email and name appear only in the identify call.
+  const others = JSON.stringify(sent.filter((s) => s[0] !== 'identify')).toLowerCase();
+  assert.ok(!others.includes(EMAIL_ID) && !others.includes(NAME.toLowerCase()), 'email or name sent outside identify');
+});
+
+test('the free-text access fields carry ph-no-capture, so PostHog autocapture never reads them', () => {
+  for (const id of ['access-practice', 'access-context']) {
+    const tag = INDEX.match(new RegExp(`<(?:input|textarea)[^>]*id="${id}"[^>]*>`));
+    assert.ok(tag, `${id} not found in layouts/index.html`);
+    assert.match(tag[0], /class="[^"]*\bph-no-capture\b/, `${id} lacks ph-no-capture`);
+  }
 });

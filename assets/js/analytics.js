@@ -103,10 +103,16 @@
     });
 
     accessForm.addEventListener('submit', function () {
-      // The page path only. No email, name or health detail goes to analytics
-      // (marketing skill, owner guardrail), so the form never calls identify():
-      // with person_profiles identified_only, no person is created from it.
-      trackEvent('access_form_submit', { page_path: window.location.pathname });
+      // person_profiles is identified_only, so without identify() no person
+      // is ever created. Identifying by email merges the visitor's earlier
+      // anonymous page views into the request (gtm/analytics-spec.md section 3).
+      var emailEl = accessForm.querySelector('input[name="email"]');
+      var nameEl = accessForm.querySelector('input[name="name"]');
+      if (emailEl && emailEl.value && window.posthog && typeof window.posthog.identify === 'function') {
+        var email = emailEl.value.trim().toLowerCase();
+        posthog.identify(email, { email: email, name: nameEl ? nameEl.value : '' });
+      }
+      trackEvent('access_form_submit', { ...baseProps, label: 'access_request' });
     });
   }
 
