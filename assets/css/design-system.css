@@ -1698,6 +1698,13 @@ tr:nth-child(even) .danger-container::after,
   margin-bottom: 0;
 }
 
+/* The claims.md Trial sentence under the hero trial button (tracker Beck 99 follow-up). */
+.hero-cta-note {
+  margin: var(--wp-space-3) 0 0;
+  font-size: var(--wp-text-sm);
+  color: var(--color-text-secondary);
+}
+
 .hero-badges {
   display: flex;
   flex-wrap: wrap;

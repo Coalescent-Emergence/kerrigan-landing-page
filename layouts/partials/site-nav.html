@@ -18,7 +18,7 @@
   </span>
   {{- if $signups }}
   <a href="{{ site.Params.signupUrl }}" class="btn btn-primary" data-analytics-event="cta_click_subscribe" data-analytics-label="nav_start_trial"{{ if .finder }} id="nav-signup"{{ end }}>
-    Start 14-day trial
+    Start free trial
   </a>
   {{- else }}
   <a href="{{ if .home }}#access{{ else }}/#access{{ end }}" class="btn btn-primary" data-analytics-event="cta_click_access" data-analytics-label="nav_request_access"{{ if .finder }} id="nav-signup"{{ end }}>
