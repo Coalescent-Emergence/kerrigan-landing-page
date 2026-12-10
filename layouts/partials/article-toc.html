@@ -1,0 +1,28 @@
+{{- /* "On this page" (tracker Beck 27 P6/P8, ported in Beck 95). Lists only h2s, found by walking
+       the heading tree to depth 3 so it does not depend on how Hugo nests a page with no h1.
+       Renders with at least 3 sections. Rendered closed: assets/js/article-toc.js opens it on
+       wide screens (>=1280px, where it is a sticky side rail). No inline script (CSP, tracker 274). */ -}}
+{{- $items := slice -}}
+{{- range .Fragments.Headings -}}
+  {{- if eq .Level 2 }}{{ $items = $items | append . }}{{ end -}}
+  {{- range .Headings -}}
+    {{- if eq .Level 2 }}{{ $items = $items | append . }}{{ end -}}
+    {{- range .Headings -}}
+      {{- if eq .Level 2 }}{{ $items = $items | append . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if ge (len $items) 3 -}}
+<nav class="article-toc" id="contents" aria-labelledby="toc-label">
+  <details id="toc-details">
+    <summary id="toc-label">On this page <span>({{ len $items }} sections)</span></summary>
+    <ol>
+      {{- range $items }}
+      <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+      {{- end }}
+    </ol>
+    <a class="toc-top" href="#article-title">Back to top</a>
+  </details>
+</nav>
+<a class="toc-fab" href="#contents">Contents &uarr;</a>
+{{- end -}}

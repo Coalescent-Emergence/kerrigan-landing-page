@@ -2,22 +2,27 @@
 
 {{ partial "site-nav.html" (dict "articles" true) }}
 
-<article class="legal-shell">
-  <div class="section-container article-shell">
-    <a href="/articles/" class="article-back">&larr; All articles</a>
-    <h1 class="section-title" style="margin:var(--wp-space-4) 0 var(--wp-space-3);">{{ .Title }}</h1>
-    <p class="article-meta" style="margin-bottom:var(--wp-space-6);">
-      By <a href="/">LatentWorx</a> &middot;
-      Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      {{ if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
-      &middot; Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time>
+{{- $js := resources.Get "js/article-toc.js" | minify | fingerprint -}}
+<article class="article-page">
+  <div class="section-container article-shell article-layout">
+    <header class="article-head">
+      <a href="/articles/" class="article-back">&larr; All articles</a>
+      <h1 id="article-title" class="section-title article-title">{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="article-standfirst">{{ . }}</p>{{ end }}
+      <p class="article-meta">
+        By <a href="/">LatentWorx</a> &middot;
+        Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{ if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+        &middot; Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time>
+        {{ end }}
+      </p>
+      {{ with .Params.last_reviewed }}
+      <p class="article-meta source-check">Sources checked on <time datetime="{{ time.AsTime . | time.Format "2006-01-02" }}">{{ time.AsTime . | time.Format "January 2, 2006" }}</time> by an AI-assisted review, used to match the article's regulatory, clinical and numeric statements to the primary sources cited here, then read and approved for publication by LatentWorx. General information, not clinical or legal advice.</p>
       {{ end }}
-    </p>
-    {{ with .Params.last_reviewed }}
-    <p class="article-meta source-check" style="margin-bottom:var(--wp-space-6);">Sources checked on <time datetime="{{ time.AsTime . | time.Format "2006-01-02" }}">{{ time.AsTime . | time.Format "January 2, 2006" }}</time> by an AI-assisted review, used to match the article's regulatory, clinical and numeric statements to the primary sources cited here, then read and approved for publication by LatentWorx. General information, not clinical or legal advice.</p>
-    {{ end }}
-    <div class="legal-card sacred-card">
-      <div class="legal-content article-content">
+    </header>
+    {{ partial "article-toc.html" . }}
+    <div class="article-card">
+      <div class="article-content">
       {{- /* The trial ask goes after the "In brief" section (before the next h2) and again at the
              end (lane L5, tracker Beck 27). An article with no "In brief" gets the end ask only. An article with
              cta_top: compare-row puts its top ask in the "Ours" row of its first {.table-compare}
@@ -33,11 +38,12 @@
       {{- end }}
       </div>
     </div>
-    <p style="margin-top:var(--wp-space-8);">
+    <p class="article-foot">
       <a href="/articles/" class="btn btn-secondary">&larr; All articles</a>
     </p>
   </div>
 </article>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 
 {{ partial "site-footer.html" . }}
 
