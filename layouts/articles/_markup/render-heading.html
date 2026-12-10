@@ -1,0 +1,4 @@
+{{- /* Article headings get a visible self-link (tracker Beck 27 P7, ported in Beck 95). Scoped to
+       the articles section: Hugo looks in layouts/<section>/_markup/ first, so other pages keep
+       the default heading render. Keeps {.class} attributes from the markdown. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}><a class="heading-link" href="#{{ .Anchor }}">{{ .Text }}</a></h{{ .Level }}>

@@ -2245,3 +2245,198 @@ tr:nth-child(even) .danger-container::after,
 .article-content p.article-cta a.btn-primary,
 .article-content p.article-cta a.btn-primary:hover { color: var(--btn-text-primary); text-decoration: none; }
 .article-content .article-cta-note { font-size: var(--wp-text-sm); color: var(--wp-color-charcoal-400); }
+
+/* ==========================================================================
+   * ARTICLE PAGE (layouts/articles/single.html): its own shell, no legal classes.
+   * PR 24's design (tracker Beck 27) ported onto main in tracker Beck 95: header with
+   * standfirst, "On this page" (side rail at >=1280px, collapsed box below), heading
+   * links and heading colours. Tables, In brief tiles, callouts and the trial band keep
+   * their rules above; this block does not restyle them.
+   * ========================================================================== */
+:root {
+  --article-cyan-soft: #73f1ff;   /* 55% token, 45% white: text tints; neon stays on marks */
+  --article-green-soft: #7cd8ba;
+  --article-cobalt-soft: #93bafa;
+}
+.article-page { position: relative; z-index: 1; padding: var(--wp-space-12) 0; }
+/* sticky rail needs a non-scrolling html/body */
+:root:has(.article-page),
+:root:has(.article-page) body { overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.article-page) { scroll-behavior: smooth; }
+}
+.article-head { grid-area: head; }
+.article-title { margin: var(--wp-space-4) 0 var(--wp-space-3); }
+.article-head .article-meta { margin-bottom: var(--wp-space-6); max-width: var(--measure-prose); }
+.article-standfirst {
+  font-size: var(--wp-text-lg, 1.125rem);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--wp-space-4);
+  max-width: 60ch;
+}
+.article-card {
+  grid-area: body;
+  min-width: 0;
+  padding: var(--wp-space-8);
+  background: var(--color-bg-container);
+  border: 1px solid var(--color-border);
+}
+.article-foot { grid-area: foot; margin-top: var(--wp-space-8); }
+
+/* body text (was .legal-content). Scoped to .article-page so the note-example pages, which
+   still use .legal-content .article-content, keep their look. Heading, list and quote rules
+   apply to direct children only, so components (the levels ladder's h3, sources lists) keep theirs. */
+:where(.article-page) .article-content { color: var(--color-text-secondary); line-height: 1.75; overflow-wrap: break-word; }
+:where(.article-page) .article-content p { margin-bottom: var(--wp-space-4); }
+:where(.article-page) .article-content ul, :where(.article-page) .article-content ol { margin: var(--wp-space-2) 0 var(--wp-space-4) var(--wp-space-5); }
+:where(.article-page) .article-content li { margin-bottom: var(--wp-space-2); }
+:where(.article-page) .article-content a { color: var(--color-accent-secondary); text-decoration: underline; }
+:where(.article-page) .article-content .article-cta a.btn { color: var(--btn-text-primary); text-decoration: none; }
+:where(.article-page) .article-content strong { color: var(--color-text-primary); }
+:where(.article-page) .article-content > ul > li::marker { color: var(--article-cyan-soft); }
+:where(.article-page) .article-content > ol:not(.table-sources):not(.brief-tiles) > li::marker { color: var(--article-green-soft); font-family: var(--font-code); }
+
+/* headings: space first, quiet colour, one small bar, a # on hover */
+:where(.article-page) .article-content :is(h2, h3, h4), #article-title, .article-toc { scroll-margin-top: 96px; }
+:where(.article-page) .article-content > h2 {
+  position: relative;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--wp-text-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--article-cyan-soft);
+  margin: var(--wp-space-12) 0 var(--wp-space-4);
+  padding-top: 20px;
+}
+:where(.article-page) .article-content > h2:first-child { margin-top: 0; }
+:where(.article-page) .article-content > h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-tertiary));
+}
+:where(.article-page) .article-content > h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--wp-text-xl);
+  line-height: 1.3;
+  color: var(--article-green-soft);
+  margin: var(--wp-space-8) 0 var(--wp-space-2);
+}
+:where(.article-page) .article-content > h4 {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: var(--wp-space-6) 0 var(--wp-space-1);
+}
+:where(.article-page) .article-content .heading-link { color: inherit; text-decoration: none; }
+:where(.article-page) .article-content .heading-link:is(:hover, :focus-visible)::after {
+  content: "#";
+  content: "#" / "";
+  margin-left: 0.35em;
+  color: var(--article-cyan-soft);
+}
+:where(.article-page) .article-content .heading-link:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
+:where(.article-page) .article-content > blockquote {
+  margin: var(--wp-space-4) 0;
+  padding-left: var(--wp-space-4);
+  border-left: 3px solid var(--article-cobalt-soft);
+  color: var(--color-text-primary);
+}
+
+/* "On this page": a closed box above the body below 1280px, a sticky rail at and above */
+.article-toc { grid-area: toc; margin: 0 0 var(--wp-space-6); }
+.article-toc details { background: var(--color-bg-surface); border: 1px solid var(--color-border); }
+.article-toc summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.article-toc summary::-webkit-details-marker { display: none; }
+.article-toc summary span { color: var(--color-text-secondary); }
+.article-toc summary::after { content: "\25BE"; margin-left: auto; color: var(--color-text-secondary); }
+.article-toc details[open] > summary::after { transform: rotate(180deg); }
+.article-toc ol { list-style: none; margin: 0; padding: 0 0 8px; }
+.article-toc li { margin: 0; }
+.article-toc a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.article-toc a:hover { color: var(--color-text-primary); }
+.article-toc a[aria-current="true"] { color: var(--color-text-primary); border-left-color: var(--color-accent-primary); }
+.article-toc a:focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
+.article-toc .toc-top { margin: 0 0 8px; }
+.toc-fab {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-accent-primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+.toc-fab.is-visible { display: inline-flex; }
+@media (min-width: 1280px) {
+  .article-layout {
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 224px;
+    column-gap: 40px;
+    grid-template-areas: "head ." "body toc" "foot .";
+  }
+  .toc-fab, .toc-fab.is-visible { display: none; }
+  .article-toc {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    margin: 0;
+  }
+  .article-toc details { background: transparent; border: 0; }
+  .article-toc summary {
+    min-height: 0;
+    padding: 0 0 8px;
+    font-family: var(--font-code);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  /* article-toc.js adds .js-rail; without JS the summary stays a working toggle */
+  .article-toc.js-rail summary { pointer-events: none; cursor: default; }
+  .article-toc summary span, .article-toc summary::after { display: none; }
+  .article-toc ol { display: flex; flex-direction: column; gap: 6px; padding: 0; }
+  .article-toc a { padding: 2px 0 2px 12px; }
+  .article-toc .toc-top { margin: 12px 0 0; }
+}
+@media (max-width: 768px) {
+  .article-page { padding: var(--wp-space-8) 0; }
+  .article-card { padding: var(--wp-space-5); }
+}
+@media (max-width: 560px) {
+  .article-card { padding: var(--wp-space-4); }
+}
