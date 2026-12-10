@@ -43,6 +43,12 @@ secrets, no internal hostnames beyond what is already in the tree.
 ## Where things are
 - Homepage sections and the request-access form (`id="access"`, posts to Formspree): `layouts/index.html`;
   copy and SEO front matter: `content/_index.md`.
+- Article page (`layouts/articles/single.html`, tracker Beck 95): its own shell (`.article-page`, `.article-card`,
+  `.article-content`; no legal classes), a header with the `summary` front matter as standfirst, "On this page"
+  (`partials/article-toc.html` + `assets/js/article-toc.js`: side rail at >=1280px, closed box below, needs 3+ h2s)
+  and self-linking headings (`layouts/articles/_markup/render-heading.html`). Every component, rendered with its
+  markdown: draft page `content/articles/component-gallery.md`, seen only with `hugo server -D` at
+  `/articles/component-gallery/`.
 - Article layout (owner-approved pattern: `content/articles/ai-scribes-for-sud-counselors-compared.md`, tracker Beck 95/96):
   comparison tables `{.table-compare data-icons=... data-ours=... data-cta=...}` (header comment in
   `layouts/_default/_markup/render-table.html`, icons in `layouts/partials/table-icon.html`), In brief as `{.brief-tiles}`,

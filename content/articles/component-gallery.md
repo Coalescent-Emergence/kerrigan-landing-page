@@ -21,7 +21,7 @@ Use for the three to five numbers a reader should leave with. The bold lead beco
 4. **2 of 5** sample tools name a note format for this field.
 {.brief-tiles}
 
-```markdown
+```
 1. **3 of 5** sample tools offer a free start.
 2. **$0 to $99** a month is the sample price range.
 {.brief-tiles}
@@ -34,7 +34,7 @@ Use once, near the top, for anything the reader should weigh before trusting the
 **Disclosure:** Sample text. We make one of the products compared here. We read each vendor's own pages on a stated date, and every cell links to the page it came from.
 {.disclosure}
 
-```markdown
+```
 **Disclosure:** We make one of the products compared here...
 {.disclosure}
 ```
@@ -54,7 +54,7 @@ Use when the rows are like things the reader is choosing between. Cells starting
 A dash means the vendor does not publish it. Sample note line.
 {.table-note}
 
-```markdown
+```
 | Tool | Published price | Free period | Starts without a card |
 |---|---|---|---|
 | Our product | $99/mo <small>no note cap</small> | 14 days | Yes |
@@ -76,7 +76,7 @@ The same table language for yes/no facts with a quote under each.
 | Tool B | Published <br><small>"sample quote from their page"</small> | Not published | Yes |
 {.table-compare .table-matrix data-ours="Our product" data-icons="org,file,shield,sign"}
 
-```markdown
+```
 | Tool | Note format named | Privacy statement | Agreement |
 |---|---|---|---|
 ...
@@ -93,7 +93,7 @@ Any markdown table without a class. Wide screens show it whole; below 768 px eac
 | Sample setting two | 9 to 19 | Counselor and nurse |
 | Sample setting three | 20 or more | Full team |
 
-```markdown
+```
 | Setting | Hours a week | Who is there |
 |---|---|---|
 | Sample setting one | Under 9 | Counselor |
@@ -118,7 +118,7 @@ One or two plain sentences about it.
 {{< /feature >}}
 {{< /features >}}
 
-```markdown
+```
 {{</* features */>}}
 {{</* feature icon="mic" title="Sample feature one" */>}}
 One or two plain sentences about it.
@@ -133,7 +133,7 @@ One per article, placed where the story leads to the product. The text comes fro
 
 {{< article-cta variant="band" >}}
 
-```markdown
+```
 {{</* article-cta variant="band" */>}}
 ```
 
@@ -143,7 +143,7 @@ A data-driven component (from `data/asam_levels.yaml`), used on the levels of ca
 
 {{< asam-levels >}}
 
-```markdown
+```
 {{</* asam-levels */>}}
 ```
 
@@ -167,7 +167,7 @@ Numbered sources at the foot, two columns on wide screens.
 3. Sample source three: <https://example.com/three>
 {.table-sources}
 
-```markdown
+```
 1. Sample source one: <https://example.com/one>
 {.table-sources}
 ```
