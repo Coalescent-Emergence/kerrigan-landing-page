@@ -16,6 +16,7 @@
     return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
   });
 
+  toc.classList.add('js-rail');
   function mode() {
     if (mq.matches) {
       det.open = true;
