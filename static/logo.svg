@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- App-icon / favicon / social-avatar tile. 6px corner radius is the one approved exception to the flat-corner rule. -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#0d0d10"/>
+    </linearGradient>
+    <linearGradient id="ecg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#00e5ff"/>
+      <stop offset="45%"  stop-color="#00e5ff"/>
+      <stop offset="50%"  stop-color="#ffffff"/>
+      <stop offset="55%"  stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="url(#bg)"/>
+  <rect width="32" height="32" rx="6" fill="none" stroke="#27272a" stroke-width="0.75"/>
+  <path d="M0,16 L6,16 Q8,12 10,16 L11.5,16 L12.5,19.5 L14.5,2.5 L16.5,29.5 L18,16 L19.5,16 Q22.5,11.5 25,16 L32,16" fill="none" stroke="#00e5ff" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" opacity="0.18"/>
+  <path d="M0,16 L6,16 Q8,12 10,16 L11.5,16 L12.5,19.5 L14.5,2.5 L16.5,29.5 L18,16 L19.5,16 Q22.5,11.5 25,16 L32,16" fill="none" stroke="url(#ecg)" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
