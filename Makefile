@@ -1,4 +1,4 @@
-.PHONY: csp-check care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check
+.PHONY: csp-check care-type-check matched-check domain-check serve-lan theme-editor dev stop finder-preview finder-stub-preview nav-check controls-check finder-style-lint transit-check org-check footer-check
 
 serve-lan:
 	@IP=$$(hostname -I | awk '{print $$1}'); \
@@ -93,3 +93,7 @@ org-check:
 csp-check:
 	node scripts/finder-csp-check.mjs
 	hugo --gc --minify && test ! -e public/csp-fixture
+
+# Fails when a template links to https://github.com/LatentWorx, a GitHub account that does not exist (GTM-15). No network.
+footer-check:
+	node --test scripts/footer-links.test.mjs
