@@ -1,6 +1,6 @@
 ---
-title: "SOAP notes for substance abuse counseling: an example and a blank template"
-description: "A SOAP note example for substance abuse counseling: what Subjective, Objective, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank SOAP template to copy."
+title: "Psychiatry SOAP Note Example"
+description: "See a complete psychiatry SOAP note example for substance use counseling, including what each section holds and a blank template to copy."
 date: 2026-12-07
 lastmod: 2026-12-07
 slug: soap-note-example-substance-use
