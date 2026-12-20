@@ -1,6 +1,6 @@
 ---
-title: "What happens after residential treatment: the three clocks of a handoff"
-description: "What happens after residential treatment: why referrals stall when treatment, housing and billing run on different clocks, and the questions that close the gaps."
+title: ""
+description: ""
 date: 2026-12-03
 lastmod: 2026-12-03
 last_reviewed: 2026-12-02
