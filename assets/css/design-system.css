@@ -2310,6 +2310,10 @@ tr:nth-child(even) .danger-container::after,
 }
 
 /* Blank template inside its sheet: labels bold, [placeholders] muted; the text is unchanged. */
+/* .btn sets display:inline-flex, which beats the hidden attribute: keep the copy
+   button hidden until note-template.js removes [hidden]. */
+.note-template-copy[hidden] { display: none; }
+
 .note-template pre {
   margin: 0;
   padding: var(--wp-space-5) var(--wp-space-6);

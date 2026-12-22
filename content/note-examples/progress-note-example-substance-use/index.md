@@ -2,7 +2,7 @@
 title: "Progress note for substance abuse counselors: an example and a blank template"
 description: "A progress note example for a substance abuse counselor: the fields a progress note needs, one complete worked note for a fictional outpatient client, and a blank template to copy."
 date: 2026-12-07
-lastmod: 2026-12-07
+lastmod: 2026-12-22
 slug: progress-note-example-substance-use
 linkTitle: "Progress note example"
 keywords:
@@ -68,7 +68,7 @@ Diagnosis (ICD-10-CM)
 : F15.20, stimulant use disorder (methamphetamine), moderate
 
 Level of care
-: Outpatient
+: ASAM Level 1, outpatient
 
 Service
 : Individual counseling
@@ -94,7 +94,7 @@ Counselor used motivational interviewing to review the client's week and explore
 
 #### Client response {data-key="2"}
 
-Client was engaged and open. He reported three days of methamphetamine use (smoked) in the past week, down from five the week before, and said he used on payday "because I had money in my pocket and nothing planned." He stated, "I want to stop, I just don't know how to get through Friday." He identified one safe activity for payday, a standing basketball game, and agreed to ask a family member to hold part of his paycheck.
+Client arrived alert and oriented, with no signs of intoxication or withdrawal observed in session. He was engaged and open. He reported three days of methamphetamine use (smoked) in the past week, down from five the week before, and said he used on payday "because I had money in my pocket and nothing planned." He stated, "I want to stop, I just don't know how to get through Friday." He identified one safe activity for payday, a standing basketball game, and agreed to ask a family member to hold part of his paycheck.
 
 #### Progress toward goal {data-key="3"}
 

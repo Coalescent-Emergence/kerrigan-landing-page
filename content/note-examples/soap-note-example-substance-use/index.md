@@ -2,7 +2,7 @@
 title: "SOAP notes for substance abuse counseling: an example and a blank template"
 description: "A SOAP note example for substance abuse counseling: what Subjective, Objective, Assessment and Plan each hold, one complete worked note for a fictional outpatient client, and a blank SOAP template to copy."
 date: 2026-12-07
-lastmod: 2026-12-07
+lastmod: 2026-12-22
 slug: soap-note-example-substance-use
 linkTitle: "SOAP note example"
 keywords:
@@ -62,7 +62,7 @@ Diagnosis (ICD-10-CM)
 : F11.20, opioid use disorder, severe
 
 Level of care
-: Outpatient
+: ASAM Level 1, outpatient
 
 Service
 : Individual counseling
@@ -77,7 +77,7 @@ Duration
 : 45 minutes (10:00 to 10:45 a.m.)
 
 Treatment plan goals addressed
-: Goal 1, "No opioid use, confirmed by urine screens"; Goal 3, "Two evening coping activities"
+: Goal 1, "No illicit opioid use, confirmed by urine screens"; Goal 3, "Two evening coping activities"
 
 Risk screen
 : Suicidal and homicidal thoughts denied on direct inquiry. Opioid, alcohol or other drug use since last session: none reported. Overdose risk: has naloxone at home.
@@ -87,7 +87,7 @@ Interventions used
 
 #### Subjective {data-key="S"}
 
-Client reports no opioid use since the last session 7 days ago, and denies alcohol, benzodiazepine or other drug use. She says she has naloxone at home. She says cravings come "mostly in the evening, when I'm alone," and rates them 4 out of 10 on a typical day. She reports taking her medication as prescribed and says she missed no doses.
+Client reports no illicit opioid use since the last session 7 days ago, and denies alcohol, benzodiazepine or other drug use. She says she has naloxone at home. She says cravings come "mostly in the evening, when I'm alone," and rates them 4 out of 10 on a typical day. She reports taking her medication as prescribed and says she missed no doses.
 
 She says her mood has been "okay, a little flat" and that she has not been going to her weekly mutual-help meeting because of a change in her work schedule. She says she is worried about telling her employer about her treatment.
 
@@ -97,7 +97,7 @@ Client arrived 5 minutes early. Alert and oriented, groomed, calm, cooperative. 
 
 #### Assessment {data-key="A"}
 
-Client continues to meet Goal 1, no opioid use, supported by self-report and the screen. The PHQ-9 rose from 8 (mild) to 11 (moderate range). With evening craving, that suggests more depressive symptoms and a change in routine that dropped a protective factor, meeting attendance. No suicidal ideation reported on the PHQ-9 item or on direct inquiry, and she denies homicidal ideation. Risk of return to use is low to moderate. Employer concern is an environmental stressor to address. Goal 3 starts this week with the evening schedule built in this session.
+Client continues to meet Goal 1, no illicit opioid use, supported by self-report and the screen. The PHQ-9 rose from 8 (mild) to 11 (moderate range). With evening craving, that suggests more depressive symptoms and a change in routine that dropped a protective factor, meeting attendance. No suicidal ideation reported on the PHQ-9 item or on direct inquiry, and she denies homicidal ideation. Risk of return to use is low to moderate. Employer concern is an environmental stressor to address. Goal 3 starts this week with the evening schedule built in this session.
 
 #### Plan {data-key="P"}
 

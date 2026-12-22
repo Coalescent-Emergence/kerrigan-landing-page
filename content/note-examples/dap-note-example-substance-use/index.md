@@ -2,7 +2,7 @@
 title: "DAP note example substance abuse counselors can copy, with a blank template"
 description: "How a DAP note splits a session into Data, Assessment and Plan, shown in a full note for a made-up client with alcohol use disorder in intensive outpatient care, plus a blank DAP template."
 date: 2026-12-07
-lastmod: 2026-12-07
+lastmod: 2026-12-22
 slug: dap-note-example-substance-use
 linkTitle: "DAP note example"
 keywords:
@@ -88,7 +88,7 @@ Interventions used
 
 #### Data {data-key="D"}
 
-Client arrived on time. He reported one drinking episode since the last session, on Saturday, after an argument with his brother. He said he "had three beers before I realized what I was doing" and called his sponsor the next morning. He reported poor sleep (about four hours a night for three nights) and cravings that he rated 7 out of 10 on Saturday and 3 out of 10 at the start of the session.
+Client arrived on time. He reported one drinking episode since the last individual session, on Saturday, after an argument with his brother. He said he "had three beers before I realized what I was doing" and called his sponsor the next morning. He reported poor sleep (about four hours a night for three nights) and cravings that he rated 7 out of 10 on Saturday and 3 out of 10 at the start of the session.
 
 Client was alert, oriented, and made good eye contact. Affect was tired and mildly anxious; speech was normal. He did not appear intoxicated, and denied tremor, sweats or nausea. Breath alcohol at arrival was 0.00. Counselor asked directly about thoughts of suicide or of harming others; client denied both.
 
