@@ -80,7 +80,7 @@ Treatment plan goals addressed
 : Goal 1, "No illicit opioid use, confirmed by urine screens"; Goal 3, "Two evening coping activities"
 
 Risk screen
-: Suicidal and homicidal thoughts denied on direct inquiry. Opioid, alcohol or other drug use since last session: none reported. Overdose risk: has naloxone at home.
+: Suicidal and homicidal thoughts denied on direct inquiry. Non-prescribed opioid, alcohol or other drug use since last session: none reported. Overdose risk: has naloxone at home.
 
 Interventions used
 : Motivational interviewing on disclosure to her employer; behavioral activation to schedule two evening activities
