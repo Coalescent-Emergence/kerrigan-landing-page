@@ -177,8 +177,12 @@ Treatment, housing and billing each on its own date: [what happens after residen
 Read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 {{< /feature >}}
 
+{{< feature icon="hash" title="Reading the diagnosis code" >}}
+How a substance use disorder diagnosis is coded: [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
+{{< /feature >}}
+
 {{< feature icon="file" title="Worked notes, with blank templates" >}}
-Our [DAP (data, assessment, plan), SOAP (subjective, objective, assessment, plan) and progress note examples](/note-examples/).
+Our [DAP (data, assessment, plan), SOAP (subjective, objective, assessment, plan) and progress note examples](/note-examples/). The [progress note example for substance use counselors](/note-examples/progress-note-example-substance-use/) follows a client in outpatient treatment.
 {{< /feature >}}
 {{< /features >}}
 

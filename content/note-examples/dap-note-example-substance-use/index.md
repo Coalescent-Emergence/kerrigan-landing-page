@@ -95,7 +95,18 @@ Signed: [counselor name, credentials], [date]
 - **The Plan is something you can check next week.** It names who does what and when.
 - **It records risk.** The note says what was asked and what the client answered.
 
+## More note examples
+
+Each has its own fictional client and a blank template to copy:
+
+- [SOAP note example for substance use counseling](/note-examples/soap-note-example-substance-use/), which keeps what the client reports apart from what you observe
+- [Progress note example for substance use counselors](/note-examples/progress-note-example-substance-use/), which records one service and how the client responded
+
+The client above has alcohol use disorder, moderate. For how that diagnosis is coded, read [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
+
 ## Where Kerrigan fits
+
+If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should look at before adopting an AI scribe](/articles/ai-scribes-42-cfr-part-2/).
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP notes:
 

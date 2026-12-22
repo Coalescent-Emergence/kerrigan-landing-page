@@ -104,7 +104,18 @@ Signed: [counselor name, credentials], [date]
 - **It says where progress stands.** "Partial" with the evidence for it is more useful than "doing well."
 - **It looks ahead.** The plan names the next appointment and what you will ask about.
 
+## More note examples
+
+Each has its own fictional client and a blank template to copy:
+
+- [DAP (Data, Assessment, Plan) note example for substance use](/note-examples/dap-note-example-substance-use/), which splits a session into what happened, what it means and what happens next
+- [SOAP (Subjective, Objective, Assessment, Plan) note example for substance use counseling](/note-examples/soap-note-example-substance-use/), which keeps what the client reports apart from what you observe
+
+The client above is in outpatient treatment. For what each level of care means, from outpatient to residential, read [American Society of Addiction Medicine (ASAM) levels of care, explained](/articles/levels-of-care-explained/).
+
 ## About Kerrigan
+
+If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should look at before adopting an AI scribe](/articles/ai-scribes-42-cfr-part-2/).
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
 

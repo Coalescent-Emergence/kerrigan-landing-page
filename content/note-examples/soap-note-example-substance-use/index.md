@@ -97,7 +97,18 @@ Signed: [counselor name, credentials], [date]
 - **The Plan is concrete.** Each step has an owner and a date.
 - **Privacy is respected.** The note states that consent is on file before coordination with another provider, and does not copy more than the record needs.
 
+## More note examples
+
+Each has its own fictional client and a blank template to copy:
+
+- [DAP (Data, Assessment, Plan) note example for substance use](/note-examples/dap-note-example-substance-use/), which puts what the client reports and what you observe in one Data section
+- [Progress note example for substance use counselors](/note-examples/progress-note-example-substance-use/), which records one service and how the client responded
+
+The Assessment above rates the client's risk of return to use. For the six dimensions an American Society of Addiction Medicine (ASAM) assessment covers, read [ASAM dimensions explained](/articles/asam-dimensions-explained/).
+
 ## About Kerrigan
+
+If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should look at before adopting an AI scribe](/articles/ai-scribes-42-cfr-part-2/).
 
 For programs that use the ASAM (American Society of Addiction Medicine) criteria and DAP (Data, Assessment, Plan) notes:
 

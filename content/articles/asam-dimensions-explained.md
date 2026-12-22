@@ -43,7 +43,7 @@ The ASAM Criteria are the standards for placing patients in addiction treatment,
 
 Virginia's Medicaid manual words the 3rd edition dimensions; ASAM's main Criteria page gives the 4th edition names. ASAM updated the six dimensions and simplified the names "to reflect the field's evolving terminology" ([ASAM, 4th edition](https://www.asam.org/asam-criteria/asam-criteria-4th-edition)).
 
-In plain terms (our gloss; the manual gives only the names), the 3rd edition's first three dimensions ask what is happening in the body and mind right now. Dimension 4 asks where the person stands on change. Dimensions 5 and 6 ask what pulls them back toward use and what their surroundings support. Where a client lives during treatment is its own subject; see [how recovery housing works](/articles/how-recovery-housing-works/).
+In plain terms (our gloss; the manual gives only the names), the 3rd edition's first three dimensions ask what is happening in the body and mind right now. Dimension 4 asks where the person stands on change. Dimensions 5 and 6 ask what pulls them back toward use and what their surroundings support. Where a client lives during treatment is its own subject; see [how recovery housing works](/articles/how-recovery-housing-works/). So is the move out of a residential stay; see [what happens after residential treatment](/articles/what-happens-after-residential-treatment/).
 
 | Dimension | 3rd ed. (2013) <sup>[1](https://vamedicaid.dmas.virginia.gov/sites/default/files/2025-07/ARTS%20Provider%20Manual%20Chapter%20IV%20%28updated%207.7.25%29_Final.pdf)</sup> | 4th ed. (2023) <sup>[2](https://www.asam.org/asam-criteria)</sup> | New name at this number |
 |---|---|---|---|
@@ -131,7 +131,7 @@ The same FAQ still carries an older answer telling readers to continue using the
 
 ## A short checklist for any form that says "ASAM"
 
-If any answer depends on a rule, take it to your compliance officer or the payer. For the level numbers themselves, see [ASAM levels of care explained](/articles/levels-of-care-explained/).
+If any answer depends on a rule, take it to your compliance officer or the payer. For the level numbers themselves, see [ASAM levels of care explained](/articles/levels-of-care-explained/). For the diagnosis code on the same chart, see [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
 
 {{< features >}}
 {{< feature icon="book" title="Which edition does it cite?" >}}
@@ -162,7 +162,7 @@ Find who is allowed to complete the assessment for this service, and who signs i
 
 ## Our interest in this
 
-If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/). For worked notes, see our [progress note examples, including Data Assessment Plan (DAP) and Subjective Objective Assessment Plan (SOAP) notes, each with a blank template](/note-examples/).
+If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/). For worked notes, see our [progress note examples, including Data Assessment Plan (DAP) and Subjective Objective Assessment Plan (SOAP) notes, each with a blank template](/note-examples/). One of them, the [SOAP note example for substance use counseling](/note-examples/soap-note-example-substance-use/), rates the client's risk of return to use in its Assessment.
 
 **Disclosure:** [LatentWorx](/) also makes Kerrigan, a paid AI note tool for counselors.
 {.disclosure}

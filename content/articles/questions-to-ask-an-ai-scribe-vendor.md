@@ -147,7 +147,7 @@ A QSO is defined by a written agreement. In it, the QSO acknowledges it "is full
 
 **A bad answer sounds like:** "Just put the device in the middle of the room."
 
-For the rule itself, read [42 CFR Part 2](https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2) on eCFR. For how it applies to scribes, read the companion piece, [AI scribes and Part 2](/articles/ai-scribes-42-cfr-part-2/).
+For the rule itself, read [42 CFR Part 2](https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2) on eCFR. For how it applies to scribes, read the companion piece, [AI scribes and Part 2](/articles/ai-scribes-42-cfr-part-2/). To see six scribes side by side on facts each vendor publishes, read [best AI scribe for therapists: six compared for substance use counselors](/articles/ai-scribes-for-sud-counselors-compared/).
 
 The top of the scorecard as an image:
 
