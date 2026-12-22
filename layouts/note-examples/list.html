@@ -8,10 +8,13 @@
     {{ with .Description }}<p class="section-sub" style="margin:0 0 var(--wp-space-6);">{{ . }}</p>{{ end }}
     {{ with .Content }}<div class="article-content" style="margin-bottom:var(--wp-space-6);">{{ . }}</div>{{ end }}
 
-    <ol class="article-list">
+    {{- /* One card per note example: format chip, short link title (front matter linkTitle;
+           the page title stays the search title), summary. The whole card is the link. */}}
+    <ol class="article-list note-hub-list">
       {{ range .Pages.ByWeight }}
-      <li class="sacred-card article-list-item">
-        <h2 class="card-title article-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <li class="sacred-card article-list-item note-hub-card">
+        {{ with .Params.note_kind }}<span class="badge note-hub-badge">{{ upper . }}</span>{{ end }}
+        <h2 class="card-title article-list-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
         {{ with .Params.summary }}<p class="article-list-desc">{{ . }}</p>{{ end }}
       </li>
       {{ end }}

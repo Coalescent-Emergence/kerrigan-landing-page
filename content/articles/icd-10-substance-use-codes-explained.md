@@ -138,7 +138,7 @@ The same pattern repeats across the other substances, with one exception: nicoti
 
 What follows from that table:
 
-- **Moderate and severe collapse into one code.** The code cannot tell them apart. Severity lives in the clinician's documentation. For how a note records it, see our [DAP (data, assessment, plan), SOAP (subjective, objective, assessment, plan) and progress note examples](/note-examples/).
+- **Moderate and severe collapse into one code.** The code cannot tell them apart. Severity lives in the clinician's documentation. For how a note records it, see our [DAP (data, assessment, plan) note example for substance use](/note-examples/dap-note-example-substance-use/): its fictional client has alcohol use disorder, moderate. All our [DAP, SOAP (subjective, objective, assessment, plan) and progress note examples](/note-examples/) come with a blank template.
 - **"Dependence" in a code description is a classification label, not a second diagnosis (our reading).** The APA fact sheet says of the older DSM-IV diagnosis that dependence caused much confusion and can be a normal body response to a substance. The Tabular List lists "Opioid use disorder, moderate" and "severe" under F11.20, "Opioid dependence, uncomplicated," so the use disorder terms beside the title show what the code stands for.
 - **Remission follows the same split.** Mild substance use disorders in early or sustained remission go to the "substance abuse in remission" codes. Moderate or severe ones go to the substance dependence in remission codes ([Section I.C.5.b.1](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/ICD-10-CM-October-1-2026-FY27-Guidelines.pdf)). In the Tabular List, F10.21 covers moderate and severe, early and sustained, so early and sustained remission share one code.
 
@@ -200,6 +200,8 @@ Not confirmed: claims behavior. We compared the text of the FY 2027 and FY 2026 
 ## About this article
 
 We left out Part 2 confidentiality, which sits under different rules: Title 42 of the Code of Federal Regulations (CFR), Part 2. See [42 CFR Part 2 and artificial intelligence (AI) documentation](/articles/ai-scribes-42-cfr-part-2/). We did not cover the older ICD-10 chapters or the criteria text of DSM-5-TR, the DSM-5 Text Revision, and we did not confirm the DSM-5 severity wording against it; this article draws on DSM-5 sources. For those, read the sources directly.
+
+We also left out placement and what follows it. For American Society of Addiction Medicine (ASAM) placement, read [ASAM dimensions explained](/articles/asam-dimensions-explained/) and [ASAM levels of care](/articles/levels-of-care-explained/). For housing and the step down from a residential stay, read [how recovery housing works](/articles/how-recovery-housing-works/) and [what happens after residential treatment](/articles/what-happens-after-residential-treatment/).
 
 LatentWorx also makes [Kerrigan](https://latentworx.com/), a paid AI note tool for counselors.
 

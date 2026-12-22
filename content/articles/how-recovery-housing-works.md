@@ -189,6 +189,8 @@ Virginia certification tells you a house holds a credential and a state listing;
 
 To find a Virginia recovery residence and see its certification status, search the free [Virginia facility finder](/finder/). You do not need an account to search it.
 
+For how the diagnosis on a client's treatment record is coded, read [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
+
 If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/). [LatentWorx](https://latentworx.com/) also makes Kerrigan, a paid AI note tool for counselors.
 
 ## What we could not confirm

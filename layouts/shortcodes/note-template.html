@@ -1,18 +1,27 @@
 {{- /* A blank note template with a copy button (tracker Beck 75).
        Usage: {{< note-template kind="dap" >}}plain text{{< /note-template >}}
-       The inner text is shown as written (no Markdown). The button stays hidden until
-       note-template.js runs, so a page without script shows no dead button. The click is
-       tracked as template_copy with the kind as label; no text is sent. */ -}}
+       The inner text is shown as written (no Markdown). For reading, labels ("Client:") are
+       wrapped in b.note-lbl and [placeholders] in span.note-ph; the text itself is unchanged, so
+       the copied text (the <pre>'s textContent) is the inner text exactly. The button stays
+       hidden until note-template.js runs, so a page without script shows no dead button. The
+       click is tracked as template_copy with the kind as label; no text is sent. */ -}}
 {{- $kind := .Get "kind" | default "note" -}}
 {{- $id := printf "note-template-%s" $kind -}}
+{{- $names := dict "dap" "DAP" "soap" "SOAP" "progress" "progress note" -}}
+{{- $name := index $names $kind | default "note" -}}
 {{- $js := resources.Get "js/note-template.js" | minify | fingerprint -}}
-<div class="note-template">
-  <pre id="{{ $id }}" tabindex="0"><code>{{ strings.TrimSpace .Inner }}</code></pre>
-  <p class="note-template-actions">
-    <button type="button" class="btn btn-secondary note-template-copy" data-copy-target="{{ $id }}" data-analytics-event="template_copy" data-analytics-label="{{ $kind }}" hidden>Copy template</button>
-    <span class="note-template-status" role="status" aria-live="polite"></span>
-  </p>
-</div>
+{{- $text := strings.TrimSpace .Inner | htmlEscape -}}
+{{- $text = replaceRE `(?m)^([A-Z][A-Z ]+NOTE)$` `<b class="note-lbl note-lbl--title">$1</b>` $text -}}
+{{- $text = replaceRE `(?m)^([A-Z][^:\n\[]*:)` `<b class="note-lbl">$1</b>` $text -}}
+{{- $text = replaceRE `(\[[^\]\n]*\])` `<span class="note-ph">$1</span>` $text -}}
+<section class="note-sheet note-sheet--template note-template" id="template" aria-label="Blank {{ $name }} template">
+  <header class="note-sheet__bar">
+    <p class="note-sheet__tag">Blank template &middot; plain text</p>
+    <button type="button" class="btn btn-primary note-template-copy" data-copy-target="{{ $id }}" data-analytics-event="template_copy" data-analytics-label="{{ $kind }}" hidden>Copy {{ $name }} template</button>
+  </header>
+  <pre id="{{ $id }}" tabindex="0"><code>{{ $text | safeHTML }}</code></pre>
+  <p class="note-template-status" role="status" aria-live="polite"></p>
+</section>
 {{- if not (.Page.Store.Get "noteTemplateJs") }}{{ .Page.Store.Set "noteTemplateJs" true }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{- end }}

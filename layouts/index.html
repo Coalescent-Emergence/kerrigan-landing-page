@@ -704,6 +704,28 @@
 </section>
 {{ end }}
 
+{{- /* Note examples: a crawlable link to every live note example, so each is
+       linked from the home page as well as the /note-examples/ hub (search fix
+       plan, GTM-28 Fix 4). */}}
+{{ $notes := where site.RegularPages "Section" "note-examples" }}
+{{ with $notes.ByWeight }}
+<section id="note-examples" class="section-pad-sm">
+  <div class="section-container">
+    <span class="section-eyebrow">Note examples</span>
+    <h2 class="section-title">Example substance use notes</h2>
+    <ol class="article-list">
+      {{ range . }}
+      <li class="sacred-card article-list-item">
+        <h3 class="card-title article-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Params.summary }}<p class="article-list-desc">{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+    <p class="section-sub"><a href="/note-examples/">All note examples</a></p>
+  </div>
+</section>
+{{ end }}
+
 
 <!-- ┌──────────────────────────────────────────────────────────────┐
      │  FOOTER                                                      │

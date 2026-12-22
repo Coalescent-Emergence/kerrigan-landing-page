@@ -185,6 +185,8 @@ None of the three clocks will move for you, so line them up on paper before disc
 
 To line up the step-down program and the house before discharge, search the free [Virginia facility finder](/finder/) for programs, recovery residences with their certification status, and the crisis lines for each area. You do not need an account to search it.
 
+To read the diagnosis code on a client's record, see [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
+
 If your program is weighing an artificial intelligence (AI) note-taking tool, read [what clinical directors should look at before adopting one](/articles/ai-scribes-42-cfr-part-2/).
 
 {{< article-cta variant="band" >}}

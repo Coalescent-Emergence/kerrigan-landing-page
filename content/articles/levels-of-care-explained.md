@@ -158,7 +158,7 @@ Rules change. Read the current text of the sections linked above, and take any q
 
 {{< features >}}
 {{< feature icon="layers" title="The assessment behind a level" >}}
-How the six dimensions place a person in a level: [ASAM dimensions explained](/articles/asam-dimensions-explained/).
+How the six dimensions place a person in a level: [ASAM dimensions explained](/articles/asam-dimensions-explained/). How the diagnosis is coded: [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
 {{< /feature >}}
 
 {{< feature icon="map" title="Find a Virginia program" >}}
@@ -178,7 +178,7 @@ Read [what clinical directors should check before adopting one](/articles/ai-scr
 {{< /feature >}}
 
 {{< feature icon="file" title="Worked notes, with blank templates" >}}
-Our [DAP (data, assessment, plan), SOAP (subjective, objective, assessment, plan) and progress note examples](/note-examples/).
+Our [DAP (data, assessment, plan), SOAP (subjective, objective, assessment, plan) and progress note examples](/note-examples/). The [progress note example for substance use counselors](/note-examples/progress-note-example-substance-use/) follows a client in outpatient treatment.
 {{< /feature >}}
 {{< /features >}}
 

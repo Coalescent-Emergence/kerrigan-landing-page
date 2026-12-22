@@ -158,6 +158,8 @@ SAMHSA's 2026 report places documentation in "the low-risk, easier-to-automate q
 
 We cover most of these, with what good and bad answers sound like, in [the questions to ask an AI scribe vendor](/articles/questions-to-ask-an-ai-scribe-vendor/).
 
+To compare six AI scribes on facts each vendor publishes about itself, read [best AI scribe for therapists: six compared for substance use counselors](/articles/ai-scribes-for-sud-counselors-compared/).
+
 {{< article-cta variant="band" >}}
 
 The four checks in brief, to take to your meeting:
