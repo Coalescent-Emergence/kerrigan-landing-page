@@ -158,7 +158,7 @@ Rules change. Read the current text of the sections linked above, and take any q
 
 {{< features >}}
 {{< feature icon="layers" title="The assessment behind a level" >}}
-How the six dimensions place a person in a level: [ASAM dimensions explained](/articles/asam-dimensions-explained/).
+How the six dimensions place a person in a level: [ASAM dimensions explained](/articles/asam-dimensions-explained/). How the diagnosis is coded: [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
 {{< /feature >}}
 
 {{< feature icon="map" title="Find a Virginia program" >}}
@@ -175,10 +175,6 @@ Treatment, housing and billing each on its own date: [what happens after residen
 
 {{< feature icon="shield" title="Weighing an automated note-taking tool?" >}}
 Read [what clinical directors should check before adopting one](/articles/ai-scribes-42-cfr-part-2/).
-{{< /feature >}}
-
-{{< feature icon="hash" title="Reading the diagnosis code" >}}
-How a substance use disorder diagnosis is coded: [International Classification of Diseases (ICD) codes for substance use disorders, explained](/articles/icd-10-substance-use-codes-explained/).
 {{< /feature >}}
 
 {{< feature icon="file" title="Worked notes, with blank templates" >}}
