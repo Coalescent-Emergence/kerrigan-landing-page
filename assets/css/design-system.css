@@ -2171,20 +2171,155 @@ tr:nth-child(even) .danger-container::after,
 /* ==========================================================================
    * NOTE EXAMPLES (tracker Beck 75): blank template block and trial CTA
    * ========================================================================== */
-.note-template {
-  margin: var(--wp-space-4) 0 var(--wp-space-6);
+/* Note page shell (layouts/note-examples/single.html): open body, no card, about 52rem wide. */
+.note-shell { max-width: 52rem; }
+.note-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-
-.note-template pre {
-  margin: 0;
-  padding: var(--wp-space-4);
+.note-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp-space-2);
+  margin: 0 0 var(--wp-space-6);
+}
+.note-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--wp-space-4);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-bg-container);
   color: var(--color-text-primary);
   font-family: var(--font-code);
+  font-size: var(--wp-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.note-jump a:hover,
+.note-jump a:focus-visible { border-color: var(--color-accent-primary); color: var(--color-accent-primary); }
+.note-body > p:has(> img) { max-width: 40rem; }
+.note-body > p > img { display: block; border: 1px solid var(--color-border); }
+.note-body h2 { scroll-margin-top: var(--wp-space-16); }
+
+/* Note sheet: the worked example (shortcode note-sheet) and the blank template (note-template). */
+.note-sheet {
+  margin: var(--wp-space-6) 0 var(--wp-space-8);
+  background: var(--color-bg-canvas);
+  border: 1px solid var(--color-text-primary);
+  border-radius: var(--wp-radius-0);
+  box-shadow: 6px 6px 0 var(--color-accent-primary);
+  scroll-margin-top: var(--wp-space-16);
+}
+.note-sheet--template { box-shadow: 4px 4px 0 var(--color-accent-tertiary); }
+.note-sheet__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp-space-2) var(--wp-space-4);
+  padding: var(--wp-space-4) var(--wp-space-6);
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-text-primary);
+}
+.note-sheet--example .note-sheet__bar { display: block; }
+.legal-content .note-sheet__tag {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-code);
+  font-size: var(--wp-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+.legal-content .note-sheet__title {
+  margin: var(--wp-space-1) 0 0;
+  max-width: none;
+  font-size: var(--wp-text-xl);
+  line-height: 1.3;
+}
+.note-sheet__body { padding: var(--wp-space-2) var(--wp-space-6) var(--wp-space-6); }
+.note-sheet__body > *:last-child { margin-bottom: 0; }
+.note-sheet__body dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 var(--wp-space-2);
+  line-height: 1.5;
+}
+.note-sheet__body dt {
+  padding-top: var(--wp-space-3);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-code);
+  font-size: var(--wp-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wp-color-charcoal-400);
+}
+.note-sheet__body dt:first-child { border-top: 0; }
+.note-sheet__body dd {
+  margin: var(--wp-space-1) 0 0;
+  padding-bottom: var(--wp-space-3);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .note-sheet__body dl { grid-template-columns: 13rem minmax(0, 1fr); }
+  .note-sheet__body dt { padding: var(--wp-space-3) var(--wp-space-4) var(--wp-space-2) 0; }
+  .note-sheet__body dd { margin: 0; padding: var(--wp-space-2) 0; border-top: 1px solid var(--color-border); }
+  .note-sheet__body dd:nth-of-type(1) { border-top: 0; }
+}
+.legal-content .note-sheet__body h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--wp-space-3);
+  max-width: none;
+  margin: var(--wp-space-4) 0 var(--wp-space-3);
+  padding-top: var(--wp-space-5);
+  border-top: 1px solid var(--color-text-primary);
+  font-size: var(--wp-text-lg);
+  line-height: 1.2;
+}
+.note-sheet__body h4[data-key]::before {
+  content: attr(data-key);
+  content: attr(data-key) / "";
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-code);
   font-size: var(--wp-text-sm);
-  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.legal-content .note-sheet__body p { max-width: none; }
+.legal-content .note-sheet__sign {
+  margin: var(--wp-space-6) 0 0;
+  padding-top: var(--wp-space-4);
+  border-top: 1px dashed var(--color-text-secondary);
+  font-family: var(--font-code);
+  font-size: var(--wp-text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Blank template inside its sheet: labels bold, [placeholders] muted; the text is unchanged. */
+.note-template pre {
+  margin: 0;
+  padding: var(--wp-space-5) var(--wp-space-6);
+  border: 0;
+  border-radius: var(--wp-radius-0);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-secondary);
+  font-family: var(--font-code);
+  font-size: var(--wp-text-sm);
+  line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -2198,17 +2333,45 @@ tr:nth-child(even) .danger-container::after,
   white-space: inherit;
 }
 
-.note-template-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--wp-space-3);
-  margin: var(--wp-space-3) 0 0;
-}
+.note-lbl { color: var(--color-text-primary); font-weight: 700; }
+.note-lbl--title { color: var(--color-accent-primary); letter-spacing: 0.1em; }
+.note-ph { color: var(--wp-color-charcoal-400); }
 
-.note-template-status {
+.legal-content .note-template-status {
+  margin: 0;
+  max-width: none;
+  padding: 0 var(--wp-space-6) var(--wp-space-4);
   font-size: var(--wp-text-sm);
   color: var(--color-text-secondary);
+}
+.legal-content .note-template-status:empty { padding: 0; }
+
+@media (max-width: 767.98px) {
+  .note-back { margin-top: var(--wp-space-2); }
+  .note-sheet { box-shadow: 4px 4px 0 var(--color-accent-primary); margin-right: var(--wp-space-1); }
+  .note-sheet--template { box-shadow: 4px 4px 0 var(--color-accent-tertiary); }
+  .note-sheet__bar { padding: var(--wp-space-3) var(--wp-space-4); }
+  .note-sheet__body { padding: var(--wp-space-1) var(--wp-space-4) var(--wp-space-5); }
+  .note-template pre { padding: var(--wp-space-4); }
+  .note-template-copy { width: 100%; }
+  .legal-content .note-template-status { padding: 0 var(--wp-space-4) var(--wp-space-4); }
+}
+
+/* Note examples hub (layouts/note-examples/list.html): three cards side by side on wide
+   screens, a format chip on each, and the whole card is the link. */
+.note-hub-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.note-hub-badge {
+  min-height: 0;
+  color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  background: var(--color-bg-canvas);
+}
+.note-hub-card .article-list-title { margin: var(--wp-space-3) 0 var(--wp-space-2); font-size: var(--wp-text-2xl); }
+.note-hub-card .article-list-title a::after { content: ""; position: absolute; inset: 0; }
+.note-hub-card:focus-within { outline: 3px solid var(--color-accent-primary); outline-offset: 2px; }
+.note-hub-card .article-list-title a:focus-visible { outline: 0; }
+@media (min-width: 1024px) {
+  .note-hub-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .note-cta-top {

@@ -36,11 +36,18 @@
   document.querySelectorAll('.note-template-copy').forEach(function (btn) {
     var pre = document.getElementById(btn.getAttribute('data-copy-target'));
     if (!pre) return;
-    var status = btn.parentNode.querySelector('.note-template-status');
+    var box = btn.closest('.note-template');
+    var status = box ? box.querySelector('.note-template-status') : null;
+    var label = btn.textContent;
+    var timer = 0;
     btn.hidden = false;
     btn.addEventListener('click', function () {
       copy(pre.textContent).then(function () {
         if (status) status.textContent = 'Copied. Paste it into your notes.';
+        // The button says "Copied" for 2 s; the status line keeps its message for screen readers.
+        btn.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = label; }, 2000);
       }, function () {
         if (status) status.textContent = 'Copy did not work. Select the text and copy it.';
       });

@@ -1,0 +1,16 @@
+{{- /* A worked example drawn as a note sheet (note-examples pages).
+       Usage: {{< note-sheet id="example" title="DAP note: Jordan M. (fictional)" >}}Markdown{{< /note-sheet >}}
+       Inside: header fields as a definition list ("Client" then ": value"), sections as
+       `#### Data {data-key="D"}` (the key is the letter tile), and the signature as a paragraph
+       followed by `{.note-sheet__sign}`. The id is the page's jump-bar target. */ -}}
+{{- $id := .Get "id" | default "example" -}}
+{{- $title := .Get "title" | default "Worked example" -}}
+<section class="note-sheet note-sheet--example" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
+  <header class="note-sheet__bar">
+    <p class="note-sheet__tag">Worked example &middot; fictional client</p>
+    <h3 class="note-sheet__title" id="{{ $id }}-title">{{ $title }}</h3>
+  </header>
+  <div class="note-sheet__body">
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
+  </div>
+</section>
